@@ -2,7 +2,7 @@
    统一闪卡库 · 共享存储层
    ------------------------------------------------------------
    同一 origin 下所有页面共用一份 localStorage：
-     · 七套按章闪卡网页（xujun-intro/ch{1,2,3,4,5,6,7}-flashcards.html）
+     · 八套按章闪卡网页（xujun-intro/ch{1,2,3,4,5,6,7,8}-flashcards.html）
      · 自体心理学层级的闪卡空间（flashcards/）
    因此「按章页面复习」与「闪卡空间编辑／学习」双向同步。
    数据主键 uid = "章号|题干指纹sid"，编辑与新增都按 uid 覆盖。
@@ -19,7 +19,8 @@
     { ch: 4, key: 'xj_ch4_knowledge_cards_v1' },
     { ch: 5, key: 'xj_ch5_knowledge_cards_v1' },
     { ch: 6, key: 'xj_ch6_knowledge_cards_v1' },
-    { ch: 7, key: 'xj_ch7_knowledge_cards_v1' }
+    { ch: 7, key: 'xj_ch7_knowledge_cards_v1' },
+    { ch: 8, key: 'xj_ch8_knowledge_cards_v1' }
   ];
 
   function blank() {
@@ -71,7 +72,7 @@
     if (e.key === KEY || e.key === null) { sync(); broadcast(); }
   });
 
-  /* 旧七套按章页面的复习进度首次接入时合并（只在 hub 尚无记录时写入） */
+  /* 旧八套按章页面的复习进度首次接入时合并（只在 hub 尚无记录时写入） */
   function migrate() {
     var changed = false;
     LEGACY.forEach(function (L) {
