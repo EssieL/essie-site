@@ -25,6 +25,11 @@
 .article h3{margin:26px 0 10px; font-size:16.5px; color:var(--ink);}
 .article h4{margin:22px 0 8px; font-size:15.5px; color:var(--ink);}
 .article p{margin:0 0 14px; font-size:16px; line-height:1.95; text-align:justify;}
+.article table{width:100%; border-collapse:collapse; margin:6px 0 20px; font-size:14.5px;}
+.article th,.article td{border:1px solid var(--line); padding:9px 12px; line-height:1.7;
+  text-align:left; vertical-align:top;}
+.article th{background:var(--soft); color:var(--teal-d); font-weight:700;}
+.article tbody tr:nth-child(even){background:rgba(0,0,0,.02);}
 .article ul{margin:0 0 16px; padding-left:26px;}
 .article li{font-size:15.5px; line-height:1.9; margin-bottom:5px;}
 .article blockquote{margin:18px 0; padding:14px 18px; background:var(--soft);
