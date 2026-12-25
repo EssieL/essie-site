@@ -1025,7 +1025,7 @@
       const STORAGE_KEY = "brewprompt.recipes.v1";
       const CURRENT_KEY = "brewprompt.currentRecipe.v1";
       const SOUND_KEY = "brewprompt.sound.v1";
-      const SEED_KEY = "brewprompt.seeded.v2";
+      const SEED_KEY = "brewprompt.seeded.v3";
 
       const SAMPLE_RECIPE = {
         id: "sample-clever-dripper",
@@ -1082,9 +1082,74 @@
         ]
       };
 
-      const KASUYA_RECIPE = {
+      const KASUYA_ORIGINAL_RECIPE = {
+        id: "kasuya-new-hybrid-original-2025",
+        name: "粕谷哲 · 新混合冲煮法（原版 2025）",
+        bean: "任意浅至中烘焙单品豆（粕谷哲称适用任何豆）",
+        brewer: "Hario Switch / 带阀门聪明杯",
+        grinder: "Comandante C40",
+        grind: "C40 约 28 格（偏粗，中粗研磨）",
+        temperature: 92,
+        dose: 20,
+        water: 300,
+        notes: "来源：粕谷哲 YouTube 原视频 2025-01（https://www.youtube.com/watch?v=4FeUp_zNiiY），对照 Everybean 逐字转录、Timer.Coffee、RoastAroma、Beanbook。20g/300g 1:15；前三段用壶中热水（约 90–93°C），2:10 兑常温水降至 70–80°C；0:40 开阀后直接注水至 120g，没有单独放水等待。总时长约 3:30。",
+        steps: [
+          {
+            id: "kasuya-orig-1",
+            title: "关阀闷蒸 40 秒",
+            duration: 40,
+            targetWater: 40,
+            pourStyle: "中心注水",
+            flow: "小水流",
+            height: "低位",
+            note: "关闭阀门，注入约 40–50g 热水（2 倍粉重）完全浸没粉床，关阀浸泡闷蒸 40 秒充分排气。"
+          },
+          {
+            id: "kasuya-orig-2",
+            title: "开阀直接注至 120g",
+            duration: 50,
+            targetWater: 120,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "中位",
+            note: "0:40 开阀后立刻注水 +80g 至累计 120g（总水量 40%），不要先放掉咖啡液；注完让咖啡自然滴滤至 1:30。"
+          },
+          {
+            id: "kasuya-orig-3",
+            title: "注至 200g 并备降温水",
+            duration: 40,
+            targetWater: 200,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "中位",
+            note: "1:30 阀门保持打开，继续注 +80g 至累计 200g；同时往壶里加常温水，把水温降到 70–80°C。"
+          },
+          {
+            id: "kasuya-orig-4",
+            title: "关阀注至 300g 浸泡",
+            duration: 35,
+            targetWater: 300,
+            pourStyle: "中心注水",
+            flow: "大水流",
+            height: "中位",
+            note: "2:10 关闭阀门，一口气注入 70–80°C 温水 +100g 至 300g，关阀浸泡至 2:45。"
+          },
+          {
+            id: "kasuya-orig-5",
+            title: "开阀滴滤完成",
+            duration: 45,
+            targetWater: 300,
+            pourStyle: "移杯开阀",
+            flow: "无",
+            height: "无",
+            note: "2:45 打开阀门放液，约 3:30 全部滴完，摇匀享用。"
+          }
+        ]
+      };
+
+      const KASUYA_FRONTSTREET_RECIPE = {
         id: "kasuya-new-hybrid-clever",
-        name: "粕谷哲 · 新混合冲煮法（聪明杯）",
+        name: "粕谷哲 · 新混合（前街中文演示版）",
         bean: "中浅烘焙单品豆（演示：翡翠庄园·钻石山）",
         brewer: "Hario V60 聪明杯",
         grinder: "EK43 / 手摇磨豆机",
@@ -1163,6 +1228,61 @@
             flow: "无",
             height: "无",
             note: "2:45 开阀结束浸泡，等待咖啡液全部滴出后移除滤杯，摇匀享用。总用时约 3:20。"
+          }
+        ]
+      };
+
+      const KASUYA_DEVIL_RECIPE = {
+        id: "kasuya-devil-switch",
+        name: "粕谷哲 · 恶魔冲煮法（Switch 旧版）",
+        bean: "任意浅至中烘焙单品豆",
+        brewer: "Hario Switch / 带阀门聪明杯",
+        grinder: "Comandante C40",
+        grind: "C40 约 20 格（比杯测刻度略粗，细研磨）",
+        temperature: 93,
+        dose: 20,
+        water: 280,
+        notes: "来源：粕谷哲 2023 年前后发布的「神／恶魔冲煮法」原视频（goutte.me/en/recipes/bb8ftlgkduokbxzabe54、aeroprecipe.com 整理）。旧版 1:14、20g/280g：开阀滴滤式闷蒸 30 秒，1:15 关阀注入降温至 70–75°C 的水浸泡，1:45 开阀，约 3:00 滴完（超时直接移杯）。",
+        steps: [
+          {
+            id: "kasuya-devil-1",
+            title: "开阀闷蒸 30 秒",
+            duration: 30,
+            targetWater: 60,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "低位",
+            note: "阀门保持打开，注 60g 热水（90–93°C）打湿全部咖啡粉，可轻微绕圈，滴滤闷蒸 30 秒。"
+          },
+          {
+            id: "kasuya-devil-2",
+            title: "开阀注至 120g",
+            duration: 45,
+            targetWater: 120,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "中位",
+            note: "0:30 再注 60g 至累计 120g（总水量前 40%），阀门仍打开，自然滴滤至 1:15；同时准备降温水。"
+          },
+          {
+            id: "kasuya-devil-3",
+            title: "关阀注至 280g 浸泡",
+            duration: 30,
+            targetWater: 280,
+            pourStyle: "中心注水",
+            flow: "大水流",
+            height: "中位",
+            note: "1:15 关闭阀门，一口气注入降至约 70–75°C 的温水 +160g 至 280g，浸泡至 1:45。"
+          },
+          {
+            id: "kasuya-devil-4",
+            title: "开阀滴滤完成",
+            duration: 75,
+            targetWater: 280,
+            pourStyle: "移杯开阀",
+            flow: "无",
+            height: "无",
+            note: "1:45 打开阀门放液，约 3:00 滴完；若超过 3:00 仍未滴完，直接移杯结束以免过萃。"
           }
         ]
       };
@@ -1277,7 +1397,14 @@
         ]
       };
 
-      const SEED_RECIPES = [KASUYA_RECIPE, JINLONGYU_RECIPE, JINLONGYU_ICE_RECIPE, SAMPLE_RECIPE];
+      const SEED_RECIPES = [
+        KASUYA_ORIGINAL_RECIPE,
+        KASUYA_FRONTSTREET_RECIPE,
+        KASUYA_DEVIL_RECIPE,
+        JINLONGYU_RECIPE,
+        JINLONGYU_ICE_RECIPE,
+        SAMPLE_RECIPE
+      ];
 
       const $ = (id) => document.getElementById(id);
       const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -1365,12 +1492,20 @@
         } catch (error) {
           stored = [];
         }
+        stored.forEach((recipe) => {
+          if (recipe.id === KASUYA_FRONTSTREET_RECIPE.id && recipe.name === "粕谷哲 · 新混合冲煮法（聪明杯）") {
+            recipe.name = KASUYA_FRONTSTREET_RECIPE.name;
+          }
+        });
         const existingIds = new Set(stored.map((recipe) => recipe.id));
         const missingSeeds = SEED_RECIPES.filter((recipe) => !existingIds.has(recipe.id)).map(clone);
         try {
           if (!localStorage.getItem(SEED_KEY)) {
             localStorage.setItem(SEED_KEY, "1");
-            localStorage.setItem(CURRENT_KEY, KASUYA_RECIPE.id);
+            const current = localStorage.getItem(CURRENT_KEY);
+            if (!current || current === KASUYA_FRONTSTREET_RECIPE.id) {
+              localStorage.setItem(CURRENT_KEY, KASUYA_ORIGINAL_RECIPE.id);
+            }
           }
         } catch (error) {
           /* localStorage unavailable */
