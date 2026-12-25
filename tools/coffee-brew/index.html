@@ -1,0 +1,2185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ede3">
+  <meta name="description" content="本地优先的分段咖啡冲煮计时器，支持注水量、注水方式、水流、高度与声音提示。">
+  <title>冲泡时刻 · 咖啡冲煮计时器</title>
+  <style>
+    :root {
+      --bg: #f4ede3;
+      --bg-deep: #ebe0d2;
+      --card: #fffdf9;
+      --card-soft: #faf5ee;
+      --ink: #2d241c;
+      --muted: #7d6f61;
+      --line: #e7dccd;
+      --accent: #a65f3b;
+      --accent-dark: #82462a;
+      --accent-soft: #f2dfd2;
+      --green: #54705a;
+      --green-soft: #e3ece3;
+      --shadow: 0 18px 50px rgba(74, 48, 28, 0.10);
+      --shadow-soft: 0 8px 24px rgba(74, 48, 28, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { min-height: 100%; background: var(--bg); }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255,255,255,.86), transparent 34rem),
+        radial-gradient(circle at 100% 12%, rgba(166,95,59,.10), transparent 30rem),
+        linear-gradient(180deg, var(--bg) 0%, #f8f3ec 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(166,95,59,.24);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 34px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 15px;
+      color: #fff9f2;
+      background: linear-gradient(145deg, var(--accent), #6f3d28);
+      box-shadow: 0 10px 22px rgba(128,70,41,.24);
+    }
+
+    .brand-mark svg { width: 26px; height: 26px; }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy h1 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: .02em;
+      line-height: 1.25;
+    }
+    .brand-copy p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "⌄";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-56%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255,253,249,.9);
+      color: var(--ink);
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    select:hover, input:hover, textarea:hover { border-color: #d7c5b2; }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(166,95,59,.09);
+      background: #fff;
+    }
+
+    select {
+      appearance: none;
+      padding: 10px 34px 10px 12px;
+      min-width: 190px;
+      max-width: 280px;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 14px;
+      color: var(--ink);
+      background: rgba(255,253,249,.82);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.2;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #fff; border-color: #d8c7b5; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      color: #fffaf5;
+      border-color: transparent;
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 8px 18px rgba(128,70,41,.20);
+    }
+    .btn-primary:hover { background: linear-gradient(145deg, #b56a43, #8f4e2f); }
+    .btn-ghost { background: transparent; }
+    .btn-danger { color: #a04435; border-color: #ecd2ca; background: #fff8f5; }
+    .btn-danger:hover { background: #fff0eb; border-color: #dfb8ac; }
+    .btn-small { padding: 8px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 12px;
+    }
+    .btn-icon svg { width: 19px; height: 19px; }
+    .btn-icon.active { color: var(--accent-dark); border-color: #d8b49d; background: var(--accent-soft); }
+
+    .recipe-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(231,220,205,.9);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 88% 20%, rgba(166,95,59,.16), transparent 20rem),
+        linear-gradient(135deg, rgba(255,253,249,.96), rgba(250,245,238,.90));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .recipe-hero::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -54px;
+      top: -74px;
+      border: 1px solid rgba(166,95,59,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(166,95,59,.035), 0 0 0 52px rgba(166,95,59,.025);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .recipe-hero h2 {
+      margin: 0;
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -.02em;
+    }
+    .recipe-subtitle {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 480px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,253,249,.82);
+      color: #5f5145;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .meta-pill strong { color: var(--ink); font-weight: 750; }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid rgba(231,220,205,.92);
+      border-radius: var(--radius-xl);
+      background: rgba(255,253,249,.94);
+      box-shadow: var(--shadow);
+    }
+
+    .timer-card {
+      position: sticky;
+      top: 18px;
+      overflow: hidden;
+      padding: 25px 26px 22px;
+    }
+
+    .timer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #d6a27e, #e8d4c2);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #f3ede5;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a99b8c;
+    }
+    .status-pill.running { color: var(--green); background: var(--green-soft); }
+    .status-pill.running .status-dot { background: var(--green); animation: pulse 1.5s infinite; }
+    .status-pill.paused { color: #9a6a24; background: #f8ecd7; }
+    .status-pill.paused .status-dot { background: #c48a34; }
+    .status-pill.finished { color: var(--accent-dark); background: var(--accent-soft); }
+    .status-pill.finished .status-dot { background: var(--accent); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(84,112,90,.24); }
+      50% { box-shadow: 0 0 0 5px rgba(84,112,90,0); }
+    }
+
+    .step-counter {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-wrap { text-align: center; padding: 2px 0 8px; }
+    .time-display {
+      font-size: clamp(72px, 12vw, 108px);
+      font-weight: 760;
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .time-display.countdown {
+      color: var(--accent);
+      animation: countdown-beat .5s ease-in-out infinite alternate;
+    }
+    @keyframes countdown-beat {
+      from { transform: scale(1); }
+      to { transform: scale(1.035); }
+    }
+    .time-caption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .time-caption.countdown {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .current-step {
+      margin-top: 22px;
+      text-align: center;
+    }
+    .current-step h3 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.01em;
+    }
+    .current-prompt {
+      max-width: 520px;
+      min-height: 44px;
+      margin: 9px auto 0;
+      color: #675848;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .metric-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 34px;
+      margin-top: 15px;
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      color: #6b5b4c;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .metric strong { color: var(--accent-dark); font-weight: 800; }
+    .metric.water { background: #edf3f3; border-color: #d9e5e5; color: #476365; }
+    .metric.water strong { color: #31595c; }
+
+    .progress-track {
+      height: 8px;
+      margin: 24px 0 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eee5da;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), #d0926e);
+      transition: width .12s linear;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 9px;
+      margin-top: 23px;
+    }
+    .start-btn {
+      min-height: 50px;
+      border: 0;
+      border-radius: 14px;
+      color: #fffaf5;
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 10px 22px rgba(128,70,41,.22);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .start-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .start-btn:active { transform: translateY(0); }
+    .control-btn {
+      min-width: 50px;
+      height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card-soft);
+      color: #665748;
+      display: grid;
+      place-items: center;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .control-btn:hover { background: #fff; border-color: #d6c2ae; transform: translateY(-1px); }
+    .control-btn svg { width: 20px; height: 20px; }
+    .control-btn.active { color: var(--accent-dark); background: var(--accent-soft); border-color: #d9b59e; }
+
+    .next-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 17px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: #f8f2ea;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .next-hint strong { color: var(--ink); font-weight: 750; }
+
+    .timeline-card { overflow: hidden; }
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 21px 22px 15px;
+    }
+    .timeline-head h3 { margin: 0; font-size: 16px; }
+    .timeline-head span { color: var(--muted); font-size: 12px; }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 13px 15px;
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      gap: 11px;
+      align-items: start;
+      width: 100%;
+      padding: 13px 10px;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      background: transparent;
+      text-align: left;
+      color: inherit;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .timeline-item + .timeline-item { margin-top: 3px; }
+    .timeline-item:hover { background: var(--card-soft); }
+    .timeline-item.active {
+      border-color: #e4c8b5;
+      background: linear-gradient(135deg, #fbf0e7, #fff9f3);
+      box-shadow: 0 6px 16px rgba(128,70,41,.06);
+    }
+    .timeline-item.completed { opacity: .64; }
+    .timeline-item.completed .timeline-index { color: #fff; background: var(--green); border-color: var(--green); }
+
+    .timeline-index {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-item.active .timeline-index { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+    .timeline-body { min-width: 0; padding-top: 1px; }
+    .timeline-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+    .timeline-title .tiny-tag {
+      padding: 3px 6px;
+      border-radius: 6px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .timeline-desc {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .timeline-time {
+      padding-top: 2px;
+      color: #594a3d;
+      font-size: 12px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .editor-card { padding: 24px; }
+    .editor-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .editor-heading h2 { margin: 0; font-size: 23px; }
+    .editor-heading p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.span-2 { grid-column: span 2; }
+    .field.span-4 { grid-column: 1 / -1; }
+    .field label, .field-label {
+      color: #665748;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .field input, .field select, .field textarea { padding: 11px 12px; }
+    .field textarea { min-height: 82px; resize: vertical; line-height: 1.55; }
+    .field small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 27px 0 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .section-title h3 { margin: 0; font-size: 17px; }
+    .section-title p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+
+    .step-editor-list { display: grid; gap: 12px; }
+    .step-editor {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card-soft);
+      overflow: hidden;
+    }
+    .step-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,253,249,.72);
+    }
+    .step-editor-head strong { font-size: 13px; }
+    .step-editor-actions { display: flex; gap: 6px; }
+    .step-editor-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .7fr .8fr 1fr .8fr .8fr;
+      gap: 11px;
+      padding: 14px;
+    }
+    .step-editor-grid .field label { font-size: 11px; }
+    .step-editor-grid .field input,
+    .step-editor-grid .field select { padding: 9px 10px; font-size: 13px; }
+    .step-editor-note { grid-column: 1 / -1; }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .editor-footer-group { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .save-state { display: inline-flex; align-items: center; gap: 6px; }
+    .save-state::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .keyboard-hints { text-align: right; }
+    kbd {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: rgba(255,253,249,.8);
+      color: #665748;
+      font: inherit;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: min(520px, calc(100% - 32px));
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 13px;
+      color: #fffaf5;
+      background: rgba(45,36,28,.94);
+      box-shadow: 0 14px 36px rgba(45,36,28,.24);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .empty-state {
+      padding: 34px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 940px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step-editor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .step-editor-note { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { width: min(680px, calc(100% - 24px)); padding-top: 16px; }
+      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 17px; }
+      .topbar-actions { width: 100%; justify-content: flex-start; }
+      .select-wrap { flex: 1 1 210px; }
+      .select-wrap select { max-width: none; width: 100%; }
+      .recipe-hero { align-items: flex-start; flex-direction: column; padding: 21px; gap: 17px; }
+      .hero-meta { justify-content: flex-start; max-width: none; }
+      .timer-grid { grid-template-columns: 1fr; }
+      .timer-card { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .app-shell { width: calc(100% - 20px); padding: 12px 0 24px; }
+      .brand-mark { width: 42px; height: 42px; border-radius: 13px; }
+      .brand-copy h1 { font-size: 17px; }
+      .brand-copy p { font-size: 11px; }
+      .topbar-actions { gap: 7px; }
+      .topbar-actions .btn { padding: 9px 11px; }
+      .select-wrap { flex-basis: 100%; }
+      .recipe-hero { border-radius: 22px; padding: 19px 17px; }
+      .recipe-hero h2 { font-size: 24px; }
+      .meta-pill { padding: 7px 9px; font-size: 11px; }
+      .timer-card { padding: 21px 17px 18px; border-radius: 23px; }
+      .time-display { font-size: clamp(70px, 23vw, 96px); }
+      .current-step h3 { font-size: 21px; }
+      .current-prompt { font-size: 13px; }
+      .controls { grid-template-columns: 1fr repeat(3, 48px); gap: 7px; }
+      .control-btn { min-width: 48px; height: 48px; }
+      .start-btn { min-height: 48px; }
+      .timeline-head { padding: 18px 17px 12px; }
+      .timeline { padding: 0 8px 10px; }
+      .timeline-item { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; padding: 12px 8px; }
+      .timeline-index { width: 29px; height: 29px; border-radius: 9px; }
+      .editor-card { padding: 18px 15px; border-radius: 22px; }
+      .editor-heading { flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.span-2, .field.span-4 { grid-column: auto; }
+      .step-editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+      .step-editor-grid .field:first-child,
+      .step-editor-note { grid-column: 1 / -1; }
+      .section-title { align-items: flex-start; flex-direction: column; }
+      .editor-footer { align-items: stretch; flex-direction: column; }
+      .editor-footer-group { display: grid; grid-template-columns: 1fr 1fr; }
+      .editor-footer-group .btn { width: 100%; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .keyboard-hints { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
+            <path d="M16 9h2a3 3 0 0 1 0 6h-2"/>
+            <path d="M7 3v2M11 2v3M15 3v2"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>冲泡时刻</h1>
+          <p>把每一段注水，变成清晰的提示</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="select-wrap">
+          <select id="recipeSelect" aria-label="选择冲煮配方"></select>
+        </div>
+        <button class="btn" id="newRecipeBtn" type="button">新建配方</button>
+        <button class="btn btn-primary" id="editRecipeBtn" type="button">编辑配方</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="timerView" class="view">
+        <div class="recipe-hero">
+          <div>
+            <div class="eyebrow">Brew Recipe</div>
+            <h2 id="recipeName">聪明杯 · 前街基础配方</h2>
+            <p class="recipe-subtitle" id="recipeSubtitle">15g 咖啡粉 · 225g 水 · 90°C</p>
+          </div>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+
+        <div class="timer-grid">
+          <section class="card timer-card" aria-label="冲煮计时器">
+            <div class="status-row">
+              <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">准备开始</span></div>
+              <div class="step-counter" id="stepCounter">步骤 1 / 4</div>
+            </div>
+
+            <div class="time-wrap">
+              <div class="time-display" id="stepTime" aria-live="off">00:30</div>
+              <div class="time-caption" id="timeCaption">本段剩余时间</div>
+            </div>
+
+            <div class="current-step">
+              <h3 id="currentStepTitle">闷蒸</h3>
+              <p class="current-prompt" id="currentPrompt" aria-live="polite">由中心向外缓慢注入 30g，确保粉层均匀湿润。</p>
+              <div class="metric-list" id="currentMetrics"></div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-labels">
+              <span id="stepElapsedLabel">本段 00:00</span>
+              <span id="totalElapsedLabel">总计时 00:00</span>
+            </div>
+
+            <div class="controls">
+              <button class="start-btn" id="startPauseBtn" type="button">开始冲煮</button>
+              <button class="control-btn" id="resetBtn" type="button" title="重置（R）" aria-label="重置计时器">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+              </button>
+              <button class="control-btn" id="nextBtn" type="button" title="下一段（N）" aria-label="跳到下一段">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 5 10 7-10 7V5Z"/><path d="M19 5v14"/>
+                </svg>
+              </button>
+              <button class="control-btn active" id="soundBtn" type="button" title="提醒声音" aria-label="关闭提醒声音" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="next-hint">
+              <span>下一段</span>
+              <strong id="nextStepHint">注水至总量 · 00:30</strong>
+            </div>
+          </section>
+
+          <section class="card timeline-card" aria-label="冲煮步骤">
+            <div class="timeline-head">
+              <h3>冲煮流程</h3>
+              <span id="totalDurationLabel">总时长 01:55</span>
+            </div>
+            <ol class="timeline" id="timeline"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="editorView" class="view" hidden>
+        <form class="card editor-card" id="recipeForm" novalidate>
+          <div class="editor-heading">
+            <div>
+              <div class="eyebrow">Recipe Editor</div>
+              <h2>编辑冲煮配方</h2>
+              <p>每一段都可以单独设置时长、目标水量、注水方式、水流和高度。目标水量填写累计克数。</p>
+            </div>
+            <button class="btn btn-ghost" id="cancelEditBtn" type="button">返回计时器</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="nameInput">配方名称</label>
+              <input id="nameInput" name="name" type="text" maxlength="60" required placeholder="例如：聪明杯 · 前街基础配方">
+            </div>
+            <div class="field span-2">
+              <label for="beanInput">咖啡豆</label>
+              <input id="beanInput" name="bean" type="text" maxlength="80" placeholder="例如：中浅烘焙 / 耶加雪菲">
+            </div>
+            <div class="field">
+              <label for="brewerInput">冲煮器具</label>
+              <input id="brewerInput" name="brewer" type="text" maxlength="60" placeholder="聪明杯 / V60 / 法压壶">
+            </div>
+            <div class="field">
+              <label for="grinderInput">磨豆机</label>
+              <input id="grinderInput" name="grinder" type="text" maxlength="60" placeholder="手摇或电动磨豆机">
+            </div>
+            <div class="field">
+              <label for="grindInput">研磨度</label>
+              <input id="grindInput" name="grind" type="text" maxlength="60" placeholder="中等研磨 / 刻度">
+            </div>
+            <div class="field">
+              <label for="tempInput">水温（°C）</label>
+              <input id="tempInput" name="temperature" type="number" min="1" max="100" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="doseInput">粉量（g）</label>
+              <input id="doseInput" name="dose" type="number" min="0.1" max="200" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="waterInput">总水量（g）</label>
+              <input id="waterInput" name="water" type="number" min="1" max="3000" step="1" inputmode="decimal">
+            </div>
+            <div class="field span-4">
+              <label for="notesInput">配方备注</label>
+              <textarea id="notesInput" name="notes" maxlength="500" placeholder="可填写来源、口感目标或调整记录"></textarea>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <div>
+              <h3>分段步骤</h3>
+              <p>示例：闷蒸 30g → 注至 225g → 浸泡 → 移杯开阀。</p>
+            </div>
+            <button class="btn btn-small" id="addStepBtn" type="button">+ 添加步骤</button>
+          </div>
+
+          <div class="step-editor-list" id="stepEditorList"></div>
+
+          <div class="editor-footer">
+            <div class="editor-footer-group">
+              <button class="btn btn-danger" id="deleteRecipeBtn" type="button">删除此配方</button>
+              <button class="btn" id="duplicateBtn" type="button">复制配方</button>
+              <button class="btn" id="exportBtn" type="button">导出 JSON</button>
+              <button class="btn" id="importBtn" type="button">导入 JSON</button>
+              <input id="importFile" type="file" accept="application/json,.json" hidden>
+            </div>
+            <div class="editor-footer-group">
+              <button class="btn" id="restoreSampleBtn" type="button">恢复示例</button>
+              <button class="btn btn-primary" id="saveRecipeBtn" type="button">保存配方</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="save-state" id="saveState">已自动保存到本机</span>
+      <span class="keyboard-hints"><kbd>Space</kbd> 开始/暂停 · <kbd>R</kbd> 重置 · <kbd>N</kbd> 下一段</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="stepEditorTemplate">
+    <article class="step-editor">
+      <div class="step-editor-head">
+        <strong class="step-editor-title">步骤</strong>
+        <div class="step-editor-actions">
+          <button class="btn btn-small step-up" type="button" title="上移">↑</button>
+          <button class="btn btn-small step-down" type="button" title="下移">↓</button>
+          <button class="btn btn-small btn-danger step-remove" type="button">删除</button>
+        </div>
+      </div>
+      <div class="step-editor-grid">
+        <div class="field">
+          <label>步骤名称</label>
+          <input data-field="title" type="text" maxlength="40" required placeholder="例如：闷蒸">
+        </div>
+        <div class="field">
+          <label>时长（秒）</label>
+          <input data-field="duration" type="number" min="1" max="3600" step="1" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label>目标水量（g）</label>
+          <input data-field="targetWater" type="number" min="0" max="5000" step="1" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label>注水方式</label>
+          <select data-field="pourStyle">
+            <option>中心注水</option>
+            <option>绕圈注水</option>
+            <option>定点注水</option>
+            <option>浸泡</option>
+            <option>搅拌</option>
+            <option>移杯开阀</option>
+            <option>等待滴滤</option>
+            <option>无需注水</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>水流</label>
+          <select data-field="flow">
+            <option>小水流</option>
+            <option>中水流</option>
+            <option>大水流</option>
+            <option>无</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>高度</label>
+          <select data-field="height">
+            <option>高位</option>
+            <option>中位</option>
+            <option>低位</option>
+            <option>无</option>
+          </select>
+        </div>
+        <div class="field step-editor-note">
+          <label>操作提示</label>
+          <input data-field="note" type="text" maxlength="180" placeholder="例如：从中心开始画圈，避免直接冲刷滤纸边缘。">
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "brewprompt.recipes.v1";
+      const CURRENT_KEY = "brewprompt.currentRecipe.v1";
+      const SOUND_KEY = "brewprompt.sound.v1";
+      const SEED_KEY = "brewprompt.seeded.v2";
+
+      const SAMPLE_RECIPE = {
+        id: "sample-clever-dripper",
+        name: "聪明杯 · 前街基础配方",
+        bean: "中浅烘焙咖啡豆",
+        brewer: "聪明杯 Clever Dripper",
+        grinder: "手摇 / 电动磨豆机",
+        grind: "中等研磨（约细砂糖）",
+        temperature: 90,
+        dose: 15,
+        water: 225,
+        notes: "示例参考前街咖啡聪明杯冲煮法。注水至 225g 的节奏设为 30 秒，可按个人习惯调整。",
+        steps: [
+          {
+            id: "sample-step-1",
+            title: "闷蒸",
+            duration: 30,
+            targetWater: 30,
+            pourStyle: "中心注水",
+            flow: "小水流",
+            height: "中位",
+            note: "由中心向外缓慢注入 30g，确保粉层均匀湿润。"
+          },
+          {
+            id: "sample-step-2",
+            title: "注水至总量",
+            duration: 30,
+            targetWater: 225,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "从中心开始画圈，避免直接冲刷滤纸边缘，注至 225g。"
+          },
+          {
+            id: "sample-step-3",
+            title: "加盖浸泡",
+            duration: 30,
+            targetWater: 225,
+            pourStyle: "浸泡",
+            flow: "无",
+            height: "无",
+            note: "轻轻搅拌一圈，盖上盖子，等待至 1:30。"
+          },
+          {
+            id: "sample-step-4",
+            title: "移杯开阀滴滤",
+            duration: 25,
+            targetWater: 225,
+            pourStyle: "移杯开阀",
+            flow: "无",
+            height: "无",
+            note: "放到分享壶或杯子上打开阀门，等待滴滤完成。"
+          }
+        ]
+      };
+
+      const KASUYA_RECIPE = {
+        id: "kasuya-new-hybrid-clever",
+        name: "粕谷哲 · 新混合冲煮法（聪明杯）",
+        bean: "中浅烘焙单品豆（演示：翡翠庄园·钻石山）",
+        brewer: "Hario V60 聪明杯",
+        grinder: "EK43 / 手摇磨豆机",
+        grind: "细砂糖研磨，EK43 10 刻度（20号筛网通过率 75%）",
+        temperature: 92,
+        dose: 20,
+        water: 300,
+        notes: "来源：前街咖啡 2026-12-25 更新《手冲咖啡冲煮｜世界冠军粕谷哲的混合冲煮法是什么？》（https://www.qianjiecoffee.com/a148）。前三段 92°C，第四段降温至 70–80°C；总用时约 3:20。",
+        steps: [
+          {
+            id: "kasuya-step-1",
+            title: "关阀浸泡闷蒸",
+            duration: 40,
+            targetWater: 40,
+            pourStyle: "浸泡",
+            flow: "无",
+            height: "无",
+            note: "关闭聪明杯阀门，注入粉量 2 倍的水 40g，浸泡闷蒸 40 秒，让排气更充分。"
+          },
+          {
+            id: "kasuya-step-2",
+            title: "开阀放出咖啡液",
+            duration: 20,
+            targetWater: 40,
+            pourStyle: "移杯开阀",
+            flow: "无",
+            height: "无",
+            note: "放到分享壶上打开阀门，把闷蒸阶段的咖啡液放干净。"
+          },
+          {
+            id: "kasuya-step-3",
+            title: "第二段注水至 120g",
+            duration: 25,
+            targetWater: 120,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "中位",
+            note: "阀门保持打开，小水流从中心向外绕圈注 80g，至电子秤显示 120g，用时 20–30 秒。"
+          },
+          {
+            id: "kasuya-step-4",
+            title: "等待滴滤",
+            duration: 25,
+            targetWater: 120,
+            pourStyle: "等待滴滤",
+            flow: "无",
+            height: "无",
+            note: "阀门保持打开，等咖啡液滴滤得差不多，准备第三段注水。"
+          },
+          {
+            id: "kasuya-step-5",
+            title: "第三段注水至 200g",
+            duration: 20,
+            targetWater: 200,
+            pourStyle: "绕圈注水",
+            flow: "小水流",
+            height: "中位",
+            note: "阀门仍打开，小水流绕圈注 80g 至 200g；同时把壶中热水降温至 70–80°C。"
+          },
+          {
+            id: "kasuya-step-6",
+            title: "关阀注水并浸泡",
+            duration: 35,
+            targetWater: 300,
+            pourStyle: "定点注水",
+            flow: "大水流",
+            height: "中位",
+            note: "约 2:10 时关闭阀门，一口气注入 70–80°C 热水 100g 至 300g，浸泡至 2:45。"
+          },
+          {
+            id: "kasuya-step-7",
+            title: "开阀滴滤完成",
+            duration: 35,
+            targetWater: 300,
+            pourStyle: "移杯开阀",
+            flow: "无",
+            height: "无",
+            note: "2:45 开阀结束浸泡，等待咖啡液全部滴出后移除滤杯，摇匀享用。总用时约 3:20。"
+          }
+        ]
+      };
+
+      const JINLONGYU_RECIPE = {
+        id: "charles-jinlongyu-hot",
+        name: "查老师 · 金龙鱼 1:1:1（热冲）",
+        bean: "浅至中烘焙咖啡豆",
+        brewer: "常规手冲滤杯（V60 / 蛋糕杯均可）",
+        grinder: "手摇 / 电动磨豆机",
+        grind: "比平时手冲略细；以总时长 2:00±15 秒为准",
+        temperature: 92,
+        dose: 20,
+        water: 300,
+        notes: "来源：查老师（Charles）金龙鱼 1:1:1 手冲法，见表态网 2021-07-04 文章（https://www.163.com/dy/article/GE222LH405188NOL.html）。浅烘 90–93°C，中烘 85–90°C，深烘 85°C 以下；总水量三等份，0/30/60 秒各注一份，水流大小不限，只要打湿全部咖啡粉。",
+        steps: [
+          {
+            id: "jinlongyu-hot-1",
+            title: "第一段注水 100g",
+            duration: 30,
+            targetWater: 100,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "0 秒快速注入 100g，把所有咖啡粉打湿即可；水流大小不必刻意控制，尽量在 20 秒内完成。"
+          },
+          {
+            id: "jinlongyu-hot-2",
+            title: "第二段注水 100g",
+            duration: 30,
+            targetWater: 200,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "30 秒时再注入 100g，至电子秤累计 200g；同样只要均匀打湿粉层。"
+          },
+          {
+            id: "jinlongyu-hot-3",
+            title: "第三段注水 100g",
+            duration: 30,
+            targetWater: 300,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "60 秒时注入最后 100g，至累计 300g。"
+          },
+          {
+            id: "jinlongyu-hot-4",
+            title: "等待滴滤完成",
+            duration: 30,
+            targetWater: 300,
+            pourStyle: "等待滴滤",
+            flow: "无",
+            height: "无",
+            note: "让咖啡自然滴完，总时长控制在 2:00±15 秒；太快就调细研磨，太慢就调粗。"
+          }
+        ]
+      };
+
+      const JINLONGYU_ICE_RECIPE = {
+        id: "charles-jinlongyu-ice",
+        name: "查老师 · 金龙鱼急冻冰冲",
+        bean: "浅至中烘焙咖啡豆",
+        brewer: "常规手冲滤杯 + 装满冰块的分享壶",
+        grinder: "手摇 / 电动磨豆机",
+        grind: "比平时手冲略细；以总时长 2:00±15 秒为准",
+        temperature: 92,
+        dose: 20,
+        water: 180,
+        notes: "来源：查老师「金龙鱼二分钟，热冲冰咖啡」。公式：冰咖啡热水量 = 原热冲水量 W × 0.6（20g 粉原 300g 水 → 180g 热水），下壶装满冰块；热水按 0/30/60 秒三等份注入，滴完控制在 2:00±15 秒，最后搅拌降温享用。",
+        steps: [
+          {
+            id: "jinlongyu-ice-1",
+            title: "第一段注水 60g",
+            duration: 30,
+            targetWater: 60,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "0 秒注入 60g 热水，打湿全部咖啡粉；下壶预先装满冰块。"
+          },
+          {
+            id: "jinlongyu-ice-2",
+            title: "第二段注水 60g",
+            duration: 30,
+            targetWater: 120,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "30 秒时再注入 60g，至累计 120g。"
+          },
+          {
+            id: "jinlongyu-ice-3",
+            title: "第三段注水 60g",
+            duration: 30,
+            targetWater: 180,
+            pourStyle: "绕圈注水",
+            flow: "中水流",
+            height: "中位",
+            note: "60 秒时注入最后 60g，至累计 180g。"
+          },
+          {
+            id: "jinlongyu-ice-4",
+            title: "等待滴滤并摇匀",
+            duration: 30,
+            targetWater: 180,
+            pourStyle: "等待滴滤",
+            flow: "无",
+            height: "无",
+            note: "滴完总时长控制在 2:00±15 秒；取下滤杯，摇晃分享壶让冰块融化并混合均匀。"
+          }
+        ]
+      };
+
+      const SEED_RECIPES = [KASUYA_RECIPE, JINLONGYU_RECIPE, JINLONGYU_ICE_RECIPE, SAMPLE_RECIPE];
+
+      const $ = (id) => document.getElementById(id);
+      const clone = (value) => JSON.parse(JSON.stringify(value));
+      const uid = (prefix = "id") => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+      const els = {
+        recipeSelect: $("recipeSelect"),
+        newRecipeBtn: $("newRecipeBtn"),
+        editRecipeBtn: $("editRecipeBtn"),
+        timerView: $("timerView"),
+        editorView: $("editorView"),
+        recipeName: $("recipeName"),
+        recipeSubtitle: $("recipeSubtitle"),
+        heroMeta: $("heroMeta"),
+        statusPill: $("statusPill"),
+        statusText: $("statusText"),
+        stepCounter: $("stepCounter"),
+        stepTime: $("stepTime"),
+        timeCaption: $("timeCaption"),
+        currentStepTitle: $("currentStepTitle"),
+        currentPrompt: $("currentPrompt"),
+        currentMetrics: $("currentMetrics"),
+        progressBar: $("progressBar"),
+        stepElapsedLabel: $("stepElapsedLabel"),
+        totalElapsedLabel: $("totalElapsedLabel"),
+        startPauseBtn: $("startPauseBtn"),
+        resetBtn: $("resetBtn"),
+        nextBtn: $("nextBtn"),
+        soundBtn: $("soundBtn"),
+        nextStepHint: $("nextStepHint"),
+        timeline: $("timeline"),
+        totalDurationLabel: $("totalDurationLabel"),
+        recipeForm: $("recipeForm"),
+        cancelEditBtn: $("cancelEditBtn"),
+        nameInput: $("nameInput"),
+        beanInput: $("beanInput"),
+        brewerInput: $("brewerInput"),
+        grinderInput: $("grinderInput"),
+        grindInput: $("grindInput"),
+        tempInput: $("tempInput"),
+        doseInput: $("doseInput"),
+        waterInput: $("waterInput"),
+        notesInput: $("notesInput"),
+        stepEditorList: $("stepEditorList"),
+        addStepBtn: $("addStepBtn"),
+        deleteRecipeBtn: $("deleteRecipeBtn"),
+        duplicateBtn: $("duplicateBtn"),
+        exportBtn: $("exportBtn"),
+        importBtn: $("importBtn"),
+        importFile: $("importFile"),
+        restoreSampleBtn: $("restoreSampleBtn"),
+        saveRecipeBtn: $("saveRecipeBtn"),
+        saveState: $("saveState"),
+        toast: $("toast"),
+        stepEditorTemplate: $("stepEditorTemplate")
+      };
+
+      let recipes = loadRecipes();
+      let currentRecipeId = loadCurrentId();
+      let soundEnabled = loadSoundPreference();
+      let audioContext = null;
+      let toastTimer = null;
+      let wakeLock = null;
+      let storageAvailable = true;
+
+      // 计时内部状态统一用「毫秒」；配方 step.duration 用「秒」，显示时须换算
+      const timer = {
+        status: "idle",
+        index: 0,
+        stepElapsed: 0,
+        totalElapsed: 0,
+        lastTimestamp: 0,
+        rafId: 0,
+        countdownBeepSec: 5
+      };
+
+      function loadRecipes() {
+        let stored = [];
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) stored = parsed.filter(isRecipeShape).map(normalizeRecipe);
+          }
+        } catch (error) {
+          stored = [];
+        }
+        const existingIds = new Set(stored.map((recipe) => recipe.id));
+        const missingSeeds = SEED_RECIPES.filter((recipe) => !existingIds.has(recipe.id)).map(clone);
+        try {
+          if (!localStorage.getItem(SEED_KEY)) {
+            localStorage.setItem(SEED_KEY, "1");
+            localStorage.setItem(CURRENT_KEY, KASUYA_RECIPE.id);
+          }
+        } catch (error) {
+          /* localStorage unavailable */
+        }
+        return [...missingSeeds, ...stored];
+      }
+
+      function loadCurrentId() {
+        try { return localStorage.getItem(CURRENT_KEY) || recipes[0].id; }
+        catch (error) { return recipes[0].id; }
+      }
+
+      function loadSoundPreference() {
+        try {
+          const saved = localStorage.getItem(SOUND_KEY);
+          return saved === null ? true : saved === "true";
+        } catch (error) {
+          return true;
+        }
+      }
+
+      function isRecipeShape(recipe) {
+        return recipe && typeof recipe.id === "string" && typeof recipe.name === "string" && Array.isArray(recipe.steps) && recipe.steps.length > 0;
+      }
+
+      function normalizeRecipe(recipe) {
+        return {
+          id: recipe.id,
+          name: String(recipe.name || "未命名配方").slice(0, 60),
+          bean: String(recipe.bean || "").slice(0, 80),
+          brewer: String(recipe.brewer || "").slice(0, 60),
+          grinder: String(recipe.grinder || "").slice(0, 60),
+          grind: String(recipe.grind || "").slice(0, 60),
+          temperature: Number(recipe.temperature) || 0,
+          dose: Number(recipe.dose) || 0,
+          water: Number(recipe.water) || 0,
+          notes: String(recipe.notes || "").slice(0, 500),
+          steps: recipe.steps.map((step, index) => ({
+            id: String(step.id || uid("step")),
+            title: String(step.title || `步骤 ${index + 1}`).slice(0, 40),
+            duration: Math.max(1, Number(step.duration) || 1),
+            targetWater: Math.max(0, Number(step.targetWater) || 0),
+            pourStyle: String(step.pourStyle || "无需注水").slice(0, 30),
+            flow: String(step.flow || "无").slice(0, 20),
+            height: String(step.height || "无").slice(0, 20),
+            note: String(step.note || "").slice(0, 180)
+          }))
+        };
+      }
+
+      function currentRecipe() {
+        return recipes.find((recipe) => recipe.id === currentRecipeId) || recipes[0];
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+          localStorage.setItem(CURRENT_KEY, currentRecipeId);
+          localStorage.setItem(SOUND_KEY, String(soundEnabled));
+          storageAvailable = true;
+          const now = new Date();
+          const time = now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+          els.saveState.textContent = `已自动保存到本机 · ${time}`;
+        } catch (error) {
+          storageAvailable = false;
+          els.saveState.textContent = "浏览器未允许本地保存，当前修改可能在关闭后丢失";
+          showToast("本地保存不可用，请检查浏览器隐私设置。");
+        }
+      }
+
+      function formatClock(totalSeconds) {
+        const seconds = Math.max(0, Math.ceil(totalSeconds));
+        const minutes = Math.floor(seconds / 60);
+        const rest = seconds % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
+      }
+
+      function formatDuration(totalSeconds) {
+        const seconds = Math.max(0, Math.round(totalSeconds));
+        if (seconds < 60) return `${seconds} 秒`;
+        const minutes = Math.floor(seconds / 60);
+        const rest = seconds % 60;
+        return rest ? `${minutes} 分 ${rest} 秒` : `${minutes} 分钟`;
+      }
+
+      function totalDuration(recipe = currentRecipe()) {
+        return recipe.steps.reduce((sum, step) => sum + step.duration, 0);
+      }
+
+      function stepStartTime(index, recipe = currentRecipe()) {
+        return recipe.steps.slice(0, index).reduce((sum, step) => sum + step.duration, 0);
+      }
+
+      function stepWaterAmount(step, index, recipe = currentRecipe()) {
+        const previous = index > 0 ? Number(recipe.steps[index - 1].targetWater) || 0 : 0;
+        return Math.max(0, (Number(step.targetWater) || 0) - previous);
+      }
+
+      function renderRecipeSelect() {
+        els.recipeSelect.replaceChildren();
+        recipes.forEach((recipe) => {
+          const option = document.createElement("option");
+          option.value = recipe.id;
+          option.textContent = recipe.name;
+          els.recipeSelect.appendChild(option);
+        });
+        els.recipeSelect.value = currentRecipeId;
+      }
+
+      function renderSummary() {
+        const recipe = currentRecipe();
+        els.recipeName.textContent = recipe.name;
+        const ratio = recipe.dose > 0 ? `1:${(recipe.water / recipe.dose).toFixed(1).replace(/\.0$/, "")}` : "—";
+        els.recipeSubtitle.textContent = `${recipe.dose || "—"}g 咖啡粉 · ${recipe.water || "—"}g 水 · ${recipe.temperature || "—"}°C · ${ratio}`;
+        els.heroMeta.replaceChildren();
+
+        const meta = [
+          ["器具", recipe.brewer || "未填写"],
+          ["研磨", recipe.grind || "未填写"],
+          ["总时长", formatClock(totalDuration(recipe))]
+        ];
+        meta.forEach(([label, value]) => {
+          const pill = document.createElement("span");
+          pill.className = "meta-pill";
+          const labelNode = document.createElement("span");
+          labelNode.textContent = label;
+          const strong = document.createElement("strong");
+          strong.textContent = value;
+          pill.append(labelNode, strong);
+          els.heroMeta.appendChild(pill);
+        });
+      }
+
+      function renderTimeline() {
+        const recipe = currentRecipe();
+        els.timeline.replaceChildren();
+        els.totalDurationLabel.textContent = `总时长 ${formatClock(totalDuration(recipe))}`;
+
+        recipe.steps.forEach((step, index) => {
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "timeline-item";
+          button.dataset.stepIndex = String(index);
+          button.setAttribute("aria-label", `跳到第 ${index + 1} 段：${step.title}`);
+
+          const indexNode = document.createElement("span");
+          indexNode.className = "timeline-index";
+          indexNode.textContent = String(index + 1).padStart(2, "0");
+
+          const body = document.createElement("span");
+          body.className = "timeline-body";
+          const title = document.createElement("span");
+          title.className = "timeline-title";
+          title.textContent = step.title;
+          const water = stepWaterAmount(step, index, recipe);
+          if (water > 0) {
+            const tag = document.createElement("span");
+            tag.className = "tiny-tag";
+            tag.textContent = `+${water}g`;
+            title.appendChild(tag);
+          }
+          const desc = document.createElement("span");
+          desc.className = "timeline-desc";
+          const detailParts = [step.pourStyle];
+          if (step.flow && step.flow !== "无") detailParts.push(step.flow);
+          if (step.height && step.height !== "无") detailParts.push(step.height);
+          desc.textContent = `${detailParts.join(" · ")}${step.note ? `｜${step.note}` : ""}`;
+          body.append(title, desc);
+
+          const time = document.createElement("span");
+          time.className = "timeline-time";
+          time.textContent = formatClock(step.duration);
+
+          button.append(indexNode, body, time);
+          button.addEventListener("click", () => jumpToStep(index));
+          item.appendChild(button);
+          els.timeline.appendChild(item);
+        });
+
+        updateTimelineState();
+      }
+
+      function updateTimelineState() {
+        const items = els.timeline.querySelectorAll(".timeline-item");
+        items.forEach((item, index) => {
+          item.classList.toggle("active", index === timer.index && timer.status !== "finished");
+          item.classList.toggle("completed", index < timer.index || timer.status === "finished");
+          if (index === timer.index && timer.status !== "finished") {
+            item.setAttribute("aria-current", "step");
+          } else {
+            item.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function addMetric(label, value, type = "") {
+        const chip = document.createElement("span");
+        chip.className = `metric ${type}`.trim();
+        const labelNode = document.createElement("span");
+        labelNode.textContent = label;
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+        chip.append(labelNode, strong);
+        els.currentMetrics.appendChild(chip);
+      }
+
+      function renderTimer() {
+        const recipe = currentRecipe();
+        const step = recipe.steps[timer.index];
+        const finished = timer.status === "finished";
+        const stepElapsedSec = timer.stepElapsed / 1000;
+        const totalElapsedSec = timer.totalElapsed / 1000;
+        const remaining = finished ? 0 : Math.max(0, step.duration - stepElapsedSec);
+        const progress = finished ? 100 : Math.min(100, (stepElapsedSec / step.duration) * 100);
+
+        els.statusPill.className = `status-pill ${timer.status}`;
+        const statusMap = {
+          idle: "准备开始",
+          running: "冲煮进行中",
+          paused: "已暂停",
+          finished: "冲煮完成"
+        };
+        els.statusText.textContent = statusMap[timer.status];
+        els.stepCounter.textContent = finished ? `全部 ${recipe.steps.length} 段已完成` : `步骤 ${timer.index + 1} / ${recipe.steps.length}`;
+        const inCountdown = !finished && timer.status === "running" && remaining > 0 && remaining <= 5;
+        els.stepTime.textContent = formatClock(remaining);
+        els.stepTime.classList.toggle("countdown", inCountdown);
+        els.timeCaption.classList.toggle("countdown", inCountdown);
+        els.timeCaption.textContent = finished ? "本次冲煮总用时"
+          : inCountdown ? `即将切换 · ${Math.ceil(remaining)} 秒`
+          : timer.status === "paused" ? "已暂停 · 本段剩余" : "本段剩余时间";
+
+        if (finished) {
+          els.currentStepTitle.textContent = "冲煮完成";
+          els.currentPrompt.textContent = "咖啡已经准备好，慢慢享用。";
+          els.currentMetrics.replaceChildren();
+          addMetric("总用时", formatClock(totalDuration(recipe)));
+          els.progressBar.style.width = "100%";
+          els.stepElapsedLabel.textContent = "全部完成";
+          els.totalElapsedLabel.textContent = `总计时 ${formatClock(totalElapsedSec)}`;
+          els.nextStepHint.textContent = "已完成";
+          els.startPauseBtn.textContent = "再冲一次";
+        } else {
+          els.currentStepTitle.textContent = step.title;
+          els.currentPrompt.textContent = step.note || `${step.pourStyle}，保持节奏。`;
+          els.currentMetrics.replaceChildren();
+          const water = stepWaterAmount(step, timer.index, recipe);
+          if (water > 0) {
+            addMetric("本段注水", `+${water}g`, "water");
+            addMetric("目标水量", `${step.targetWater}g`, "water");
+          } else {
+            addMetric("目标水量", `${step.targetWater}g`, "water");
+          }
+          addMetric("方式", step.pourStyle);
+          if (step.flow && step.flow !== "无") addMetric("水流", step.flow);
+          if (step.height && step.height !== "无") addMetric("高度", step.height);
+          els.progressBar.style.width = `${progress}%`;
+          els.stepElapsedLabel.textContent = `本段 ${formatClock(stepElapsedSec)}`;
+          els.totalElapsedLabel.textContent = `总计时 ${formatClock(totalElapsedSec)}`;
+          const next = recipe.steps[timer.index + 1];
+          els.nextStepHint.textContent = next ? `${next.title} · ${formatClock(next.duration)}` : "最后一段";
+          els.startPauseBtn.textContent = timer.status === "running" ? "暂停" : timer.status === "paused" ? "继续冲煮" : "开始冲煮";
+        }
+
+        updateTimelineState();
+      }
+
+      function renderAll() {
+        if (!recipes.some((recipe) => recipe.id === currentRecipeId)) currentRecipeId = recipes[0].id;
+        renderRecipeSelect();
+        renderSummary();
+        resetTimer(false);
+        renderTimeline();
+      }
+
+      function resetTimer(announce = true) {
+        cancelAnimationFrame(timer.rafId);
+        timer.status = "idle";
+        timer.index = 0;
+        timer.stepElapsed = 0;
+        timer.totalElapsed = 0;
+        timer.lastTimestamp = 0;
+        timer.countdownBeepSec = 5;
+        releaseWakeLock();
+        renderTimer();
+        if (announce) showToast("计时器已重置。");
+      }
+
+      function startPause() {
+        if (timer.status === "finished") resetTimer(false);
+        if (timer.status === "running") {
+          pauseTimer();
+          return;
+        }
+        timer.status = "running";
+        timer.lastTimestamp = performance.now();
+        ensureAudio();
+        requestWakeLock();
+        timer.rafId = requestAnimationFrame(tick);
+        renderTimer();
+      }
+
+      function pauseTimer() {
+        cancelAnimationFrame(timer.rafId);
+        timer.status = "paused";
+        releaseWakeLock();
+        renderTimer();
+      }
+
+      function tick(timestamp) {
+        if (timer.status !== "running") return;
+        const delta = Math.max(0, timestamp - timer.lastTimestamp);
+        timer.lastTimestamp = timestamp;
+        timer.stepElapsed += delta;
+        timer.totalElapsed += delta;
+
+        const recipe = currentRecipe();
+        let step = recipe.steps[timer.index];
+        while (timer.stepElapsed >= step.duration * 1000 && timer.index < recipe.steps.length - 1) {
+          timer.stepElapsed -= step.duration * 1000;
+          timer.index += 1;
+          timer.countdownBeepSec = 5;
+          step = recipe.steps[timer.index];
+          onStepTransition(step, timer.index);
+        }
+
+        if (timer.index === recipe.steps.length - 1 && timer.stepElapsed >= step.duration * 1000) {
+          timer.stepElapsed = step.duration * 1000;
+          timer.totalElapsed = totalDuration(recipe) * 1000;
+          timer.status = "finished";
+          onFinish();
+          renderTimer();
+          return;
+        }
+
+        const remainingMs = step.duration * 1000 - timer.stepElapsed;
+        const remainingWholeSec = Math.ceil(remainingMs / 1000);
+        if (remainingMs > 0 && remainingMs <= 5000 && remainingWholeSec <= timer.countdownBeepSec) {
+          timer.countdownBeepSec = remainingWholeSec - 1;
+          playTone("countdown", remainingWholeSec);
+          if (navigator.vibrate) navigator.vibrate(remainingWholeSec === 1 ? 45 : 25);
+        }
+
+        renderTimer();
+        timer.rafId = requestAnimationFrame(tick);
+      }
+
+      function jumpToStep(index) {
+        if (timer.status === "running") {
+          showToast("请先暂停计时，再跳转到其他步骤。");
+          return;
+        }
+        const recipe = currentRecipe();
+        timer.index = Math.min(Math.max(0, index), recipe.steps.length - 1);
+        timer.stepElapsed = 0;
+        timer.totalElapsed = stepStartTime(timer.index, recipe) * 1000;
+        timer.countdownBeepSec = 5;
+        timer.status = "idle";
+        releaseWakeLock();
+        renderTimer();
+      }
+
+      function nextStep() {
+        const recipe = currentRecipe();
+        if (timer.status === "finished") {
+          showToast("已经到最后一段了。");
+          return;
+        }
+        if (timer.index >= recipe.steps.length - 1) {
+          timer.stepElapsed = recipe.steps[timer.index].duration * 1000;
+          timer.totalElapsed = totalDuration(recipe) * 1000;
+          timer.status = "finished";
+          onFinish();
+          renderTimer();
+          return;
+        }
+        timer.index += 1;
+        timer.stepElapsed = 0;
+        timer.totalElapsed = stepStartTime(timer.index, recipe) * 1000;
+        timer.countdownBeepSec = 5;
+        onStepTransition(recipe.steps[timer.index], timer.index);
+        renderTimer();
+      }
+
+      function onStepTransition(step, index) {
+        playTone("step");
+        if (navigator.vibrate) navigator.vibrate([60, 50, 60]);
+        const recipe = currentRecipe();
+        const water = stepWaterAmount(step, index, recipe);
+        const waterText = water > 0 ? `，注水 ${water} 克` : "";
+        showToast(`下一段：${step.title}${waterText}`);
+      }
+
+      function onFinish() {
+        playTone("finish");
+        if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 120]);
+        releaseWakeLock();
+        showToast("冲煮完成，咖啡准备好了。");
+      }
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioContext) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) audioContext = new AudioCtx();
+          }
+          if (audioContext && audioContext.state === "suspended") audioContext.resume();
+          return audioContext;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function playTone(type, second) {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        let pattern;
+        let peak = 0.18;
+        if (type === "countdown") {
+          const n = Math.max(1, Math.min(5, Number(second) || 1));
+          const freq = [660, 700, 740, 800, 880][5 - n];
+          pattern = n === 1 ? [[freq, 0, 0.16], [freq * 1.25, 0.10, 0.18]] : [[freq, 0, 0.13]];
+          peak = 0.24;
+        } else {
+          const patterns = {
+            pre: [[660, 0, 0.12]],
+            step: [[740, 0, 0.12], [980, 0.16, 0.16]],
+            finish: [[660, 0, 0.14], [830, 0.18, 0.14], [1100, 0.36, 0.24]]
+          };
+          pattern = patterns[type] || patterns.step;
+        }
+        pattern.forEach(([frequency, delay, duration]) => {
+          const oscillator = ctx.createOscillator();
+          const gain = ctx.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          const start = ctx.currentTime + delay;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(ctx.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.02);
+        });
+      }
+
+      async function requestWakeLock() {
+        if (!("wakeLock" in navigator)) return;
+        try {
+          wakeLock = await navigator.wakeLock.request("screen");
+          wakeLock.addEventListener("release", () => { wakeLock = null; });
+        } catch (error) {
+          wakeLock = null;
+        }
+      }
+
+      async function releaseWakeLock() {
+        if (!wakeLock) return;
+        try { await wakeLock.release(); } catch (error) { /* no-op */ }
+        wakeLock = null;
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2800);
+      }
+
+      function openEditor() {
+        if (timer.status === "running") pauseTimer();
+        const recipe = currentRecipe();
+        els.nameInput.value = recipe.name;
+        els.beanInput.value = recipe.bean;
+        els.brewerInput.value = recipe.brewer;
+        els.grinderInput.value = recipe.grinder;
+        els.grindInput.value = recipe.grind;
+        els.tempInput.value = recipe.temperature || "";
+        els.doseInput.value = recipe.dose || "";
+        els.waterInput.value = recipe.water || "";
+        els.notesInput.value = recipe.notes;
+        renderStepEditors(recipe.steps);
+        els.timerView.hidden = true;
+        els.editorView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeEditor() {
+        els.editorView.hidden = true;
+        els.timerView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderStepEditors(steps) {
+        els.stepEditorList.replaceChildren();
+        steps.forEach((step, index) => addStepEditor(step, index));
+        updateStepEditorLabels();
+      }
+
+      function addStepEditor(step = {}, explicitIndex) {
+        const card = els.stepEditorTemplate.content.firstElementChild.cloneNode(true);
+        const values = {
+          title: step.title || `步骤 ${explicitIndex ?? els.stepEditorList.children.length + 1}`,
+          duration: step.duration || 30,
+          targetWater: step.targetWater ?? 0,
+          pourStyle: step.pourStyle || "无需注水",
+          flow: step.flow || "无",
+          height: step.height || "无",
+          note: step.note || ""
+        };
+        card.querySelectorAll("[data-field]").forEach((input) => {
+          input.value = values[input.dataset.field];
+        });
+        card.querySelector(".step-remove").addEventListener("click", () => {
+          if (els.stepEditorList.children.length <= 1) {
+            showToast("至少保留一个步骤。");
+            return;
+          }
+          card.remove();
+          updateStepEditorLabels();
+        });
+        card.querySelector(".step-up").addEventListener("click", () => moveStepEditor(card, -1));
+        card.querySelector(".step-down").addEventListener("click", () => moveStepEditor(card, 1));
+        els.stepEditorList.appendChild(card);
+        updateStepEditorLabels();
+        return card;
+      }
+
+      function moveStepEditor(card, direction) {
+        if (direction < 0 && card.previousElementSibling) {
+          els.stepEditorList.insertBefore(card, card.previousElementSibling);
+        } else if (direction > 0 && card.nextElementSibling) {
+          els.stepEditorList.insertBefore(card.nextElementSibling, card);
+        }
+        updateStepEditorLabels();
+      }
+
+      function updateStepEditorLabels() {
+        Array.from(els.stepEditorList.children).forEach((card, index) => {
+          card.querySelector(".step-editor-title").textContent = `步骤 ${index + 1}`;
+          card.querySelector(".step-up").disabled = index === 0;
+          card.querySelector(".step-down").disabled = index === els.stepEditorList.children.length - 1;
+          card.querySelector(".step-up").style.opacity = index === 0 ? ".4" : "1";
+          card.querySelector(".step-down").style.opacity = index === els.stepEditorList.children.length - 1 ? ".4" : "1";
+        });
+      }
+
+      function readEditor() {
+        const steps = Array.from(els.stepEditorList.children).map((card, index) => {
+          const data = {};
+          card.querySelectorAll("[data-field]").forEach((input) => { data[input.dataset.field] = input.value; });
+          return {
+            id: uid("step"),
+            title: data.title.trim() || `步骤 ${index + 1}`,
+            duration: Number(data.duration),
+            targetWater: Number(data.targetWater),
+            pourStyle: data.pourStyle,
+            flow: data.flow,
+            height: data.height,
+            note: data.note.trim()
+          };
+        });
+
+        return {
+          id: currentRecipe().id,
+          name: els.nameInput.value,
+          bean: els.beanInput.value,
+          brewer: els.brewerInput.value,
+          grinder: els.grinderInput.value,
+          grind: els.grindInput.value,
+          temperature: Number(els.tempInput.value),
+          dose: Number(els.doseInput.value),
+          water: Number(els.waterInput.value),
+          notes: els.notesInput.value,
+          steps
+        };
+      }
+
+      function validateRecipe(recipe) {
+        if (!recipe || typeof recipe.name !== "string" || !recipe.name.trim()) return "请填写配方名称。";
+        if (!Array.isArray(recipe.steps) || !recipe.steps.length) return "至少需要一个步骤。";
+        if (!Number.isFinite(recipe.temperature) || recipe.temperature <= 0 || recipe.temperature > 100) return "水温需要在 1–100°C 之间。";
+        if (!Number.isFinite(recipe.dose) || recipe.dose <= 0) return "请填写有效的咖啡粉量。";
+        if (!Number.isFinite(recipe.water) || recipe.water <= 0) return "请填写有效的总水量。";
+        let previousWater = 0;
+        for (let index = 0; index < recipe.steps.length; index += 1) {
+          const step = recipe.steps[index];
+          if (!step || typeof step.title !== "string" || !step.title.trim()) return `第 ${index + 1} 段缺少步骤名称。`;
+          if (!Number.isFinite(step.duration) || step.duration < 1) return `第 ${index + 1} 段时长需要大于 0 秒。`;
+          if (!Number.isFinite(step.targetWater) || step.targetWater < 0) return `第 ${index + 1} 段目标水量无效。`;
+          if (step.targetWater < previousWater) return `第 ${index + 1} 段目标水量不能少于上一段。`;
+          if (step.targetWater > recipe.water) return `第 ${index + 1} 段目标水量不能超过总水量。`;
+          previousWater = step.targetWater;
+        }
+        if (recipe.steps[recipe.steps.length - 1].targetWater !== recipe.water) return "最后一段的目标水量应与总水量一致。";
+        return "";
+      }
+
+      function saveRecipe() {
+        const draft = readEditor();
+        const error = validateRecipe(draft);
+        if (error) {
+          showToast(error);
+          return;
+        }
+        const recipe = normalizeRecipe(draft);
+        const index = recipes.findIndex((item) => item.id === recipe.id);
+        if (index >= 0) recipes[index] = recipe;
+        else recipes.push(recipe);
+        currentRecipeId = recipe.id;
+        persist();
+        closeEditor();
+        renderAll();
+        showToast("配方已保存。");
+      }
+
+      function createNewRecipe() {
+        const base = currentRecipe();
+        const recipe = normalizeRecipe({
+          ...clone(base),
+          id: uid("recipe"),
+          name: `${base.name} 副本`,
+          steps: clone(base.steps).map((step) => ({ ...step, id: uid("step") }))
+        });
+        recipes.push(recipe);
+        currentRecipeId = recipe.id;
+        persist();
+        renderAll();
+        openEditor();
+        showToast("已创建配方副本，可以直接修改。");
+      }
+
+      function deleteCurrentRecipe() {
+        if (recipes.length <= 1) {
+          showToast("至少保留一份配方。");
+          return;
+        }
+        const recipe = currentRecipe();
+        if (!window.confirm(`确定删除“${recipe.name}”吗？此操作无法撤销。`)) return;
+        recipes = recipes.filter((item) => item.id !== recipe.id);
+        currentRecipeId = recipes[0].id;
+        persist();
+        closeEditor();
+        renderAll();
+        showToast("配方已删除。");
+      }
+
+      function duplicateCurrentRecipe() {
+        const draft = readEditor();
+        const error = validateRecipe(draft);
+        if (error) {
+          showToast(error);
+          return;
+        }
+        const base = normalizeRecipe(draft);
+        const recipe = normalizeRecipe({
+          ...clone(base),
+          id: uid("recipe"),
+          name: `${base.name} 副本`,
+          steps: clone(base.steps).map((step) => ({ ...step, id: uid("step") }))
+        });
+        recipes.push(recipe);
+        currentRecipeId = recipe.id;
+        persist();
+        closeEditor();
+        renderAll();
+        openEditor();
+        showToast("已复制当前配方。");
+      }
+
+      function restoreSample() {
+        if (!window.confirm("用示例聪明杯配方替换当前编辑内容吗？未保存的修改会丢失。")) return;
+        const sample = clone(SAMPLE_RECIPE);
+        sample.id = currentRecipe().id;
+        sample.name = currentRecipe().name;
+        sample.steps = sample.steps.map((step) => ({ ...step, id: uid("step") }));
+        const index = recipes.findIndex((item) => item.id === sample.id);
+        if (index >= 0) recipes[index] = sample;
+        else recipes.push(sample);
+        persist();
+        closeEditor();
+        renderAll();
+        showToast("已恢复聪明杯示例配方。");
+      }
+
+      function exportCurrentRecipe() {
+        const draft = readEditor();
+        const error = validateRecipe(draft);
+        if (error) {
+          showToast(error);
+          return;
+        }
+        const recipe = normalizeRecipe(draft);
+        const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${recipe.name.replace(/[\\/:*?"<>|]/g, "-") || "咖啡配方"}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("配方 JSON 已导出。");
+      }
+
+      async function importRecipeFile(file) {
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const candidate = Array.isArray(parsed) ? parsed[0] : parsed;
+          if (!isRecipeShape(candidate)) throw new Error("invalid");
+          const draft = {
+            ...candidate,
+            id: uid("recipe"),
+            temperature: Number(candidate.temperature),
+            dose: Number(candidate.dose),
+            water: Number(candidate.water),
+            steps: candidate.steps.map((step) => ({
+              ...step,
+              id: uid("step"),
+              duration: Number(step.duration),
+              targetWater: Number(step.targetWater)
+            }))
+          };
+          const error = validateRecipe(draft);
+          if (error) throw new Error(error);
+          const recipe = normalizeRecipe(draft);
+          recipes.push(recipe);
+          currentRecipeId = recipe.id;
+          persist();
+          closeEditor();
+          renderAll();
+          showToast("配方已导入。");
+        } catch (error) {
+          showToast(error.message && error.message !== "invalid" ? error.message : "无法导入，请检查 JSON 文件格式。");
+        } finally {
+          els.importFile.value = "";
+        }
+      }
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        els.soundBtn.classList.toggle("active", soundEnabled);
+        els.soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+        els.soundBtn.setAttribute("aria-label", soundEnabled ? "关闭提醒声音" : "开启提醒声音");
+        persist();
+        if (soundEnabled) playTone("step");
+        showToast(soundEnabled ? "提醒声音已开启。" : "提醒声音已关闭。");
+      }
+
+      function handleKeyboard(event) {
+        if (els.timerView.hidden) return;
+        const target = event.target;
+        if (target && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+        if (event.code === "Space") {
+          event.preventDefault();
+          startPause();
+        } else if (event.key.toLowerCase() === "r") {
+          resetTimer();
+        } else if (event.key.toLowerCase() === "n") {
+          nextStep();
+        }
+      }
+
+      els.recipeSelect.addEventListener("change", () => {
+        currentRecipeId = els.recipeSelect.value;
+        persist();
+        renderAll();
+      });
+      els.newRecipeBtn.addEventListener("click", createNewRecipe);
+      els.editRecipeBtn.addEventListener("click", openEditor);
+      els.startPauseBtn.addEventListener("click", startPause);
+      els.resetBtn.addEventListener("click", () => resetTimer());
+      els.nextBtn.addEventListener("click", nextStep);
+      els.soundBtn.addEventListener("click", toggleSound);
+      els.cancelEditBtn.addEventListener("click", closeEditor);
+      els.recipeForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        saveRecipe();
+      });
+      els.addStepBtn.addEventListener("click", () => {
+        const card = addStepEditor();
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.querySelector("input").focus();
+      });
+      els.deleteRecipeBtn.addEventListener("click", deleteCurrentRecipe);
+      els.duplicateBtn.addEventListener("click", duplicateCurrentRecipe);
+      els.exportBtn.addEventListener("click", exportCurrentRecipe);
+      els.importBtn.addEventListener("click", () => els.importFile.click());
+      els.importFile.addEventListener("change", () => importRecipeFile(els.importFile.files[0]));
+      els.restoreSampleBtn.addEventListener("click", restoreSample);
+      els.saveRecipeBtn.addEventListener("click", saveRecipe);
+      document.addEventListener("keydown", handleKeyboard);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && timer.status === "running") requestWakeLock();
+      });
+
+      if (!storageAvailable) els.saveState.textContent = "本地保存状态未知";
+      els.soundBtn.classList.toggle("active", soundEnabled);
+      els.soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+      els.soundBtn.setAttribute("aria-label", soundEnabled ? "关闭提醒声音" : "开启提醒声音");
+      renderAll();
+      persist();
+    })();
+  </script>
+</body>
+</html>
