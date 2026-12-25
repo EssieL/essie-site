@@ -59,6 +59,76 @@
       padding: 26px 0 34px;
     }
 
+    /* 站点快捷导航：首页 / 学习页 / 小工具互跳，所有小工具共用同一套结构 */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 249, .84);
+      box-shadow: var(--shadow-soft);
+    }
+    .site-nav-brand {
+      font-size: 11.5px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-right: 12px;
+      border-right: 1px solid var(--line);
+    }
+    .site-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .site-nav-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--card-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 640;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .site-link:hover {
+      background: var(--accent-soft);
+      border-color: rgba(166, 95, 59, .24);
+      color: var(--accent-dark);
+    }
+    .site-link.is-current {
+      background: var(--accent);
+      color: #fff9f2;
+      cursor: default;
+    }
+    .site-link.is-current:hover { background: var(--accent-dark); color: #fff9f2; }
+    .site-nav-sep { width: 1px; height: 20px; background: var(--line); flex: 0 0 auto; }
+    .site-nav-more {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 4px;
+      white-space: nowrap;
+    }
+    .site-nav-more:hover { color: var(--accent-dark); text-decoration: underline; }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -724,6 +794,9 @@
 
     @media (max-width: 820px) {
       .app-shell { width: min(680px, calc(100% - 24px)); padding-top: 16px; }
+      .site-nav { padding: 9px 11px; gap: 8px 10px; }
+      .site-nav-brand { border-right: 0; padding-right: 0; }
+      .site-nav-sep { display: none; }
       .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 17px; }
       .topbar-actions { width: 100%; justify-content: flex-start; }
       .select-wrap { flex: 1 1 210px; }
@@ -736,6 +809,10 @@
 
     @media (max-width: 560px) {
       .app-shell { width: calc(100% - 20px); padding: 12px 0 24px; }
+      .site-nav { padding: 8px 10px; }
+      .site-nav-brand { display: none; }
+      .site-nav-label { display: none; }
+      .site-link { padding: 6px 9px; font-size: 12px; }
       .brand-mark { width: 42px; height: 42px; border-radius: 13px; }
       .brand-copy h1 { font-size: 17px; }
       .brand-copy p { font-size: 11px; }
@@ -778,6 +855,26 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- ===== 站点快捷导航（小工具通用）=====
+         新增小工具时在「小工具互跳」组内复制一行 .site-link，
+         把 href 改成 "../<工具目录>/"、文字改成工具名；
+         当前页加上 is-current 与 aria-current="page"。
+         所有小工具均位于 tools/<工具名>/，因此 ../../ 即站点根目录。 -->
+    <nav class="site-nav" aria-label="站点快捷导航">
+      <span class="site-nav-brand">Essie · 个人网站</span>
+      <div class="site-nav-group">
+        <a class="site-link" href="../../">首页</a>
+        <a class="site-link" href="../../learn/">个人学习</a>
+        <a class="site-link" href="../../#tools">小工具集锦</a>
+      </div>
+      <span class="site-nav-sep" aria-hidden="true"></span>
+      <div class="site-nav-group" aria-label="小工具互跳">
+        <span class="site-nav-label">小工具</span>
+        <a class="site-link is-current" href="./" aria-current="page">咖啡冲煮</a>
+        <a class="site-nav-more" href="../../#tools">+ 更多工具</a>
+      </div>
+    </nav>
+
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
