@@ -627,6 +627,10 @@
       font-size: 10px;
       font-weight: 750;
     }
+    .timeline-title .tiny-tag.total {
+      color: #31595c;
+      background: #edf3f3;
+    }
     .timeline-desc {
       margin-top: 5px;
       color: var(--muted);
@@ -642,6 +646,91 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+
+    /* 冲煮记录 */
+    .log-card { margin-top: 18px; padding: 24px; }
+    .log-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .log-head h3 { margin: 0; font-size: 19px; }
+    .log-head p { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .log-form {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card-soft);
+    }
+    .log-form .field textarea { min-height: 76px; }
+    .log-form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .log-form-hint { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .log-form-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .log-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 24px 0 11px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .log-list-head h4 { margin: 0; font-size: 14px; }
+    .log-list-head span { color: var(--muted); font-size: 11.5px; }
+    .log-list { display: grid; gap: 11px; }
+    .log-entry {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fffdf9;
+      padding: 15px 16px;
+    }
+    .log-entry.editing { border-color: #d9b59e; box-shadow: 0 0 0 3px rgba(166,95,59,.08); }
+    .log-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .log-entry-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .log-entry-meta strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+    .log-entry-recipe {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .log-entry-actions { display: flex; gap: 6px; }
+    .log-entry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin: 13px 0 0;
+    }
+    .log-entry-grid > div { min-width: 0; }
+    .log-entry-grid .span-2 { grid-column: 1 / -1; }
+    .log-entry-grid dt { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .log-entry-grid dd {
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .water-multiple-hint { color: #476365; font-size: 11px; line-height: 1.4; }
 
     .editor-card { padding: 24px; }
     .editor-heading {
@@ -661,6 +750,7 @@
     }
     .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
     .field.span-2 { grid-column: span 2; }
+    .field.span-3 { grid-column: span 3; }
     .field.span-4 { grid-column: 1 / -1; }
     .field label, .field-label {
       color: #665748;
@@ -788,6 +878,7 @@
 
     @media (max-width: 940px) {
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field.span-3 { grid-column: 1 / -1; }
       .step-editor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .step-editor-note { grid-column: 1 / -1; }
     }
@@ -834,9 +925,17 @@
       .timeline-item { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; padding: 12px 8px; }
       .timeline-index { width: 29px; height: 29px; border-radius: 9px; }
       .editor-card { padding: 18px 15px; border-radius: 22px; }
+      .log-card { padding: 18px 15px; }
+      .log-form { padding: 14px 12px; }
+      .log-form-actions { align-items: stretch; flex-direction: column; }
+      .log-form-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+      .log-form-buttons .btn { width: 100%; }
+      .log-entry { padding: 13px 12px; }
+      .log-entry-grid { grid-template-columns: 1fr; }
+      .log-entry-grid .span-2 { grid-column: auto; }
       .editor-heading { flex-direction: column; }
       .form-grid { grid-template-columns: 1fr; }
-      .field.span-2, .field.span-4 { grid-column: auto; }
+      .field.span-2, .field.span-3, .field.span-4 { grid-column: auto; }
       .step-editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
       .step-editor-grid .field:first-child,
       .step-editor-note { grid-column: 1 / -1; }
@@ -966,6 +1065,60 @@
             <ol class="timeline" id="timeline"></ol>
           </section>
         </div>
+
+        <section class="card log-card" aria-label="冲煮记录">
+          <div class="log-head">
+            <div>
+              <div class="eyebrow">Brew Log</div>
+              <h3>冲煮记录</h3>
+              <p>记录当次冲煮的情况与呈现效果；新增时会自动带入当前配方信息，保存在本机浏览器。</p>
+            </div>
+            <button class="btn btn-small" id="newLogBtn" type="button">+ 新增记录（带入当前配方）</button>
+          </div>
+
+          <form class="log-form" id="logForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="logDateTime">日期时间 *</label>
+                <input id="logDateTime" type="datetime-local" required>
+              </div>
+              <div class="field span-3">
+                <label for="logBean">豆子（种类及用量）</label>
+                <input id="logBean" type="text" maxlength="160" placeholder="例如：埃塞俄比亚 Alo 74158 水洗｜20g">
+              </div>
+              <div class="field span-2">
+                <label for="logGrind">研磨度（含磨）</label>
+                <input id="logGrind" type="text" maxlength="120" placeholder="例如：Comandante C40 28 格">
+              </div>
+              <div class="field span-2">
+                <label for="logBrewer">冲煮器具</label>
+                <input id="logBrewer" type="text" maxlength="120" placeholder="例如：Hario V60 02 · 92°C">
+              </div>
+              <div class="field span-2">
+                <label for="logProcess">冲煮过程</label>
+                <textarea id="logProcess" maxlength="1000" placeholder="记录当次冲煮中遇到的情况：排气、流速、水位、操作偏差等"></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="logResult">呈现效果</label>
+                <textarea id="logResult" maxlength="1000" placeholder="记录风味与口感：花香、酸质、甜感、醇厚度、余韵等"></textarea>
+              </div>
+            </div>
+            <div class="log-form-actions">
+              <span class="log-form-hint" id="logFormHint">带 * 的日期时间必填；其余内容可自由补充，随时回到此处编辑。</span>
+              <div class="log-form-buttons">
+                <button class="btn btn-ghost" id="cancelLogBtn" type="button" hidden>取消编辑</button>
+                <button class="btn" id="clearLogBtn" type="button">清空表单</button>
+                <button class="btn btn-primary" id="saveLogBtn" type="submit">保存记录</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="log-list-head">
+            <h4>历史记录</h4>
+            <span id="logCountLabel">共 0 条</span>
+          </div>
+          <div class="log-list" id="logList"></div>
+        </section>
       </section>
 
       <section id="editorView" class="view" hidden>
@@ -1075,6 +1228,7 @@
         <div class="field">
           <label>目标水量（g）</label>
           <input data-field="targetWater" type="number" min="0" max="5000" step="1" inputmode="decimal" required>
+          <small class="water-multiple-hint"></small>
         </div>
         <div class="field">
           <label>注水方式</label>
@@ -1122,6 +1276,7 @@
       const STORAGE_KEY = "brewprompt.recipes.v1";
       const CURRENT_KEY = "brewprompt.currentRecipe.v1";
       const SOUND_KEY = "brewprompt.sound.v1";
+      const LOG_KEY = "brewprompt.brewLogs.v1";
       const SEED_KEY = "brewprompt.seeded.v3";
 
       const SAMPLE_RECIPE = {
@@ -1930,7 +2085,21 @@
         saveRecipeBtn: $("saveRecipeBtn"),
         saveState: $("saveState"),
         toast: $("toast"),
-        stepEditorTemplate: $("stepEditorTemplate")
+        stepEditorTemplate: $("stepEditorTemplate"),
+        newLogBtn: $("newLogBtn"),
+        logForm: $("logForm"),
+        logDateTime: $("logDateTime"),
+        logBean: $("logBean"),
+        logGrind: $("logGrind"),
+        logBrewer: $("logBrewer"),
+        logProcess: $("logProcess"),
+        logResult: $("logResult"),
+        logFormHint: $("logFormHint"),
+        cancelLogBtn: $("cancelLogBtn"),
+        clearLogBtn: $("clearLogBtn"),
+        saveLogBtn: $("saveLogBtn"),
+        logList: $("logList"),
+        logCountLabel: $("logCountLabel")
       };
 
       let recipes = loadRecipes();
@@ -2054,6 +2223,19 @@
         return `${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
       }
 
+      function formatDoseMultiple(water, dose) {
+        const amount = Number(water) || 0;
+        const base = Number(dose) || 0;
+        if (amount <= 0 || base <= 0) return "";
+        const value = (amount / base).toFixed(1).replace(/\.0$/, "");
+        return `${value} 倍粉量`;
+      }
+
+      function withDoseMultiple(water, dose) {
+        const multiple = formatDoseMultiple(water, dose);
+        return multiple ? `（${multiple}）` : "";
+      }
+
       function formatDuration(totalSeconds) {
         const seconds = Math.max(0, Math.round(totalSeconds));
         if (seconds < 60) return `${seconds} 秒`;
@@ -2134,10 +2316,18 @@
           title.textContent = step.title;
           const water = stepWaterAmount(step, index, recipe);
           if (water > 0) {
+            const multiple = formatDoseMultiple(water, recipe.dose);
             const tag = document.createElement("span");
             tag.className = "tiny-tag";
-            tag.textContent = `+${water}g`;
+            tag.textContent = multiple ? `+${water}g · ${multiple}` : `+${water}g`;
             title.appendChild(tag);
+          }
+          const targetMultiple = formatDoseMultiple(step.targetWater, recipe.dose);
+          if (targetMultiple) {
+            const totalTag = document.createElement("span");
+            totalTag.className = "tiny-tag total";
+            totalTag.textContent = `目标 ${step.targetWater}g · ${targetMultiple}`;
+            title.appendChild(totalTag);
           }
           const desc = document.createElement("span");
           desc.className = "timeline-desc";
@@ -2226,11 +2416,9 @@
           els.currentMetrics.replaceChildren();
           const water = stepWaterAmount(step, timer.index, recipe);
           if (water > 0) {
-            addMetric("本段注水", `+${water}g`, "water");
-            addMetric("目标水量", `${step.targetWater}g`, "water");
-          } else {
-            addMetric("目标水量", `${step.targetWater}g`, "water");
+            addMetric("本段注水", `+${water}g${withDoseMultiple(water, recipe.dose)}`, "water");
           }
+          addMetric("目标水量", `${step.targetWater}g${withDoseMultiple(step.targetWater, recipe.dose)}`, "water");
           addMetric("方式", step.pourStyle);
           if (step.flow && step.flow !== "无") addMetric("水流", step.flow);
           if (step.height && step.height !== "无") addMetric("高度", step.height);
@@ -2526,6 +2714,28 @@
           card.querySelector(".step-up").style.opacity = index === 0 ? ".4" : "1";
           card.querySelector(".step-down").style.opacity = index === els.stepEditorList.children.length - 1 ? ".4" : "1";
         });
+        updateStepMultipleHints();
+      }
+
+      function updateStepMultipleHints() {
+        const dose = Number(els.doseInput.value) || 0;
+        let previous = 0;
+        Array.from(els.stepEditorList.children).forEach((card) => {
+          const hint = card.querySelector(".water-multiple-hint");
+          const targetInput = card.querySelector('[data-field="targetWater"]');
+          if (!hint || !targetInput) return;
+          const target = Number(targetInput.value) || 0;
+          const delta = Math.max(0, target - previous);
+          previous = target;
+          if (dose <= 0) {
+            hint.textContent = "填写粉量后显示倍粉量";
+            return;
+          }
+          const parts = [];
+          if (delta > 0) parts.push(`本段 +${delta}g${withDoseMultiple(delta, dose)}`);
+          parts.push(`目标 ${target}g${withDoseMultiple(target, dose)}`);
+          hint.textContent = parts.join("｜");
+        });
       }
 
       function readEditor() {
@@ -2722,6 +2932,223 @@
         }
       }
 
+      /* ===== 冲煮记录（本机保存） ===== */
+      let brewLogs = loadBrewLogs();
+      let editingLogId = null;
+
+      function loadBrewLogs() {
+        try {
+          const raw = localStorage.getItem(LOG_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((item) => item && typeof item === "object").map(normalizeLog);
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function normalizeLog(item) {
+        return {
+          id: String(item.id || uid("log")),
+          dateTime: String(item.dateTime || "").slice(0, 30),
+          recipeName: String(item.recipeName || "").slice(0, 60),
+          bean: String(item.bean || "").slice(0, 160),
+          grind: String(item.grind || "").slice(0, 120),
+          brewer: String(item.brewer || "").slice(0, 120),
+          process: String(item.process || "").slice(0, 1000),
+          result: String(item.result || "").slice(0, 1000),
+          updatedAt: Number(item.updatedAt) || Date.now()
+        };
+      }
+
+      function persistBrewLogs() {
+        try {
+          localStorage.setItem(LOG_KEY, JSON.stringify(brewLogs));
+          storageAvailable = true;
+          const now = new Date();
+          const time = now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+          els.saveState.textContent = `已自动保存到本机 · ${time}`;
+        } catch (error) {
+          storageAvailable = false;
+          els.saveState.textContent = "浏览器未允许本地保存，当前修改可能在关闭后丢失";
+          showToast("本地保存不可用，请检查浏览器隐私设置。");
+        }
+      }
+
+      function localDateTimeValue() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      function formatLogDateTime(value) {
+        return String(value || "").replace("T", " ").slice(0, 16) || "未填写时间";
+      }
+
+      function prefillLogFromRecipe() {
+        const recipe = currentRecipe();
+        els.logDateTime.value = localDateTimeValue();
+        const beanParts = [recipe.bean, recipe.dose ? `${recipe.dose}g` : ""].filter(Boolean);
+        els.logBean.value = beanParts.join("｜");
+        const grindParts = [recipe.grinder, recipe.grind].filter(Boolean);
+        els.logGrind.value = grindParts.join(" · ");
+        const brewerParts = [recipe.brewer, recipe.temperature ? `${recipe.temperature}°C` : ""].filter(Boolean);
+        els.logBrewer.value = brewerParts.join(" · ");
+      }
+
+      function setEditingLog(id) {
+        editingLogId = id;
+        const editing = Boolean(id);
+        els.cancelLogBtn.hidden = !editing;
+        els.saveLogBtn.textContent = editing ? "保存修改" : "保存记录";
+        els.logFormHint.textContent = editing
+          ? "正在编辑已有记录，保存后将更新原条目。"
+          : "带 * 的日期时间必填；其余内容可自由补充，随时回到此处编辑。";
+      }
+
+      function resetLogForm(prefill = true) {
+        setEditingLog(null);
+        if (prefill) {
+          prefillLogFromRecipe();
+        } else {
+          els.logDateTime.value = "";
+          els.logBean.value = "";
+          els.logGrind.value = "";
+          els.logBrewer.value = "";
+        }
+        els.logProcess.value = "";
+        els.logResult.value = "";
+        renderLogs();
+      }
+
+      function renderLogs() {
+        els.logCountLabel.textContent = `共 ${brewLogs.length} 条`;
+        els.logList.replaceChildren();
+        if (!brewLogs.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "还没有冲煮记录。填好上面的表单后点「保存记录」，下次冲煮就能对照调整。";
+          els.logList.appendChild(empty);
+          return;
+        }
+        const sorted = [...brewLogs].sort((a, b) => {
+          const keyA = a.dateTime || "";
+          const keyB = b.dateTime || "";
+          if (keyA !== keyB) return keyB.localeCompare(keyA);
+          return b.updatedAt - a.updatedAt;
+        });
+        sorted.forEach((entry) => {
+          const card = document.createElement("article");
+          card.className = `log-entry${entry.id === editingLogId ? " editing" : ""}`;
+
+          const head = document.createElement("div");
+          head.className = "log-entry-head";
+          const meta = document.createElement("div");
+          meta.className = "log-entry-meta";
+          const time = document.createElement("strong");
+          time.textContent = formatLogDateTime(entry.dateTime);
+          meta.appendChild(time);
+          if (entry.recipeName) {
+            const badge = document.createElement("span");
+            badge.className = "log-entry-recipe";
+            badge.textContent = entry.recipeName;
+            meta.appendChild(badge);
+          }
+          const actions = document.createElement("div");
+          actions.className = "log-entry-actions";
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-small";
+          editBtn.textContent = "编辑";
+          editBtn.addEventListener("click", () => startEditLog(entry.id));
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "btn btn-small btn-danger";
+          deleteBtn.textContent = "删除";
+          deleteBtn.addEventListener("click", () => deleteLog(entry.id));
+          actions.append(editBtn, deleteBtn);
+          head.append(meta, actions);
+          card.appendChild(head);
+
+          const grid = document.createElement("dl");
+          grid.className = "log-entry-grid";
+          const fields = [
+            ["豆子（种类及用量）", entry.bean, false],
+            ["研磨度（含磨）", entry.grind, false],
+            ["冲煮器具", entry.brewer, false],
+            ["冲煮过程", entry.process, true],
+            ["呈现效果", entry.result, true]
+          ];
+          fields.forEach(([label, value, full]) => {
+            const row = document.createElement("div");
+            if (full) row.className = "span-2";
+            const dt = document.createElement("dt");
+            dt.textContent = label;
+            const dd = document.createElement("dd");
+            dd.textContent = value || "—";
+            row.append(dt, dd);
+            grid.appendChild(row);
+          });
+          card.appendChild(grid);
+          els.logList.appendChild(card);
+        });
+      }
+
+      function saveLog() {
+        const dateTime = els.logDateTime.value.slice(0, 16);
+        if (!dateTime) {
+          showToast("请填写日期时间。");
+          els.logDateTime.focus();
+          return;
+        }
+        const recipe = currentRecipe();
+        const draft = normalizeLog({
+          id: editingLogId || uid("log"),
+          dateTime,
+          recipeName: recipe.name,
+          bean: els.logBean.value.trim(),
+          grind: els.logGrind.value.trim(),
+          brewer: els.logBrewer.value.trim(),
+          process: els.logProcess.value.trim(),
+          result: els.logResult.value.trim(),
+          updatedAt: Date.now()
+        });
+        const index = brewLogs.findIndex((item) => item.id === draft.id);
+        if (index >= 0) brewLogs[index] = draft;
+        else brewLogs.push(draft);
+        persistBrewLogs();
+        resetLogForm(true);
+        showToast(index >= 0 ? "冲煮记录已更新。" : "冲煮记录已保存。");
+      }
+
+      function startEditLog(id) {
+        const entry = brewLogs.find((item) => item.id === id);
+        if (!entry) return;
+        setEditingLog(id);
+        els.logDateTime.value = entry.dateTime.slice(0, 16);
+        els.logBean.value = entry.bean;
+        els.logGrind.value = entry.grind;
+        els.logBrewer.value = entry.brewer;
+        els.logProcess.value = entry.process;
+        els.logResult.value = entry.result;
+        renderLogs();
+        els.logForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function deleteLog(id) {
+        const entry = brewLogs.find((item) => item.id === id);
+        if (!entry) return;
+        if (!window.confirm(`删除 ${formatLogDateTime(entry.dateTime)} 这条冲煮记录吗？`)) return;
+        brewLogs = brewLogs.filter((item) => item.id !== id);
+        if (editingLogId === id) resetLogForm(true);
+        else {
+          persistBrewLogs();
+          renderLogs();
+        }
+        showToast("冲煮记录已删除。");
+      }
+
       function toggleSound() {
         soundEnabled = !soundEnabled;
         els.soundBtn.classList.toggle("active", soundEnabled);
@@ -2774,6 +3201,19 @@
       els.importFile.addEventListener("change", () => importRecipeFile(els.importFile.files[0]));
       els.restoreSampleBtn.addEventListener("click", restoreSample);
       els.saveRecipeBtn.addEventListener("click", saveRecipe);
+      els.doseInput.addEventListener("input", updateStepMultipleHints);
+      els.stepEditorList.addEventListener("input", updateStepMultipleHints);
+      els.newLogBtn.addEventListener("click", () => {
+        resetLogForm(true);
+        els.logForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("已带入当前配方信息，可补充冲煮情况。");
+      });
+      els.logForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        saveLog();
+      });
+      els.cancelLogBtn.addEventListener("click", () => resetLogForm(true));
+      els.clearLogBtn.addEventListener("click", () => resetLogForm(false));
       document.addEventListener("keydown", handleKeyboard);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && timer.status === "running") requestWakeLock();
@@ -2785,6 +3225,7 @@
       els.soundBtn.setAttribute("aria-label", soundEnabled ? "关闭提醒声音" : "开启提醒声音");
       renderAll();
       persist();
+      resetLogForm(true);
     })();
   </script>
 </body>
