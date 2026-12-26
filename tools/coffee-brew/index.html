@@ -1494,8 +1494,169 @@
         ]
       };
 
+      const LILY_OFFICIAL_RECIPE = {
+        id: "lily-dripper-official-easy",
+        name: "百合 · 官方「轻松冲煮」免秤四段",
+        bean: "中浅至中烘焙单品豆（官方演示：水洗耶加雪菲）",
+        brewer: "LilyDrip 百合平底滤杯（155 蛋糕滤纸 + 分水帽）",
+        grinder: "任意磨豆机（免秤玩法）",
+        grind: "中度研磨（官方标注）",
+        temperature: 92,
+        dose: 15,
+        water: 230,
+        notes: "官方外盒「轻松冲煮三步走」：15g 粉、中度研磨、230ml 热水、155 蛋糕滤纸；热水倒在分水帽中心小山丘，注至液面接近分水帽底部，透过窗口看液面降到粉床露出再注下一段，重复共 4 次，无需秤与手冲壶、不闷蒸。官方未给具体秒数，本计时按实测 2:00–2:30 拆成提示节奏，实际以液面为准。水温为预填参考。来源：LilyDrip 外盒说明（啡句号、什么值得买转载）。",
+        steps: [
+          { id: "lily-off-1", title: "第 1 段 · 注至分水帽底部", duration: 30, targetWater: 60, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "热水直接冲在分水帽中心小山丘，透过窗口看液面接近分水帽底部停水（约 60g）；不绕圈、不闷蒸。" },
+          { id: "lily-off-2", title: "第 2 段 · 粉床露出后再注", duration: 40, targetWater: 120, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "等液面降到咖啡粉床完全露出，再注至接近分水帽底部，累计约 120g。" },
+          { id: "lily-off-3", title: "第 3 段 · 重复注水", duration: 40, targetWater: 180, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "同样等粉床露出后再注至分水帽底部，累计约 180g。" },
+          { id: "lily-off-4", title: "第 4 段 · 最后一次注水", duration: 25, targetWater: 230, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "重复一次至累计约 230g，注完静置等待滴滤。" },
+          { id: "lily-off-5", title: "滴滤完成", duration: 15, targetWater: 230, pourStyle: "等待滴滤", flow: "无", height: "无", note: "自然滴滤完毕，总用时约 2:15–2:30；以液面下降与流速为准，不必卡死秒数。" }
+        ]
+      };
+
+      const LILY_FRONTSTREET_RECIPE = {
+        id: "lily-dripper-frontstreet-bloom",
+        name: "百合 · 加闷蒸改良版（前街实测）",
+        bean: "中浅烘焙秘鲁水洗瑰夏（前街实测用豆）",
+        brewer: "LilyDrip 百合平底滤杯 + 155 蛋糕滤纸",
+        grinder: "EK43",
+        grind: "EK43 9 刻度（比官方 10 刻度更细，20 号筛约 80% 过筛）",
+        temperature: 94,
+        dose: 15,
+        water: 225,
+        notes: "前街咖啡实测：按官方无闷蒸法（15g/225g/92°C/EK43 10 刻度、首段约 80ml 后重复 3 段）1:55 完成，萃取率仅 18% 偏淡；调细至 9 刻度、升温 94°C 仍只到 18.5%。补上 30g 闷蒸 30 秒后，剩余 195g 均分 3 段（每段 65g、等液面降到粉床露出再注），2:22 完成、萃取率 20.4%，花香柑橘绿茶清晰。来源：前街咖啡 https://www.qianjiecoffee.com/a3781。",
+        steps: [
+          { id: "lily-fs-1", title: "闷蒸 30 秒", duration: 30, targetWater: 30, pourStyle: "中心注水", flow: "小水流", height: "低位", note: "先注入 30g 热水闷蒸 30 秒充分排气；这是前街在官方无闷蒸基础上补的关键一步。" },
+          { id: "lily-fs-2", title: "第 1 段 · 注 65g（至 95g）", duration: 35, targetWater: 95, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "等液面降至粉床完全露出，再注 65g 至累计 95g；水冲在分水帽小山丘上，不绕圈。" },
+          { id: "lily-fs-3", title: "第 2 段 · 注 65g（至 160g）", duration: 35, targetWater: 160, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "粉床露出后再注 65g 至累计 160g。" },
+          { id: "lily-fs-4", title: "第 3 段 · 注 65g 并滴滤", duration: 42, targetWater: 225, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "粉床露出后注 65g 至累计 225g，静置滴滤，总时长约 2:22。" }
+        ]
+      };
+
+      const LILY_4X60_RECIPE = {
+        id: "lily-dripper-4x60-center",
+        name: "百合 · 4×60ml 中心大水流（啡香之旅）",
+        bean: "中浅烘单品豆（适合风味测评，稳定易复现）",
+        brewer: "LilyDrip 百合滤杯 + 增高圈 + Kalita 155 蛋糕滤纸",
+        grinder: "任意磨豆机",
+        grind: "中度至中细研磨",
+        temperature: 92,
+        dose: 15,
+        water: 240,
+        notes: "公众号「啡香之旅」实测：15g 粉分 4 次、每次 60ml 共 240ml，总用时约 2:00–2:30。关键是全程保持中心点大水流冲在分水帽小山丘上，让水均匀流向 12 孔；若绕圈冲，会出现直线水柱与点滴状并存，尾段茶感苦韵更明显，甜感下降。建议常驻增高圈避免溢出。",
+        steps: [
+          { id: "lily-4x-1", title: "第 1 次 60g", duration: 35, targetWater: 60, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "中心大水流注入 60g 到分水帽小山丘，不绕圈；等液面降到粉床露出。" },
+          { id: "lily-4x-2", title: "第 2 次 60g（至 120g）", duration: 35, targetWater: 120, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "粉床露出后中心大水流再注 60g 至累计 120g。" },
+          { id: "lily-4x-3", title: "第 3 次 60g（至 180g）", duration: 35, targetWater: 180, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "粉床露出后中心大水流再注 60g 至累计 180g；前三段流速通常通畅。" },
+          { id: "lily-4x-4", title: "第 4 次 60g 并滴滤", duration: 45, targetWater: 240, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "最后一段流速会稍慢，注至 240g 后静置滴滤，总用时约 2:00–2:30。" }
+        ]
+      };
+
+      const HUAN_OFFICIAL_RECIPE = {
+        id: "huan-official-basic",
+        name: "幻 · 官方入门三段式（通用）",
+        bean: "浅至中烘焙单品豆（四组合通用起步）",
+        brewer: "三木屿「幻」可拆解组合滤杯（185 蛋糕滤纸）",
+        grinder: "EK43 / Comandante C40 / 泰摩 C3",
+        grind: "细砂糖粗细；EK43 #8 / C40 #27-28 / 泰摩 C3 #20",
+        temperature: 92,
+        dose: 15,
+        water: 225,
+        notes: "三木屿官方入门方案：15g/225g/1:15/92°C，0 秒绕圈 40g、30 秒绕圈至 120g、60 秒中心大水流至 225g，总萃取 1:40–2:10。1+1=4 组合：U80 提升酸质、U60 提升 body 与甜感；聚底座味道集中、酸质活泼，扩底座干净顺滑、甜度更高。来源：沐湛咖啡、花現如院转载三木屿官方商品说明。",
+        steps: [
+          { id: "huan-bas-1", title: "第 1 段 · 绕圈 40g", duration: 30, targetWater: 40, pourStyle: "绕圈注水", flow: "小水流", height: "中位", note: "0 秒开始绕圈注入 40g，均匀闷湿粉床。" },
+          { id: "huan-bas-2", title: "第 2 段 · 绕圈至 120g", duration: 30, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "30 秒开始绕圈注入 +80g 至累计 120g。" },
+          { id: "huan-bas-3", title: "第 3 段 · 中心大水流至 225g", duration: 30, targetWater: 225, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "60 秒开始中心大水流注入至累计 225g，减少冲刷滤纸边缘。" },
+          { id: "huan-bas-4", title: "滴滤完成", duration: 30, targetWater: 225, pourStyle: "等待滴滤", flow: "无", height: "无", note: "等待自然滴滤完毕，总时长控制在 1:40–2:10。" }
+        ]
+      };
+
+      const HUAN_U80_JU_RECIPE = {
+        id: "huan-u80-ju-washed",
+        name: "幻 · U80+聚底座｜水洗花香核果",
+        bean: "埃塞俄比亚 Alo 74158 水洗（花香、核果、柑橘、黄糖）",
+        brewer: "三木屿「幻」U80 杯身 + 聚底座 + 185 蛋糕滤纸",
+        grinder: "EK43 / Comandante C40",
+        grind: "细砂糖粗细（U80 快流，可比 U60 组合略调细）",
+        temperature: 92,
+        dose: 15,
+        water: 225,
+        notes: "组合源自三木屿咖啡学苑官方号「陈兆丰 CBRC 总决赛展演」：一号水洗豆（花香核果）匹配 U80+聚底座。U80 80° 陡角压强较大、流速快、层次分明酸质明亮；聚底座让味道集中、酸质活泼，适合水洗。官方滤纸测试：拉布蛋糕滤纸与 U80+聚最适配，酸甜平衡、风味清晰。决赛参数表为图片未公开文字，此处代入官方入门三段式作可执行版本。",
+        steps: [
+          { id: "huan-u80j-1", title: "第 1 段 · 绕圈 40g", duration: 30, targetWater: 40, pourStyle: "绕圈注水", flow: "小水流", height: "中位", note: "0 秒绕圈注入 40g 闷蒸，水温 92°C（高密度水洗豆可保持 92–93°C）。" },
+          { id: "huan-u80j-2", title: "第 2 段 · 绕圈至 120g", duration: 30, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "30 秒绕圈注至累计 120g，建立明亮核果酸与层次。" },
+          { id: "huan-u80j-3", title: "第 3 段 · 中心大水流至 225g", duration: 30, targetWater: 225, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "60 秒中心大水流注至 225g，避免尾段过度搅拌带出涩感。" },
+          { id: "huan-u80j-4", title: "滴滤完成", duration: 30, targetWater: 225, pourStyle: "等待滴滤", flow: "无", height: "无", note: "自然滴滤完成，总用时约 1:40–2:10。" }
+        ]
+      };
+
+      const HUAN_U60_KUO_RECIPE = {
+        id: "huan-u60-kuo-anaerobic",
+        name: "幻 · U60+扩底座｜厌氧日晒果香",
+        bean: "埃塞俄比亚 Alo 74158 厌氧日晒（热带水果、深色莓果、红糖）",
+        brewer: "三木屿「幻」U60 杯身 + 扩底座 + 185 蛋糕滤纸",
+        grinder: "EK43 / Comandante C40",
+        grind: "细砂糖粗细（U60 慢流，可比 U80 组合略粗）",
+        temperature: 92,
+        dose: 15,
+        water: 225,
+        notes: "组合源自三木屿咖啡学苑官方号「陈兆丰 CBRC 总决赛展演」：二号厌氧日晒匹配 U60+扩底座。U60 60° 大开口、粉床更薄、流速更慢、浸泡参与更多，让高发酵豆更甜且不易出咸感；扩底座让口感更干净顺滑。发酵感很重时可把水温降到 88–90°C、研磨放粗半格。本计时代入官方入门三段式；决赛参数表为图片未公开文字。",
+        steps: [
+          { id: "huan-u60k-1", title: "第 1 段 · 绕圈 40g", duration: 30, targetWater: 40, pourStyle: "绕圈注水", flow: "小水流", height: "中位", note: "0 秒绕圈注入 40g 闷蒸；发酵感重时可用 88–90°C 减少刺鼻醋酸。" },
+          { id: "huan-u60k-2", title: "第 2 段 · 绕圈至 120g", duration: 30, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "30 秒绕圈注至累计 120g，轻柔注水避免把发酵物质猛撞出来。" },
+          { id: "huan-u60k-3", title: "第 3 段 · 中心大水流至 225g", duration: 35, targetWater: 225, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "60 秒中心大水流注至 225g，U60 流速慢、浸泡多，尾段更甜。" },
+          { id: "huan-u60k-4", title: "滴滤完成", duration: 30, targetWater: 225, pourStyle: "等待滴滤", flow: "无", height: "无", note: "等待滴滤完成，总用时约 1:45–2:10；第三方盲测同组合 1:46 表现突出。" }
+        ]
+      };
+
+      const HUAN_CBRC_TAIZHOU_RECIPE = {
+        id: "huan-cbrc-taizhou-u80",
+        name: "幻 · 陈兆丰 CBRC 台州赛区三段式（U80）",
+        bean: "浅烘莓果 / 红色花香调单品豆（展演用豆未公开）",
+        brewer: "三木屿「幻」U80 杯身 + 185 蛋糕滤纸",
+        grinder: "Comandante C40",
+        grind: "C40 28 格（80ppm 天然矿泉水）",
+        temperature: 75,
+        dose: 13,
+        water: 180,
+        notes: "三木屿咖啡学苑官方号发布的陈兆丰 CBRC 台州赛区完整方案：13g、C40 28 格、80ppm 天然矿泉水、U80。变温三段：75°C 低温锁香闷蒸 → 92°C 高位增强搅拌取甜 → 92°C 低位中心定点减少搅拌。杯中表现：莓果、红色花香、红布林，酸质复杂活泼、甜感偏高、果汁般触感。来源：三木屿咖啡学苑官方公众号。",
+        steps: [
+          { id: "huan-tz-1", title: "75°C 锁香闷蒸 45g", duration: 30, targetWater: 45, pourStyle: "中心注水", flow: "小水流", height: "低位", note: "5 秒内快速注 45g 75°C 热水闷蒸 30 秒；低温锁住前段香气与明亮酸质。" },
+          { id: "huan-tz-2", title: "92°C 高位注至 120g", duration: 30, targetWater: 120, pourStyle: "绕圈注水", flow: "大水流", height: "高位", note: "换 92°C，约 10g/s 从高位注 +75g 至累计 120g，增强搅拌与萃取，得到饱满甜感。" },
+          { id: "huan-tz-3", title: "92°C 低位定点至 180g", duration: 40, targetWater: 180, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "降低注水高度，约 10g/s 中心定点注至累计 180g，减少搅拌、避免过度萃取。" },
+          { id: "huan-tz-4", title: "滴滤完成", duration: 20, targetWater: 180, pourStyle: "等待滴滤", flow: "无", height: "无", note: "自然滴滤完成，总用时约 2:00。" }
+        ]
+      };
+
+      const HUAN_HIGH_AROMA_RECIPE = {
+        id: "huan-high-aroma-variable-temp",
+        name: "幻 · 高花香变温锁香（参考世界冠军方案）",
+        bean: "高花香浅烘豆（水洗瑰夏 / 耶加雪菲 / Alo 74158 水洗）",
+        brewer: "三木屿「幻」U80+聚底座 + 185 蛋糕滤纸（平底替代参考）",
+        grinder: "Comandante C40 / EK43",
+        grind: "中细研磨（原方案 C40 36 格；配 U80 可从细砂糖略细起步）",
+        temperature: 70,
+        dose: 14,
+        water: 200,
+        notes: "重要说明：这不是三木屿官方发布的「幻」高花香方案，而是 2022 WBrC 世界冠军徐诗媛 Sherry Hsu（中国台湾，与三木屿张诗娓 Sherry 同名不同人）的花香变温展演：14g/200g、首段 70°C 锁香、后三段 95°C，每 30 秒注 50g，前两段绕圈、后两段中心定点，总 2:00。原器具为 Orea V3 平底，移植到「幻」U80+聚底座时流速略慢，可略调粗研磨。来源：2022 WBrC 展演资料、Goutte、少数派。",
+        steps: [
+          { id: "huan-aroma-1", title: "70°C 锁香预浸 50g", duration: 30, targetWater: 50, pourStyle: "绕圈注水", flow: "小水流", height: "低位", note: "70°C 低温绕圈注 50g；低温优先溶出花香分子、抑制苦涩前体，是整杯高花香的关键。" },
+          { id: "huan-aroma-2", title: "95°C 提甜至 100g", duration: 30, targetWater: 100, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "升至 95°C 绕圈注 50g 至累计 100g，把主萃取与甜感补回来。" },
+          { id: "huan-aroma-3", title: "95°C 补醇厚至 150g", duration: 30, targetWater: 150, pourStyle: "中心注水", flow: "中水流", height: "中位", note: "95°C 中心定点注 50g 至累计 150g，减少扰动、补醇厚度。" },
+          { id: "huan-aroma-4", title: "95°C 收尾至 200g", duration: 30, targetWater: 200, pourStyle: "中心注水", flow: "小水流", height: "低位", note: "95°C 中心定点注 50g 至累计 200g，总用时约 2:00 滴完。" }
+        ]
+      };
+
       const SEED_RECIPES = [
         KASUYA_ORIGINAL_RECIPE,
+        LILY_OFFICIAL_RECIPE,
+        HUAN_OFFICIAL_RECIPE,
+        HUAN_U80_JU_RECIPE,
+        HUAN_U60_KUO_RECIPE,
+        HUAN_CBRC_TAIZHOU_RECIPE,
+        HUAN_HIGH_AROMA_RECIPE,
+        LILY_FRONTSTREET_RECIPE,
+        LILY_4X60_RECIPE,
         KASUYA_FRONTSTREET_RECIPE,
         KASUYA_DEVIL_RECIPE,
         JINLONGYU_RECIPE,
