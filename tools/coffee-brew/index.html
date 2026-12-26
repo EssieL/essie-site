@@ -686,7 +686,15 @@
       border-top: 1px solid var(--line);
     }
     .log-list-head h4 { margin: 0; font-size: 14px; }
-    .log-list-head span { color: var(--muted); font-size: 11.5px; }
+    .log-list-head span {
+      color: var(--muted);
+      font-size: 11.5px;
+      min-width: 0;
+      max-width: 70%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .log-list { display: grid; gap: 11px; }
     .log-entry {
       border: 1px solid var(--line);
@@ -1071,7 +1079,7 @@
             <div>
               <div class="eyebrow">Brew Log</div>
               <h3>冲煮记录</h3>
-              <p>记录当次冲煮的情况与呈现效果；新增时会自动带入当前配方信息，保存在本机浏览器。</p>
+              <p>记录当次冲煮的情况与呈现效果；新增时会自动带入当前配方信息，历史记录仅显示当前所选方案，保存在本机浏览器。</p>
             </div>
             <button class="btn btn-small" id="newLogBtn" type="button">+ 新增记录（带入当前配方）</button>
           </div>
@@ -2439,6 +2447,7 @@
         renderSummary();
         resetTimer(false);
         renderTimeline();
+        renderLogs();
       }
 
       function resetTimer(announce = true) {
@@ -3023,16 +3032,18 @@
       }
 
       function renderLogs() {
-        els.logCountLabel.textContent = `共 ${brewLogs.length} 条`;
+        const recipeName = currentRecipe().name;
+        const matched = brewLogs.filter((entry) => entry.recipeName === recipeName);
+        els.logCountLabel.textContent = `${recipeName} · ${matched.length} 条`;
         els.logList.replaceChildren();
-        if (!brewLogs.length) {
+        if (!matched.length) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = "还没有冲煮记录。填好上面的表单后点「保存记录」，下次冲煮就能对照调整。";
+          empty.textContent = `当前方案「${recipeName}」还没有冲煮记录。填好上面的表单后点「保存记录」，下次冲煮就能对照调整。`;
           els.logList.appendChild(empty);
           return;
         }
-        const sorted = [...brewLogs].sort((a, b) => {
+        const sorted = [...matched].sort((a, b) => {
           const keyA = a.dateTime || "";
           const keyB = b.dateTime || "";
           if (keyA !== keyB) return keyB.localeCompare(keyA);
