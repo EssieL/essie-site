@@ -1647,8 +1647,221 @@
         ]
       };
 
+      const V60_HARIO_OFFICIAL_RECIPE = {
+        id: "v60-hario-official",
+        name: "V60 · Hario 官方基础冲煮法",
+        bean: "中深至深烘焙单品或拼配（官方示范深烘浓郁 V60，未限定处理法）",
+        brewer: "Hario V60 01 / 02（滤纸折缝润洗并倒掉洗壶水）",
+        grinder: "任意磨豆机",
+        grind: "中细研磨（官方标注 medium-fine）",
+        temperature: 92,
+        dose: 12,
+        water: 120,
+        notes: "Hario 欧洲官网 How to brew：10–12g 粉配 120mL、中细研磨、沸水离火稍待、中心向外绕圈闷蒸约 30 秒，随后同速同向绕圈注水、水流不碰滤纸，总时间不超过 3 分钟；注水快口感更顺，慢则更厚，最后摇匀分享壶。官方未给具体水温、闷蒸克数与秒数，本配方按 2 倍粉量闷蒸与 2:50 总时长预填，实际以官网示范视频与口味为准。来源：https://www.hario-europe.com/pages/welcome-to-hario",
+        steps: [
+          { id: "v60-hario-1", title: "闷蒸 30 秒", duration: 30, targetWater: 24, pourStyle: "绕圈注水", flow: "小水流", height: "低位", note: "沸水离火稍待后，从中心向外绕圈缓慢润湿全部咖啡粉，静置约 30 秒；24g 为按 2 倍粉量预填，官方未写具体克数。" },
+          { id: "v60-hario-2", title: "第 1 段 · 绕圈至 80g", duration: 60, targetWater: 80, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "以与闷蒸相同的速度和方向绕圈注水，水流避免直接冲到滤纸；想更顺口可稍快。" },
+          { id: "v60-hario-3", title: "第 2 段 · 绕圈至 120g", duration: 50, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "继续绕圈注至总量 120g，总冲煮时间控制在 3 分钟以内；想更厚实可放慢注水。" },
+          { id: "v60-hario-4", title: "滴滤完成并摇匀", duration: 30, targetWater: 120, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置滴滤完毕，在分享壶中轻摇混合分层后饮用。" }
+        ]
+      };
+
+      const V60_HOFFMANN_ULTIMATE_RECIPE = {
+        id: "v60-hoffmann-ultimate",
+        name: "V60 · James Hoffmann 终极版（30g/500g）",
+        bean: "浅烘焙单品豆（越热越好，浅焙用刚离火的近沸水；Hario UK 版标 97°C）",
+        brewer: "塑料 V60 02（Hario 官方大使页指定，保温好）",
+        grinder: "任意磨豆机",
+        grind: "中细研磨（fine-medium）",
+        temperature: 97,
+        dose: 30,
+        water: 500,
+        notes: "James Hoffmann「The Ultimate V60 Technique」原版：30g/500g（1:16.7）、中细研磨、软水或瓶装水、近沸水。0:00 注 60g（2 倍粉量）后摇匀闷蒸至 0:45；0:45–1:15 注至 300g（总量 60%，可直接浇到滤纸）；1:15–1:45 稍慢注至 500g 并保持高水位；1:45 顺逆时针各搅一次再轻摇平粉床；3:30 落水完成。注：网传「30g 闷蒸 + 三段注水」是二次改写版，本条为视频/Hario 原版。来源：hario-usa.com、hario.co.uk/blogs/hario-ambassadors/james-hoffmann",
+        steps: [
+          { id: "v60-ho-u1", title: "闷蒸 60g 并摇匀", duration: 45, targetWater: 60, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "注入 2 倍粉量 60g，立刻摇匀滤杯让所有粉湿透（用摇不用勺），静置闷蒸至 0:45。" },
+          { id: "v60-ho-u2", title: "0:45 注至 300g（60%）", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "大水流", height: "中位", note: "30 秒内补注 240g 至累计 300g，保持滤杯接近满水位以保温；不必担心直接浇到滤纸。" },
+          { id: "v60-ho-u3", title: "1:15 注至 500g（100%）", duration: 30, targetWater: 500, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "30 秒内再补 200g 至累计 500g，比上一段稍慢、别太猛，仍维持高水位。" },
+          { id: "v60-ho-u4", title: "搅拌 + 轻摇平粉床", duration: 10, targetWater: 500, pourStyle: "无需注水", flow: "无", height: "无", note: "用勺顺时针 1 次、逆时针 1 次搅动，冲掉粘在滤纸上的粉；略沥水后再轻摇让粉床平整。" },
+          { id: "v60-ho-u5", title: "滴滤至 3:30 完成", duration: 95, targetWater: 500, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，目标 3:30 完成；水温越高落水越快，滤纸也会影响流速。" }
+        ]
+      };
+
+      const V60_HOFFMANN_1CUP_RECIPE = {
+        id: "v60-hoffmann-1cup",
+        name: "V60 · James Hoffmann 1 杯改良版（15g/250g）",
+        bean: "浅烘单品豆（刚烧开的软水/过滤水；平衡、干净、甜感，家用高可重复性）",
+        brewer: "V60 01 / 02",
+        grinder: "任意磨豆机",
+        grind: "中细研磨",
+        temperature: 98,
+        dose: 15,
+        water: 250,
+        notes: "Hario USA 官方刊载的「A Better 1 Cup V60 Technique」：15g/250g（1:16.7）、中细研磨、浅焙用刚沸水。0:00 注 50g 闷蒸，10–15 秒轻摇，闷至 0:45；之后 0:45/1:10/1:30/1:50 各注 50g 至 100/150/200/250g，每段之间停顿 10 秒；2:00 轻摇，约 3:00 落完。这是 Hoffmann 后来针对单杯改良的版本，比 30g 终极版更省豆。来源：hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-1-cup-v60-technique",
+        steps: [
+          { id: "v60-ho-1a", title: "闷蒸 50g + 轻摇", duration: 45, targetWater: 50, pourStyle: "中心注水", flow: "小水流", height: "低位", note: "0:00 注 50g，10–15 秒轻摇让粉湿润均匀，静置闷蒸至 0:45。" },
+          { id: "v60-ho-1b", title: "0:45 注至 100g（40%）", duration: 15, targetWater: 100, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "0:45–1:00 注 50g 至累计 100g。" },
+          { id: "v60-ho-1c", title: "停顿 10 秒", duration: 10, targetWater: 100, pourStyle: "等待滴滤", flow: "无", height: "无", note: "1:00–1:10 暂停注水，让水位自然下降。" },
+          { id: "v60-ho-1d", title: "1:10 注至 150g（60%）", duration: 10, targetWater: 150, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:10–1:20 注 50g 至累计 150g。" },
+          { id: "v60-ho-1e", title: "停顿 10 秒", duration: 10, targetWater: 150, pourStyle: "等待滴滤", flow: "无", height: "无", note: "1:20–1:30 暂停注水。" },
+          { id: "v60-ho-1f", title: "1:30 注至 200g（80%）", duration: 10, targetWater: 200, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:30–1:40 注 50g 至累计 200g。" },
+          { id: "v60-ho-1g", title: "停顿 10 秒", duration: 10, targetWater: 200, pourStyle: "等待滴滤", flow: "无", height: "无", note: "1:40–1:50 暂停注水。" },
+          { id: "v60-ho-1h", title: "1:50 注至 250g（100%）", duration: 10, targetWater: 250, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:50–2:00 注最后 50g 至累计 250g。" },
+          { id: "v60-ho-1i", title: "2:00 轻摇", duration: 5, targetWater: 250, pourStyle: "无需注水", flow: "无", height: "无", note: "2:00–2:05 轻摇滤杯让粉床平整。" },
+          { id: "v60-ho-1j", title: "滴滤至 3:00 完成", duration: 55, targetWater: 250, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，约 3:00 完成；以味道为准，时间允许有浮动。" }
+        ]
+      };
+
+      const V60_KASUYA_46_RECIPE = {
+        id: "v60-kasuya-46",
+        name: "V60 · 粕谷哲 4:6 法（2016 WBrC 冠军）",
+        bean: "全焙度可调（浅焙 93°C / 中焙 88°C / 深焙 83°C）；赛用巴拿马 90+ 日晒瑰夏",
+        brewer: "Hario V60 02（粕谷哲款）",
+        grinder: "任意磨豆机",
+        grind: "粗研磨（近似法压壶 / 二砂，保证干净度）",
+        temperature: 93,
+        dose: 20,
+        water: 300,
+        notes: "4:6 指水量分配：前 40%（120g，分 2 次）决定甜酸平衡，后 60%（180g，分 3 次）决定浓度。比赛版 0:00 注 50g、0:45 至 120g、1:30/2:15/3:00 各 60g 至 300g，3:30 移杯，每段须等前一段近乎流完再注。调法：第一段注得少更甜、多则更酸；后 180g 分 2 次更淡、分 4 次更浓。一次只改一个变量。来源：Kurasu Journal、Roast to Cup https://roasttocup.coffee/zh-hans/news/four-six-method",
+        steps: [
+          { id: "v60-46-1", title: "第 1 次 · 50g（闷蒸）", duration: 45, targetWater: 50, pourStyle: "中心注水", flow: "中水流", height: "中位", note: "0:00 注 50g 闷湿粉床；想更甜可少注、想更酸可多注（比赛取 50g）。" },
+          { id: "v60-46-2", title: "第 2 次 · 至 120g（40%）", duration: 45, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "0:45 补注 70g 至累计 120g，与前段共同决定甜酸；等液流至粉床将露再注下一段。" },
+          { id: "v60-46-3", title: "第 3 次 · 至 180g", duration: 45, targetWater: 180, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:30 注 60g 至累计 180g，进入浓度控制段。" },
+          { id: "v60-46-4", title: "第 4 次 · 至 240g", duration: 45, targetWater: 240, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "2:15 注 60g 至累计 240g，同样等前一段近乎流完。" },
+          { id: "v60-46-5", title: "第 5 次 · 至 300g 并移杯", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "3:00 注最后 60g 至累计 300g，3:30 移开滤杯停止萃取。" }
+        ]
+      };
+
+      const V60_SCOTT_RAO_RECIPE = {
+        id: "v60-scott-rao",
+        name: "V60 · Scott Rao 高萃取法（Rao Spin）",
+        bean: "浅至中焙高密度豆（目标萃取率 22–24.5%，高甜高干净）",
+        brewer: "塑料 V60 02（Rao 只用塑料杯，保温最好）",
+        grinder: "任意磨豆机",
+        grind: "中细（以总时长 4:00–4:30 反推校准）",
+        temperature: 97,
+        dose: 20,
+        water: 330,
+        notes: "Scott Rao 本人 Hario UK 访谈原版：20g/330g（1:16.5）、97°C、塑料 V60、总时 4:00–4:30、萃取率 22–24.5%。0:00 注 60mL 后立刻用力「spin」摇匀闷蒸；0:40 注至 200mL 再极轻摇 (<1 秒) 填平肋槽；等浆液流走约 70% 后注至 330mL 再轻摇。壶位低、水流稳定近垂直、不断移动均匀润湿全粉床。刻度不可跨磨迁移，以时间与味道为准。来源：https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-scott-rao",
+        steps: [
+          { id: "v60-rao-1", title: "注 60g 并用力摇匀闷蒸", duration: 40, targetWater: 60, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "粉床先拨个浅窝，注 60g 后立刻用力摇匀滤杯（aggressive spin），静置至 0:40。" },
+          { id: "v60-rao-2", title: "0:40 注至 200g + 极轻摇", duration: 50, targetWater: 200, pourStyle: "绕圈注水", flow: "中水流", height: "低位", note: "低位近垂直稳定水流注至累计 200g，随后极轻摇不到 1 秒，只为填满肋槽、抹平粉床。" },
+          { id: "v60-rao-3", title: "浆液流走 70% 后注至 330g", duration: 60, targetWater: 330, pourStyle: "绕圈注水", flow: "中水流", height: "低位", note: "等浆液约 70% 流走后再注至累计 330g，随后再轻摇一次。" },
+          { id: "v60-rao-4", title: "滴滤至 4:00–4:30", duration: 105, targetWater: 330, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，总时长目标 4:15 左右（允许 4:00–4:30），以萃取率与风味为准。" }
+        ]
+      };
+
+      const V60_HEDRICK_ONEDONE_RECIPE = {
+        id: "v60-hedrick-one-and-done",
+        name: "V60 · Lance Hedrick 双闷蒸 One and Done",
+        bean: "浅焙水洗高清晰度单品 / SOE（排气重的新鲜豆尤佳；极浅焙 93–96°C，浅中焙 90–93°C）",
+        brewer: "Hario V60 01",
+        grinder: "Comandante C40 等",
+        grind: "偏粗（C40 约 35 格；调到总时 2:00–2:30）",
+        temperature: 93,
+        dose: 15,
+        water: 225,
+        notes: "Lance Hedrick「The Last V60 Recipe You'll Ever Need」：15g/225g（1:15），双闷蒸后单次快主注。0:00 注 45g（约 8g/s）→ 0:30 再注 45g 至 90g → 1:00 小内圈快注 135g（约 10–12g/s）至 225g，约 2:00–2:30 落完；太慢可轻摇。第二段闷蒸专为排气重的豆子设计，偏粗研磨带来更高清晰度、果汁感与甜感，比例可在 1:13–1:17 之间调整。来源：pourist.app、aeroprecipe.com、brewki.app",
+        steps: [
+          { id: "v60-hed-1", title: "第 1 次闷蒸 45g", duration: 30, targetWater: 45, pourStyle: "绕圈注水", flow: "小水流", height: "低位", note: "0:00 以约 8g/s 温和注入 45g（3 倍粉量），均匀润湿粉床。" },
+          { id: "v60-hed-2", title: "第 2 次闷蒸至 90g", duration: 30, targetWater: 90, pourStyle: "绕圈注水", flow: "小水流", height: "低位", note: "0:30 再注 45g 至累计 90g，进一步排出 CO₂，为新鲜高排气豆铺平粉床。" },
+          { id: "v60-hed-3", title: "1:00 小圈快注至 225g", duration: 13, targetWater: 225, pourStyle: "中心注水", flow: "大水流", height: "高位", note: "1:00 起 10–13 秒内快注最后 135g，小内圈、略高位增加 agitation，至累计 225g。" },
+          { id: "v60-hed-4", title: "滴滤至 2:00–2:30", duration: 62, targetWater: 225, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，总时长控制在 2:00–2:30；滴滤太慢可轻摇滤杯。" }
+        ]
+      };
+
+      const V60_HEDRICK_EASY_RECIPE = {
+        id: "v60-hedrick-easy-effective",
+        name: "V60 · Lance Hedrick Easy & Effective（高萃取）",
+        bean: "浅至中焙单品豆（目标萃取率 20–23%，稳定高甜；适合 15–25g 粉）",
+        brewer: "V60 01 / 02",
+        grinder: "任意磨豆机",
+        grind: "中细研磨",
+        temperature: 99,
+        dose: 20,
+        water: 340,
+        notes: "Lance Hedrick「Easy and Effective V60」：20g/340g（1:17）、99°C、中细研磨、3:30，目标萃取率 20–23%。核心是每次注水后配不同力度摇杯：0:00 注 50g → 0:10 稍用力摇 → 0:30 至 100g → 0:40 轻摇 → 1:00 中心后方快注至 220g → 1:10 极轻摇 → 1:30 快注至 340g → 1:40 轻摇 → 1:50 等落完。来源：https://www.timer.coffee/recipes/v60/easy-and-effective-v60-by-lance-hedrick",
+        steps: [
+          { id: "v60-he-1", title: "0:00 注 50g", duration: 10, targetWater: 50, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "闷湿 50g，为后续摇匀做准备。" },
+          { id: "v60-he-2", title: "稍用力摇匀，0:30 至 100g", duration: 20, targetWater: 100, pourStyle: "中心注水", flow: "中水流", height: "中位", note: "0:10 稍用力摇匀滤杯；0:30 注至累计 100g。" },
+          { id: "v60-he-3", title: "0:40 轻摇", duration: 10, targetWater: 100, pourStyle: "无需注水", flow: "无", height: "无", note: "轻摇整平粉床，减少通道。" },
+          { id: "v60-he-4", title: "1:00 中心后方快注至 220g", duration: 20, targetWater: 220, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "1:00 起用较快水流、瞄准中心偏后方注至累计 220g。" },
+          { id: "v60-he-5", title: "1:10 极轻摇", duration: 10, targetWater: 220, pourStyle: "无需注水", flow: "无", height: "无", note: "只做极轻的摇晃，避免扰动过度。" },
+          { id: "v60-he-6", title: "1:30 快注至 340g", duration: 20, targetWater: 340, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "1:30 起同样在中心后方快注最后 120g 至累计 340g。" },
+          { id: "v60-he-7", title: "1:40 再轻摇", duration: 10, targetWater: 340, pourStyle: "无需注水", flow: "无", height: "无", note: "轻摇让粉床平整收尾。" },
+          { id: "v60-he-8", title: "等待滴滤至 3:30", duration: 110, targetWater: 340, pourStyle: "等待滴滤", flow: "无", height: "无", note: "1:50 起静置等落水完成，总时长约 3:30。" }
+        ]
+      };
+
+      const V60_CHAD_WANG_2017_RECIPE = {
+        id: "v60-chad-wang-2017",
+        name: "V60 · 王策 Chad Wang（2017 WBrC 冠军）",
+        bean: "浅烘日晒瑰夏等高花香高甜特殊处理豆（赛用 90+ Panama Gesha Estates 日晒，橙花、蜜瓜、丝滑茶感）",
+        brewer: "冷陶瓷 V60 02（不预热，用冷杯稳定萃取温度）",
+        grinder: "Comandante C40 / 泰摩 C3 等",
+        grind: "细研磨（约 400μm；C40 15 格 / 泰摩 C3 12–14 格）",
+        temperature: 92,
+        dose: 15,
+        water: 250,
+        notes: "2017 世界冲煮大赛冠军王策的陶瓷 V60 配方：15g/250g（1:16.7）、92°C、细研磨、不预热滤杯。0:00 螺旋注 30g 闷蒸 30 秒；0:30 起单次中心定点注至 250g（40–45 秒注完，全程不绕圈）；约 2:00–2:10 落完。细磨 + 低扰动单次中心注水，最大化干净花香与茶感，适合浅烘高甜日晒豆。来源：brewki.app/recipes/chad-wang-wbrc-2017、goutte.me/recipes/2017-wbrc-chad-wang-v60-ushht3",
+        steps: [
+          { id: "v60-cw-1", title: "螺旋注 30g 闷蒸", duration: 30, targetWater: 30, pourStyle: "绕圈注水", flow: "小水流", height: "低位", note: "冷陶瓷 V60（不预热），0:00 螺旋注 30g 均匀闷湿，静置 30 秒。" },
+          { id: "v60-cw-2", title: "0:30 单次中心注至 250g", duration: 45, targetWater: 250, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "0:30 起一口气中心定点注完剩余 220g，用时 40–45 秒，不绕圈、不搅动。" },
+          { id: "v60-cw-3", title: "自然滴滤至 2:00–2:10", duration: 50, targetWater: 250, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，总时长约 2:00–2:10；细磨与低扰动带来茶感与干净花香。" }
+        ]
+      };
+
+      const V60_WINTON_2021_RECIPE = {
+        id: "v60-matt-winton-2021",
+        name: "V60 · Matt Winton 五段变温（2021 WBrC 冠军）",
+        bean: "浅焙花果酸质单品 / 竞赛拼配（前段 93°C 提香，后段 88°C 保甜压苦）",
+        brewer: "金属 V60 01 / 02",
+        grinder: "Hario 手磨 / Comandante C40",
+        grind: "中粗（Hario 手磨 12 格 / C40 约 12 格）",
+        temperature: 93,
+        dose: 20,
+        water: 300,
+        notes: "2021 WBrC 冠军 Matt Winton 的官方 Hario V60 配方：20g/300g（1:15），准备 93°C 与 88°C 两把壶；五等分每次 60g，前一段近乎流干再注下一段。0:00/0:30 用 93°C，1:00 起换 88°C 注至 180/240/300g，约 3:30 落完（另有来源记 0:00/0:30/1:10/1:50/2:30 的时间点，可按液面调整）。冠军赛使用定制水与特定拼配，家用宜借鉴「等分 + 变温」结构。来源：pourist.app、brewki.app/recipes/matt-winton-five-pour",
+        steps: [
+          { id: "v60-mw-1", title: "93°C · 注 60g 闷蒸", duration: 30, targetWater: 60, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "0:00 用 93°C 壶由中心向外注 60g，闷蒸至近乎流干。" },
+          { id: "v60-mw-2", title: "93°C · 注至 120g", duration: 30, targetWater: 120, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "0:30 仍用 93°C 补注 60g 至累计 120g，等液面近乎流干再继续。" },
+          { id: "v60-mw-3", title: "换 88°C · 注至 180g", duration: 30, targetWater: 180, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:00 换 88°C 壶注 60g 至累计 180g，低温段保持干净与甜感。" },
+          { id: "v60-mw-4", title: "88°C · 注至 240g", duration: 30, targetWater: 240, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:30 注 60g 至累计 240g，等前一段近乎流干。" },
+          { id: "v60-mw-5", title: "88°C · 注至 300g", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "2:00 注最后 60g 至累计 300g。" },
+          { id: "v60-mw-6", title: "滴滤至 3:30", duration: 60, targetWater: 300, pourStyle: "等待滴滤", flow: "无", height: "无", note: "静置落水，约 3:30 完成；出杯后摇匀分享壶。" }
+        ]
+      };
+
+      const V60_PERGER_2012_RECIPE = {
+        id: "v60-matt-perger-2012",
+        name: "V60 · Matt Perger 高搅拌法（2012 WBrC 冠军）",
+        bean: "浅焙高酸单品豆（97°C + 细磨 + 筛粉 + 强搅拌，追求锐利清晰的酸质）",
+        brewer: "V60 02（配筛网去除 250μm 以下细粉）",
+        grinder: "Mahlkönig EK43",
+        grind: "细研磨（EK43 约 22，筛去 250μm 以下细粉）",
+        temperature: 97,
+        dose: 12,
+        water: 200,
+        notes: "2012 WBrC 冠军 Matt Perger 的 V60 法：12g/200g（1:16.7）、97°C、细磨并筛去细粉。0:00 注 50g 后在闷蒸期「像土匪一样」用力搅拌；0:30 中心向外螺旋注 50g 至 100g；1:00 注最后 100g 至 200g；落水约 2:20 时敲击滤杯一次整平粉床。目标 TDS 1.40%、萃取率 20.8%，是「高搅拌提萃取」流派的代表。来源：Goutte 2012 WBrC 配方库、Barista Magazine",
+        steps: [
+          { id: "v60-mp-1", title: "注 50g 并用力搅拌闷蒸", duration: 30, targetWater: 50, pourStyle: "中心注水", flow: "中水流", height: "低位", note: "0:00 注 50g，闷蒸期立刻「像土匪一样」用力搅拌，让细磨咖啡粉完全浸润排气。" },
+          { id: "v60-mp-2", title: "0:30 螺旋注至 100g", duration: 30, targetWater: 100, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "0:30 由中心向外螺旋注 50g 至累计 100g。" },
+          { id: "v60-mp-3", title: "1:00 注至 200g", duration: 30, targetWater: 200, pourStyle: "绕圈注水", flow: "中水流", height: "中位", note: "1:00 注入最后 100g 至累计 200g。" },
+          { id: "v60-mp-4", title: "敲击整平并滴滤至 2:20", duration: 50, targetWater: 200, pourStyle: "等待滴滤", flow: "无", height: "无", note: "轻敲滤杯一次把粉床震平，静置落水约 2:20 完成（TDS 约 1.40%，萃取率 20.8%）。" }
+        ]
+      };
+
       const SEED_RECIPES = [
         KASUYA_ORIGINAL_RECIPE,
+        V60_HARIO_OFFICIAL_RECIPE,
+        V60_HOFFMANN_ULTIMATE_RECIPE,
+        V60_HOFFMANN_1CUP_RECIPE,
+        V60_KASUYA_46_RECIPE,
+        V60_SCOTT_RAO_RECIPE,
+        V60_HEDRICK_ONEDONE_RECIPE,
+        V60_HEDRICK_EASY_RECIPE,
+        V60_CHAD_WANG_2017_RECIPE,
+        V60_WINTON_2021_RECIPE,
+        V60_PERGER_2012_RECIPE,
         LILY_OFFICIAL_RECIPE,
         HUAN_OFFICIAL_RECIPE,
         HUAN_U80_JU_RECIPE,
