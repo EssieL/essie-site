@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#315f57">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页与 A4 Spencerian 练字纸。">
+  <title>工具本子下载 · Essie</title>
+  <style>
+    :root {
+      --bg: #f3f1eb;
+      --card: #fffefb;
+      --soft: #edf2ed;
+      --ink: #29332f;
+      --muted: #6f7872;
+      --line: #dfe3dc;
+      --accent: #315f57;
+      --accent-dark: #234840;
+      --accent-soft: #e0ebe5;
+      --gold: #c79a48;
+      --shadow: 0 14px 36px rgba(43, 61, 52, .08);
+      --radius-xl: 26px;
+      --radius-lg: 19px;
+      --radius-md: 13px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 6% 0%, rgba(255,255,255,.9), transparent 30rem),
+        radial-gradient(circle at 96% 16%, rgba(169,190,165,.22), transparent 27rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid rgba(49,95,87,.25); outline-offset: 3px; }
+    .shell { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 26px 0 44px; }
+
+    /* 站点快捷导航：与其他小工具保持同一结构 */
+    .site-nav {
+      display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap;
+      padding: 9px 14px; margin-bottom: 22px;
+      border: 1px solid var(--line); border-radius: var(--radius-md);
+      background: rgba(255,254,251,.86); box-shadow: 0 7px 22px rgba(43,61,52,.05);
+    }
+    .site-nav-brand {
+      padding-right: 12px; border-right: 1px solid var(--line);
+      color: var(--muted); font-size: 11.5px; font-weight: 750; letter-spacing: .06em; white-space: nowrap;
+    }
+    .site-nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .site-nav-label { margin-right: 2px; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    .site-link {
+      display: inline-flex; align-items: center; padding: 6px 11px;
+      border: 1px solid transparent; border-radius: 999px;
+      background: var(--soft); color: var(--ink); text-decoration: none;
+      font-size: 12.5px; font-weight: 640; white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .site-link:hover { background: var(--accent-soft); border-color: rgba(49,95,87,.2); color: var(--accent-dark); }
+    .site-link.is-current { background: var(--accent); color: #fff; cursor: default; }
+    .site-link.is-current:hover { background: var(--accent-dark); color: #fff; }
+    .site-nav-sep { width: 1px; height: 20px; background: var(--line); }
+    .site-nav-more { padding: 6px 4px; color: var(--muted); font-size: 12px; text-decoration: none; white-space: nowrap; }
+    .site-nav-more:hover { color: var(--accent-dark); text-decoration: underline; }
+
+    .hero {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 230px; gap: 30px; align-items: center;
+      padding: 42px 44px; margin-bottom: 28px;
+      border-radius: var(--radius-xl); color: #fff;
+      background: linear-gradient(135deg, #284f48, #47766a);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 330px; height: 330px; right: -160px; top: -190px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025);
+    }
+    .kicker { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .18em; opacity: .76; }
+    .hero h1 { margin: 0 0 12px; font-family: "Noto Serif SC", "Songti SC", serif; font-size: clamp(30px, 4vw, 43px); font-weight: 600; letter-spacing: .06em; line-height: 1.25; }
+    .hero p:not(.kicker) { max-width: 540px; margin: 0; color: rgba(255,255,255,.84); font-size: 15px; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .hero-badges span { padding: 5px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(255,255,255,.08); font-size: 12px; }
+    .hero-stack { position: relative; z-index: 1; height: 155px; }
+    .hero-sheet {
+      position: absolute; width: 105px; height: 145px; padding: 17px 13px;
+      border-radius: 5px; background: #fffefb; box-shadow: 0 13px 25px rgba(20,40,33,.2);
+    }
+    .hero-sheet:nth-child(1) { left: 12px; top: 6px; transform: rotate(-10deg); }
+    .hero-sheet:nth-child(2) { left: 70px; top: 1px; transform: rotate(3deg); }
+    .hero-sheet:nth-child(3) { left: 117px; top: 10px; transform: rotate(12deg); }
+    .hero-sheet::before { content: ""; display: block; height: 5px; margin-bottom: 14px; border-radius: 5px; background: #a8c68d; }
+    .hero-sheet:nth-child(2)::before { background: #82b8d2; }
+    .hero-sheet:nth-child(3)::before { background: #c97855; }
+    .hero-sheet::after { content: ""; display: block; height: 82px; background: repeating-linear-gradient(to bottom, #dce4dc 0, #dce4dc 1px, transparent 1px, transparent 12px); }
+
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 30px 2px 14px; }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: .03em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .download-card {
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow);
+    }
+    .download-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; }
+    .preview {
+      position: relative; min-height: 215px; display: grid; place-items: center; overflow: hidden;
+      background: #e9eee6; border-bottom: 1px solid var(--line);
+    }
+    .featured .preview { min-height: 310px; border-right: 1px solid var(--line); border-bottom: 0; }
+    .preview.insert { background: #edf0e9; }
+    .preview.script { background: #eeeae2; }
+    .paper {
+      position: relative; width: 137px; height: 194px; padding: 18px 15px;
+      border: 1px solid rgba(73,85,75,.14); border-radius: 3px; background: #fffefb;
+      box-shadow: 0 15px 30px rgba(48,61,51,.15); transform: rotate(-3deg);
+    }
+    .featured .paper { width: 158px; height: 224px; }
+    .paper .paper-year { display: block; margin: 26px 0 7px; color: #3f4a43; font-family: Georgia, serif; font-size: 28px; text-align: center; letter-spacing: .06em; }
+    .paper .paper-title { display: block; color: #5d685f; font-family: "Songti SC", serif; font-size: 10px; text-align: center; letter-spacing: .18em; }
+    .paper .season-lines { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; margin-top: 32px; }
+    .paper .season-lines i { height: 13px; border-bottom: 2px solid; }
+    .paper .season-lines i:nth-child(1) { background: #a8c68d; border-color: #dde3a0; }
+    .paper .season-lines i:nth-child(2) { background: #4f8371; border-color: #75b4d0; }
+    .paper .season-lines i:nth-child(3) { background: #d99a32; border-color: #c37250; }
+    .paper .season-lines i:nth-child(4) { background: #a79dba; border-color: #8b7b70; }
+    .insert-pages { position: relative; width: 210px; height: 200px; }
+    .insert-pages .paper { position: absolute; width: 125px; height: 176px; padding: 14px 12px; }
+    .insert-pages .paper:nth-child(1) { left: 6px; top: 10px; transform: rotate(-9deg); }
+    .insert-pages .paper:nth-child(2) { left: 45px; top: 4px; transform: rotate(0); }
+    .insert-pages .paper:nth-child(3) { left: 82px; top: 13px; transform: rotate(9deg); }
+    .mini-rule { height: 4px; margin-bottom: 12px; background: #a8c68d; }
+    .insert-pages .paper:nth-child(2) .mini-rule { background: #82b8d2; }
+    .insert-pages .paper:nth-child(3) .mini-rule { background: #c97855; }
+    .mini-grid { height: 120px; background-image: linear-gradient(#e0e5dc 1px, transparent 1px), linear-gradient(90deg, #e0e5dc 1px, transparent 1px); background-size: 10px 10px; }
+    .script-paper { width: 175px; height: 225px; padding: 20px 15px; transform: rotate(2deg); }
+    .script-title { color: #5c5144; font-family: Georgia, serif; font-size: 10px; letter-spacing: .12em; text-align: center; }
+    .script-lines { position: relative; height: 142px; margin-top: 18px; overflow: hidden; background: repeating-linear-gradient(to bottom, transparent 0, transparent 12px, #c6d2cf 12px, #c6d2cf 13px); }
+    .script-lines::after { content: ""; position: absolute; inset: -20px; background: repeating-linear-gradient(108deg, transparent 0, transparent 20px, rgba(164,177,170,.65) 20px, rgba(164,177,170,.65) 21px); }
+    .script-sample { position: absolute; z-index: 1; left: 22px; top: 44px; color: #6f6252; font-family: "Snell Roundhand", "Apple Chancery", cursive; font-size: 25px; transform: rotate(-5deg); }
+
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 25px 26px 24px; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .format { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .1em; }
+    .file-meta { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    .card-body h3 { margin: 0 0 9px; color: var(--accent-dark); font-size: 21px; line-height: 1.35; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .features { display: flex; gap: 7px; flex-wrap: wrap; margin: 17px 0 0; padding: 0; list-style: none; }
+    .features li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: #526159; font-size: 11.5px; }
+    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 22px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 11px;
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: transform .15s, background .15s, box-shadow .15s;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(49,95,87,.15); }
+    .button.primary:hover { background: var(--accent-dark); }
+    .button.secondary { background: transparent; color: var(--accent); border-color: var(--line); }
+    .button.secondary:hover { background: var(--soft); border-color: #bcc9c0; }
+    .button svg { width: 16px; height: 16px; }
+
+    .print-guide {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px;
+      border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: 0 8px 25px rgba(43,61,52,.05);
+    }
+    .guide-item { padding: 23px 26px; }
+    .guide-item + .guide-item { border-left: 1px solid var(--line); }
+    .guide-item h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 8px; color: var(--accent-dark); font-size: 15px; }
+    .guide-item h3 span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: var(--accent-soft); font-size: 11px; }
+    .guide-item p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .guide-item b { color: var(--ink); }
+    footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; padding: 18px 2px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 28px; }
+      .hero-stack { display: none; }
+      .download-card.featured { grid-template-columns: 1fr; }
+      .featured .preview { min-height: 250px; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 580px) {
+      .shell { width: min(100% - 22px, 1040px); padding-top: 12px; }
+      .site-nav-brand { width: 100%; padding: 0 0 7px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .site-nav-sep { display: none; }
+      .hero { padding: 29px 23px; border-radius: 21px; }
+      .download-grid { grid-template-columns: 1fr; }
+      .download-card.featured { grid-column: auto; }
+      .section-head { align-items: start; flex-direction: column; gap: 2px; }
+      .card-body { padding: 22px 21px; }
+      .print-guide { grid-template-columns: 1fr; }
+      .guide-item + .guide-item { border-left: 0; border-top: 1px solid var(--line); }
+      .card-actions .button { flex: 1; }
+    }
+    @media print {
+      body { background: #fff; }
+      .site-nav, .hero-stack, .card-actions { display: none; }
+      .shell { width: 100%; padding: 0; }
+      .hero { color: #000; background: none; box-shadow: none; border: 1px solid #ccc; }
+      .hero p:not(.kicker) { color: #444; }
+      .download-card, .print-guide { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="site-nav" aria-label="站点快捷导航">
+      <span class="site-nav-brand">Essie · 个人网站</span>
+      <div class="site-nav-group">
+        <a class="site-link" href="../../">首页</a>
+        <a class="site-link" href="../../learn/">个人学习</a>
+        <a class="site-link" href="../../#tools">小工具集锦</a>
+      </div>
+      <span class="site-nav-sep" aria-hidden="true"></span>
+      <div class="site-nav-group" aria-label="小工具互跳">
+        <span class="site-nav-label">小工具</span>
+        <a class="site-link" href="../coffee-brew/">咖啡冲煮</a>
+        <a class="site-link is-current" href="./" aria-current="page">工具本子下载</a>
+        <a class="site-nav-more" href="../../#tools">+ 更多工具</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="kicker">PRINTABLE PAPER COLLECTION</p>
+        <h1>工具本子下载</h1>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>3 份 PDF</span><span>A5 / A4</span><span>无需登录</span></div>
+      </div>
+      <div class="hero-stack" aria-hidden="true">
+        <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>日程与书写</h2>
+      <p>通用模板，不含个人课程、生日或纪念日</p>
+    </div>
+
+    <section class="download-grid" aria-label="日程与书写模板">
+      <article class="download-card featured">
+        <div class="preview" aria-hidden="true">
+          <div class="paper">
+            <span class="paper-year">2027</span>
+            <span class="paper-title">全年日程本</span>
+            <div class="season-lines"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 · 双面打印</span><span class="file-meta">296 页 · 约 1.2 MB</span></div>
+          <h3>2027 通用全年日程本</h3>
+          <p>十二个月月历、53 个周双页、季度封面与季度总结；周后续写页沿用当月配色，不带月份索引。末尾已附 3 整套多彩扩展页，适合直接制作一整本。</p>
+          <ul class="features"><li>华北四季配色</li><li>阶梯月份索引</li><li>3 mm 细方格</li><li>含 48 页彩色扩展页</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/2027-universal-planner-a5.pdf" download="2027通用全年日程本_A5双面打印稿.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/2027-universal-planner-a5.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card">
+        <div class="preview insert" aria-hidden="true">
+          <div class="insert-pages">
+            <div class="paper"><div class="mini-rule"></div><div class="mini-grid"></div></div>
+            <div class="paper"><div class="mini-rule"></div><div class="mini-grid"></div></div>
+            <div class="paper"><div class="mini-rule"></div><div class="mini-grid"></div></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 · 双面打印</span><span class="file-meta">16 页 · 约 84 KB</span></div>
+          <h3>2027 多彩扩展书写页</h3>
+          <p>八种低饱和自然色，每色一张双面纸。奇数页左侧装订、偶数页右侧装订，同色正反面相邻；全部无月份索引，可单独打印、自由补入活页。</p>
+          <ul class="features"><li>8 组同色正反面</li><li>3 mm 细方格</li><li>镜像装订边</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/2027-colorful-insert-pages-a5.pdf" download="2027多彩扩展书写页_A5双面_8组.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/2027-colorful-insert-pages-a5.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card">
+        <div class="preview script" aria-hidden="true">
+          <div class="paper script-paper">
+            <div class="script-title">SPENCERIAN SCRIPT</div>
+            <div class="script-lines"><span class="script-sample">Spencerian</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A4 · 单面打印</span><span class="file-meta">1 页 · 约 7 KB</span></div>
+          <h3>Spencerian 英文书法练字纸</h3>
+          <p>带 52° 斜线与 4:2:4 比例，x-height 为 5 mm。页面标注练习顺序：ovals → principles → minuscules → capitals，适合点尖书法基础练习。</p>
+          <ul class="features"><li>52° slant</li><li>4:2:4</li><li>x-height 5 mm</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/spencerian-practice-a4.pdf" download="Spencerian英文书法练字纸_A4.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/spencerian-practice-a4.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="print-guide" aria-label="打印提示">
+      <div class="guide-item">
+        <h3><span>A5</span>日程本与扩展页</h3>
+        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面。</p>
+      </div>
+      <div class="guide-item">
+        <h3><span>A4</span>Spencerian 练字纸</h3>
+        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。原文件建议搭配平滑纸张，便于点尖书写。</p>
+      </div>
+    </section>
+
+    <footer><span>Essie · 工具本子下载</span><span>PDF 可直接下载，无需登录</span></footer>
+  </main>
+</body>
+</html>
