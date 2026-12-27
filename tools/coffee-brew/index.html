@@ -675,6 +675,16 @@
       margin-top: 16px;
     }
     .log-form-hint { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .log-freshness-hint {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+      min-height: 15px;
+    }
+    .log-freshness-hint.has-value { color: #8a5a3b; font-weight: 700; }
+    .freshness-value { color: #8a5a3b; font-weight: 700; }
     .log-form-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
     .log-list-head {
       display: flex;
@@ -1186,6 +1196,18 @@
           </div>
 
           <form class="log-form" id="logForm" novalidate>
+            <datalist id="logProcessOptions">
+              <option value="水洗"></option>
+              <option value="日晒"></option>
+              <option value="蜜处理"></option>
+              <option value="厌氧/特殊处理"></option>
+            </datalist>
+            <datalist id="logRoastOptions">
+              <option value="浅焙"></option>
+              <option value="浅～中焙"></option>
+              <option value="中焙"></option>
+              <option value="中深～深焙"></option>
+            </datalist>
             <div class="form-grid">
               <div class="field">
                 <label for="logDateTime">日期时间 *</label>
@@ -1195,19 +1217,32 @@
                 <label for="logBean">豆子（种类及用量）</label>
                 <input id="logBean" type="text" maxlength="160" placeholder="例如：埃塞俄比亚 Alo 74158 水洗｜20g">
               </div>
+              <div class="field">
+                <label for="logProcessType">处理法</label>
+                <input id="logProcessType" type="text" list="logProcessOptions" maxlength="40" placeholder="水洗 / 日晒">
+              </div>
+              <div class="field">
+                <label for="logRoastLevel">烘焙度</label>
+                <input id="logRoastLevel" type="text" list="logRoastOptions" maxlength="40" placeholder="浅焙 / 中焙">
+              </div>
               <div class="field span-2">
                 <label for="logGrind">研磨度（含磨）</label>
                 <input id="logGrind" type="text" maxlength="120" placeholder="例如：Comandante C40 28 格">
               </div>
               <div class="field span-2">
+                <label for="logRoastDate">烘焙日期</label>
+                <input id="logRoastDate" type="date">
+                <span class="log-freshness-hint" id="logFreshnessHint" aria-live="polite"></span>
+              </div>
+              <div class="field span-2">
                 <label for="logBrewer">冲煮器具</label>
                 <input id="logBrewer" type="text" maxlength="120" placeholder="例如：Hario V60 02 · 92°C">
               </div>
-              <div class="field span-2">
+              <div class="field span-3">
                 <label for="logProcess">冲煮过程</label>
                 <textarea id="logProcess" maxlength="1000" placeholder="记录当次冲煮中遇到的情况：排气、流速、水位、操作偏差等"></textarea>
               </div>
-              <div class="field span-2">
+              <div class="field span-3">
                 <label for="logResult">呈现效果</label>
                 <textarea id="logResult" maxlength="1000" placeholder="记录风味与口感：花香、酸质、甜感、醇厚度、余韵等"></textarea>
               </div>
@@ -2511,7 +2546,11 @@
         logForm: $("logForm"),
         logDateTime: $("logDateTime"),
         logBean: $("logBean"),
+        logProcessType: $("logProcessType"),
+        logRoastLevel: $("logRoastLevel"),
         logGrind: $("logGrind"),
+        logRoastDate: $("logRoastDate"),
+        logFreshnessHint: $("logFreshnessHint"),
         logBrewer: $("logBrewer"),
         logProcess: $("logProcess"),
         logResult: $("logResult"),
@@ -3667,7 +3706,10 @@
           dateTime: String(item.dateTime || "").slice(0, 30),
           recipeName: String(item.recipeName || "").slice(0, 60),
           bean: String(item.bean || "").slice(0, 160),
+          processType: String(item.processType || "").slice(0, 40),
+          roastLevel: String(item.roastLevel || "").slice(0, 40),
           grind: String(item.grind || "").slice(0, 120),
+          roastDate: String(item.roastDate || "").slice(0, 10),
           brewer: String(item.brewer || "").slice(0, 120),
           process: String(item.process || "").slice(0, 1000),
           result: String(item.result || "").slice(0, 1000),
@@ -3699,11 +3741,43 @@
         return String(value || "").replace("T", " ").slice(0, 16) || "未填写时间";
       }
 
+      function parseLocalDate(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+        if (!match) return null;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const date = new Date(year, month - 1, day);
+        if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+        return date;
+      }
+
+      function formatFreshness(roastDate) {
+        const baked = parseLocalDate(roastDate);
+        if (!baked) return "";
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const days = Math.round((today.getTime() - baked.getTime()) / 86400000);
+        if (days < 0) return "烘焙日期晚于今天";
+        if (days === 0) return "新鲜度 0 天（当天烘焙）";
+        return `新鲜度 ${days} 天`;
+      }
+
+      function updateFreshnessHint() {
+        const text = formatFreshness(els.logRoastDate.value);
+        els.logFreshnessHint.textContent = text
+          ? `${text}（今天 − 烘焙日期）`
+          : "填写烘焙日期后自动计算新鲜度";
+        els.logFreshnessHint.classList.toggle("has-value", Boolean(text));
+      }
+
       function prefillLogFromRecipe() {
         const recipe = currentRecipe();
         els.logDateTime.value = localDateTimeValue();
         const beanParts = [recipe.bean, recipe.dose ? `${recipe.dose}g` : ""].filter(Boolean);
         els.logBean.value = beanParts.join("｜");
+        els.logProcessType.value = recipe.process && recipe.process !== "不限" ? recipe.process : "";
+        els.logRoastLevel.value = recipe.roast && recipe.roast !== "不限" ? recipe.roast : "";
         const grindParts = [recipe.grinder, recipe.grind].filter(Boolean);
         els.logGrind.value = grindParts.join(" · ");
         const brewerParts = [recipe.brewer, recipe.temperature ? `${recipe.temperature}°C` : ""].filter(Boolean);
@@ -3727,11 +3801,15 @@
         } else {
           els.logDateTime.value = "";
           els.logBean.value = "";
+          els.logProcessType.value = "";
+          els.logRoastLevel.value = "";
           els.logGrind.value = "";
+          els.logRoastDate.value = "";
           els.logBrewer.value = "";
         }
         els.logProcess.value = "";
         els.logResult.value = "";
+        updateFreshnessHint();
         renderLogs();
       }
 
@@ -3790,18 +3868,26 @@
           grid.className = "log-entry-grid";
           const fields = [
             ["豆子（种类及用量）", entry.bean, false],
+            ["处理法", entry.processType, false],
+            ["烘焙度", entry.roastLevel, false],
             ["研磨度（含磨）", entry.grind, false],
+            ["烘焙日期", entry.roastDate, false]
+          ];
+          const freshness = formatFreshness(entry.roastDate);
+          if (freshness) fields.push(["新鲜度", freshness, false, true]);
+          fields.push(
             ["冲煮器具", entry.brewer, false],
             ["冲煮过程", entry.process, true],
             ["呈现效果", entry.result, true]
-          ];
-          fields.forEach(([label, value, full]) => {
+          );
+          fields.forEach(([label, value, full, highlight]) => {
             const row = document.createElement("div");
             if (full) row.className = "span-2";
             const dt = document.createElement("dt");
             dt.textContent = label;
             const dd = document.createElement("dd");
             dd.textContent = value || "—";
+            if (highlight) dd.className = "freshness-value";
             row.append(dt, dd);
             grid.appendChild(row);
           });
@@ -3823,7 +3909,10 @@
           dateTime,
           recipeName: recipe.name,
           bean: els.logBean.value.trim(),
+          processType: els.logProcessType.value.trim(),
+          roastLevel: els.logRoastLevel.value.trim(),
           grind: els.logGrind.value.trim(),
+          roastDate: els.logRoastDate.value,
           brewer: els.logBrewer.value.trim(),
           process: els.logProcess.value.trim(),
           result: els.logResult.value.trim(),
@@ -3843,10 +3932,14 @@
         setEditingLog(id);
         els.logDateTime.value = entry.dateTime.slice(0, 16);
         els.logBean.value = entry.bean;
+        els.logProcessType.value = entry.processType;
+        els.logRoastLevel.value = entry.roastLevel;
         els.logGrind.value = entry.grind;
+        els.logRoastDate.value = entry.roastDate;
         els.logBrewer.value = entry.brewer;
         els.logProcess.value = entry.process;
         els.logResult.value = entry.result;
+        updateFreshnessHint();
         renderLogs();
         els.logForm.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -3955,6 +4048,8 @@
       });
       els.cancelLogBtn.addEventListener("click", () => resetLogForm(true));
       els.clearLogBtn.addEventListener("click", () => resetLogForm(false));
+      els.logRoastDate.addEventListener("input", updateFreshnessHint);
+      els.logRoastDate.addEventListener("change", updateFreshnessHint);
       document.addEventListener("keydown", handleKeyboard);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && timer.status === "running") requestWakeLock();
