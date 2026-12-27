@@ -168,6 +168,21 @@
     .quarter-dl b { color: var(--accent-dark); font-size: 14px; }
     .quarter-dl span { color: var(--muted); font-size: 11.5px; }
     .quarter-dl em { color: var(--accent); font-style: normal; font-size: 11.5px; font-weight: 700; margin-top: 4px; }
+    .preview.digital { background: #e8eeea; }
+    .screen-paper {
+      position: relative; width: 224px; height: 158px; padding: 10px 15px 10px 10px;
+      border: 1px solid rgba(73,85,75,.16); border-radius: 4px; background: #fffefb;
+      box-shadow: 0 15px 30px rgba(48,61,51,.15); transform: rotate(-2deg);
+    }
+    .screen-paper .sp-top { display: flex; gap: 4px; height: 9px; }
+    .screen-paper .sp-top i { flex: 1; border-radius: 2px; background: #dfe9d8; }
+    .screen-paper .sp-top i:nth-child(2) { background: #d5e4ef; }
+    .screen-paper .sp-body { display: flex; gap: 6px; margin-top: 8px; height: 108px; }
+    .screen-paper .sp-main { flex: 1; background-image: linear-gradient(#e6e4da 1px, transparent 1px), linear-gradient(90deg, #e6e4da 1px, transparent 1px); background-size: 9px 9px; border: 1px solid #dfdcd1; }
+    .screen-paper .sp-rail { width: 11px; display: flex; flex-direction: column; gap: 3px; }
+    .screen-paper .sp-rail i { flex: 1; border-radius: 3px; background: #d6e3cf; }
+    .screen-paper .sp-rail i:nth-child(3n) { background: #e6e0c9; }
+    .screen-paper .sp-rail i:nth-child(3n+1) { background: #dbe3ec; }
 
     .card-body { display: flex; flex: 1; flex-direction: column; padding: 25px 26px 24px; }
     .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
@@ -255,8 +270,8 @@
       <div>
         <p class="kicker">PRINTABLE PAPER COLLECTION</p>
         <h1>工具本子下载</h1>
-        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
-        <div class="hero-badges"><span>8 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>10 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
       </div>
       <div class="hero-stack" aria-hidden="true">
         <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
@@ -366,6 +381,27 @@
       </article>
 
       <article class="download-card featured">
+        <div class="preview digital" aria-hidden="true">
+          <div class="screen-paper">
+            <div class="sp-top"><i></i><i></i></div>
+            <div class="sp-body"><div class="sp-main"></div><div class="sp-rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A4 横版 · 平板电子本</span><span class="file-meta">107 页 · 约 2.9 MB</span></div>
+          <h3>2027 通用全年平板电子日程本（可点击跳转）</h3>
+          <p>原生 A4 横版整页排布，左右无中缝：周页上半为两列三行每日计划，下半共享边框含「本周安排」、空标题栏、memo 淡色块与方格；月历为整页七列表，每月末集中 2 页三栏扩展页；右侧是低饱和淡色 12 月导航条。年历与月历日期可点到所在周，周／月页可返回，另附 12 条书签，适合 Notability、GoodNotes 等平板手写。</p>
+          <ul class="features"><li>2211 个内部跳转</li><li>66 个目标 · 12 条书签</li><li>整页无中缝</li><li>月末共享方格扩展页</li><li>淡色圆角月份导航</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/2027-universal-planner-a4-landscape-digital.pdf" download="2027通用全年_A4横版平板电子日程本.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/2027-universal-planner-a4-landscape-digital.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card featured">
         <div class="preview script" aria-hidden="true">
           <div class="paper script-paper">
             <div class="script-title">SPENCERIAN SCRIPT</div>
@@ -385,6 +421,28 @@
           </div>
         </div>
       </article>
+
+      <article class="download-card featured">
+        <div class="preview" aria-hidden="true">
+          <div class="paper">
+            <span class="paper-year">2027</span>
+            <span class="paper-title">日程本封面</span>
+            <div class="season-lines"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 · 单面打印</span><span class="file-meta">1 页 · 约 26 KB</span></div>
+          <h3>2027 A5 日程本封面（单页）</h3>
+          <p>「PERSONAL PLANNER A5 · 2027」四季细线封面，可配 296 页 A5 通用全年日程本作为首页，也可单独打印裁切后放进六孔活页夹。</p>
+          <ul class="features"><li>A5 148 × 210 mm</li><li>四季配色细线</li><li>单面打印</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/2027-planner-cover-a5.pdf" download="2027个人日程本_封面_A5.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/2027-planner-cover-a5.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="print-guide" aria-label="打印提示">
@@ -394,7 +452,7 @@
       </div>
       <div class="guide-item">
         <h3><span>A4</span>一日一页模板、季度本与练字纸</h3>
-        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。一日一页通用模板与 2027 季度本均为<b>横向</b>页面，练字纸为竖向；建议搭配平滑纸张。</p>
+        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。一日一页通用模板与 2027 季度本均为<b>横向</b>页面，练字纸为竖向；建议搭配平滑纸张。A4 横版平板电子日程本可直接导入平板手写，无需打印。</p>
       </div>
     </section>
 
