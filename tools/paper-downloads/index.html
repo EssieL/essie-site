@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#315f57">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页与 A4 Spencerian 练字纸。">
+  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板与 Spencerian 练字纸。">
   <title>工具本子下载 · Essie</title>
   <style>
     :root {
@@ -138,6 +138,21 @@
     .insert-pages .paper:nth-child(2) .mini-rule { background: #82b8d2; }
     .insert-pages .paper:nth-child(3) .mini-rule { background: #c97855; }
     .mini-grid { height: 120px; background-image: linear-gradient(#e0e5dc 1px, transparent 1px), linear-gradient(90deg, #e0e5dc 1px, transparent 1px); background-size: 10px 10px; }
+    .preview.daily { background: #ede9e0; }
+    .daily-paper {
+      position: relative; width: 220px; height: 156px; padding: 10px 11px;
+      border: 1px solid rgba(73,85,75,.16); border-radius: 3px; background: #fffefb;
+      box-shadow: 0 15px 30px rgba(48,61,51,.15); transform: rotate(-2deg);
+      background-image: linear-gradient(#e7e3da 1px, transparent 1px), linear-gradient(90deg, #e7e3da 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+    .daily-paper .d-head { height: 11px; margin: -2px -1px 5px; background: #f2ece3; border-bottom: 1px solid #d9cfc0; }
+    .daily-paper .d-cols { display: flex; height: 126px; }
+    .daily-paper .d-left { width: 52px; margin-left: -11px; }
+    .daily-paper .d-plan { width: 30px; background: rgba(255,254,251,.94); border-left: 1px solid #cfc5b6; border-right: 1px solid #cfc5b6; }
+    .daily-paper .d-plan i { display: block; height: 9px; border-bottom: 1px solid #e5ded3; }
+    .daily-paper .d-record { flex: 1; }
+    .daily-paper .d-memo { width: 30px; border-left: 1px solid #cfc5b6; }
     .script-paper { width: 175px; height: 225px; padding: 20px 15px; transform: rotate(2deg); }
     .script-title { color: #5c5144; font-family: Georgia, serif; font-size: 10px; letter-spacing: .12em; text-align: center; }
     .script-lines { position: relative; height: 142px; margin-top: 18px; overflow: hidden; background: repeating-linear-gradient(to bottom, transparent 0, transparent 12px, #c6d2cf 12px, #c6d2cf 13px); }
@@ -229,8 +244,8 @@
       <div>
         <p class="kicker">PRINTABLE PAPER COLLECTION</p>
         <h1>工具本子下载</h1>
-        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
-        <div class="hero-badges"><span>3 份 PDF</span><span>A5 / A4</span><span>无需登录</span></div>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>4 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
       </div>
       <div class="hero-stack" aria-hidden="true">
         <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
@@ -288,6 +303,32 @@
       </article>
 
       <article class="download-card">
+        <div class="preview daily" aria-hidden="true">
+          <div class="daily-paper">
+            <div class="d-head"></div>
+            <div class="d-cols">
+              <div class="d-left"></div>
+              <div class="d-plan"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="d-record"></div>
+              <div class="d-memo"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A4 横版 · 单面打印</span><span class="file-meta">2 页 · 约 104 KB</span></div>
+          <h3>一日一页通用模板（工作日／周末）</h3>
+          <p>参照自制手帐内页重画：通页 3 mm 细方格、9–20 点时段列与餐食作息栏、大面积每日记录与 Memo 区、左下角一周时间计划。日期与周几均留空供手填，可反复打印使用。</p>
+          <ul class="features"><li>第 1 页工作日</li><li>第 2 页周末双日</li><li>日期周几留空</li><li>3 mm 细方格</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/daily-onepage-template-a4-landscape.pdf" download="一日一页_通用模板_工作日与周末_A4横版.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/daily-onepage-template-a4-landscape.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card featured">
         <div class="preview script" aria-hidden="true">
           <div class="paper script-paper">
             <div class="script-title">SPENCERIAN SCRIPT</div>
@@ -315,8 +356,8 @@
         <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面。</p>
       </div>
       <div class="guide-item">
-        <h3><span>A4</span>Spencerian 练字纸</h3>
-        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。原文件建议搭配平滑纸张，便于点尖书写。</p>
+        <h3><span>A4</span>一日一页模板与练字纸</h3>
+        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。一日一页模板为<b>横向</b>页面，练字纸为竖向；建议搭配平滑纸张。</p>
       </div>
     </section>
 
