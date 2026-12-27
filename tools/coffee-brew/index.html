@@ -1203,10 +1203,11 @@
               <option value="厌氧/特殊处理"></option>
             </datalist>
             <datalist id="logRoastOptions">
-              <option value="浅焙"></option>
-              <option value="浅～中焙"></option>
-              <option value="中焙"></option>
-              <option value="中深～深焙"></option>
+              <option value="浅"></option>
+              <option value="中浅"></option>
+              <option value="中"></option>
+              <option value="中深"></option>
+              <option value="深"></option>
             </datalist>
             <div class="form-grid">
               <div class="field">
@@ -3771,13 +3772,20 @@
         els.logFreshnessHint.classList.toggle("has-value", Boolean(text));
       }
 
+      const LOG_ROAST_MAP = {
+        "浅焙": "浅",
+        "浅～中焙": "中浅",
+        "中焙": "中",
+        "中深～深焙": "中深"
+      };
+
       function prefillLogFromRecipe() {
         const recipe = currentRecipe();
         els.logDateTime.value = localDateTimeValue();
         const beanParts = [recipe.bean, recipe.dose ? `${recipe.dose}g` : ""].filter(Boolean);
         els.logBean.value = beanParts.join("｜");
         els.logProcessType.value = recipe.process && recipe.process !== "不限" ? recipe.process : "";
-        els.logRoastLevel.value = recipe.roast && recipe.roast !== "不限" ? recipe.roast : "";
+        els.logRoastLevel.value = LOG_ROAST_MAP[recipe.roast] || "";
         const grindParts = [recipe.grinder, recipe.grind].filter(Boolean);
         els.logGrind.value = grindParts.join(" · ");
         const brewerParts = [recipe.brewer, recipe.temperature ? `${recipe.temperature}°C` : ""].filter(Boolean);
