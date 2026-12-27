@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Essie 的小工具集锦：咖啡冲煮计时器与可打印的工具本子模板。">
+  <title>小工具集锦 · Essie</title>
+  <style>
+    :root{
+      --teal:#0f766e;--teal-d:#115e59;--teal-l:#14b8a6;
+      --ink:#1f2937;--sub:#64748b;--line:#e2e8f0;
+      --bg:#f5f7f7;--card:#fff;--soft:#eef4f4;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible{outline:3px solid rgba(15,118,110,.25);outline-offset:3px}
+    .wrap{max-width:900px;margin:0 auto;padding:0 0 48px}
+    .crumb{display:flex;align-items:center;gap:8px;padding:20px 24px 0;color:var(--sub);font-size:13px}
+    .crumb a{color:var(--teal);text-decoration:none}.crumb a:hover{text-decoration:underline}
+    .hero{margin:18px 24px 0;padding:38px 38px 34px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--teal-d),var(--teal-l));box-shadow:0 14px 34px rgba(15,118,110,.13)}
+    .kicker{margin:0 0 9px;font-size:11px;letter-spacing:.2em;opacity:.78}
+    .hero h1{margin:0 0 10px;font-size:34px;line-height:1.25;letter-spacing:.04em}
+    .hero .sub{max-width:600px;margin:0;color:rgba(255,255,255,.88);font-size:14px}
+    .badge{display:inline-block;margin-top:18px;padding:5px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.12);font-size:12px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:29px 26px 14px}
+    .section-head h2{margin:0;color:var(--teal-d);font-size:18px}.section-head span{color:var(--sub);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 24px}
+    .tool-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:25px 24px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 4px 16px rgba(15,118,110,.05);transition:transform .15s,box-shadow .15s}
+    .tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,118,110,.12)}
+    .tool-top{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .tool-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--teal-d)}
+    .tool-icon svg{width:25px;height:25px}
+    .tag{padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--teal-d);font-size:11.5px;font-weight:700;white-space:nowrap}
+    .tool-card h3{margin:0 0 9px;color:var(--teal-d);font-size:21px}
+    .tool-card p{margin:0;color:var(--sub);font-size:13.5px;flex:1}
+    .features{display:flex;gap:6px;flex-wrap:wrap;margin-top:17px}
+    .features span{padding:4px 8px;border:1px solid var(--line);border-radius:7px;color:#52636b;font-size:11px}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:21px;padding-top:15px;border-top:1px solid var(--line);font-size:12.5px}
+    .meta .count{color:var(--sub)}.meta .go{color:var(--teal);font-weight:750}
+    .note{margin:25px 24px 0;padding:18px 20px;border-radius:16px;background:var(--soft);color:#475569;font-size:13px}
+    .note b{color:var(--teal-d)}.note p{margin:5px 0 0}
+    footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 24px 0;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+    footer a{color:var(--teal);text-decoration:none}footer a:hover{text-decoration:underline}
+    @media(max-width:640px){
+      .hero{margin:16px 14px 0;padding:30px 24px}.hero h1{font-size:28px}
+      .grid{grid-template-columns:1fr;padding:0 14px}.section-head{margin:25px 17px 12px}
+      .note{margin:22px 14px 0}footer{margin:25px 16px 0}.crumb{padding:16px 17px 0}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="crumb" aria-label="面包屑"><a href="../">个人网站</a><span>›</span><span>小工具集锦</span></nav>
+    <header class="hero">
+      <p class="kicker">SMALL TOOLS, READY TO USE</p>
+      <h1>小工具集锦</h1>
+      <p class="sub">平时会反复用到的计时器，以及做好后直接打印的纸张模板，都收在这里。</p>
+      <span class="badge">2 个小工具 · 无需密码</span>
+    </header>
+
+    <div class="section-head"><h2>全部工具</h2><span>打开即用</span></div>
+    <section class="grid" aria-label="全部小工具">
+      <a class="tool-card" href="coffee-brew/">
+        <div class="tool-top">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 4c0 1 1 1 1 2m3-3c0 1 1 1 1 2"/></svg>
+          </span>
+          <span class="tag">在线使用</span>
+        </div>
+        <h3>咖啡冲煮</h3>
+        <p>分段注水与浸泡计时器，逐段提示水量、注水方式、水流与高度；支持冲煮记录、配方编辑和分类管理。</p>
+        <div class="features"><span>29 套配方</span><span>本地保存</span><span>离线可用</span></div>
+        <div class="meta"><span class="count">咖啡冲煮计时器</span><span class="go">打开工具 →</span></div>
+      </a>
+
+      <a class="tool-card" href="paper-downloads/">
+        <div class="tool-top">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 11h6M9 15h6M9 19h4"/></svg>
+          </span>
+          <span class="tag">PDF 下载</span>
+        </div>
+        <h3>工具本子下载</h3>
+        <p>2027 通用全年日程本、多彩扩展书写页与 Spencerian 英文书法练字纸，可在线预览或直接下载打印。</p>
+        <div class="features"><span>3 份 PDF</span><span>A5 / A4</span><span>打印说明</span></div>
+        <div class="meta"><span class="count">可打印纸张模板</span><span class="go">查看与下载 →</span></div>
+      </a>
+    </section>
+
+    <aside class="note">
+      <b>使用说明</b>
+      <p>所有工具均无需登录。咖啡配方与冲煮记录只保存在当前浏览器；本子与练字纸可下载 PDF，按页面里的说明以实际大小打印。</p>
+    </aside>
+    <footer><a href="../">← 返回个人网站首页</a><span>Essie · 小工具集锦</span></footer>
+  </main>
+</body>
+</html>
