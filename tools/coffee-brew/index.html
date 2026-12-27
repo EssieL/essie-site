@@ -884,7 +884,100 @@
       line-height: 1.7;
     }
 
+    /* 冲煮法管理 */
+    .category-select-wrap select { min-width: 128px; max-width: 160px; }
+    .manage-card { padding: 24px; }
+    .manage-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .manage-head h2 { margin: 0; font-size: 19px; }
+    .manage-head p { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; max-width: 720px; }
+    .group-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .group-chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      background: rgba(255,253,249,.9);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .group-chip:hover { border-color: #d8b49d; background: #fff; }
+    .group-chip.active { border-color: #d8b49d; background: var(--accent-soft); color: var(--accent-dark); }
+    .manage-filters {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card-soft);
+    }
+    .manage-filters .field label { font-size: 11px; }
+    .manage-filters select, .manage-filters input {
+      min-width: 0;
+      max-width: none;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      appearance: auto;
+    }
+    .manage-filter-reset { justify-content: flex-end; }
+    .manage-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 10px;
+    }
+    .manage-list-head h3 { margin: 0; font-size: 14px; }
+    .manage-list-head span { color: var(--muted); font-size: 11.5px; }
+    .manage-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fffdf9;
+    }
+    .manage-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 980px; }
+    .manage-table th {
+      text-align: left;
+      padding: 11px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-soft);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .manage-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .manage-table tr:last-child td { border-bottom: none; }
+    .manage-table tr.is-current { background: rgba(166,95,59,.06); }
+    .manage-name strong { display: block; font-size: 13px; line-height: 1.35; }
+    .manage-name small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .manage-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+    .manage-table td select {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      padding: 6px 8px;
+      font-size: 12px;
+      appearance: auto;
+    }
+    .manage-actions { display: flex; gap: 5px; white-space: nowrap; }
+    .manage-empty { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
     @media (max-width: 940px) {
+      .manage-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field.span-3 { grid-column: 1 / -1; }
       .step-editor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -934,6 +1027,10 @@
       .timeline-index { width: 29px; height: 29px; border-radius: 9px; }
       .editor-card { padding: 18px 15px; border-radius: 22px; }
       .log-card { padding: 18px 15px; }
+      .manage-card { padding: 18px 15px; }
+      .manage-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+      .manage-filter-reset { justify-content: stretch; }
+      .manage-filters .btn { width: 100%; }
       .log-form { padding: 14px 12px; }
       .log-form-actions { align-items: stretch; flex-direction: column; }
       .log-form-buttons { display: grid; grid-template-columns: 1fr 1fr; }
@@ -997,9 +1094,13 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <div class="select-wrap category-select-wrap">
+          <select id="categoryFilterSelect" aria-label="按器具分类筛选方案"></select>
+        </div>
         <div class="select-wrap">
           <select id="recipeSelect" aria-label="选择冲煮配方"></select>
         </div>
+        <button class="btn" id="manageBtn" type="button">冲煮法管理</button>
         <button class="btn" id="newRecipeBtn" type="button">新建配方</button>
         <button class="btn btn-primary" id="editRecipeBtn" type="button">编辑配方</button>
       </div>
@@ -1129,6 +1230,74 @@
         </section>
       </section>
 
+      <section id="manageView" class="view" hidden>
+        <div class="card manage-card">
+          <div class="manage-head">
+            <div>
+              <div class="eyebrow">Recipe Library</div>
+              <h2>冲煮法管理</h2>
+              <p>按器具分类、萃取方式、适用烘焙度、适用处理法与适用克重管理全部方案；表格中可直接下拉修改分类，改动即时保存，点「选用」即开始计时。</p>
+            </div>
+            <button class="btn btn-ghost" id="closeManageBtn" type="button">返回计时器</button>
+          </div>
+
+          <div class="group-chips" id="groupChips" aria-label="器具分类快捷筛选"></div>
+
+          <div class="manage-filters">
+            <div class="field">
+              <label for="filterGroup">器具分类</label>
+              <select id="filterGroup"></select>
+            </div>
+            <div class="field">
+              <label for="filterMethod">萃取方式</label>
+              <select id="filterMethod"></select>
+            </div>
+            <div class="field">
+              <label for="filterRoast">适用烘焙度</label>
+              <select id="filterRoast"></select>
+            </div>
+            <div class="field">
+              <label for="filterProcess">适用处理法</label>
+              <select id="filterProcess"></select>
+            </div>
+            <div class="field">
+              <label for="filterDoseClass">适用克重</label>
+              <select id="filterDoseClass"></select>
+            </div>
+            <div class="field">
+              <label for="filterKeyword">搜索方案</label>
+              <input id="filterKeyword" type="search" maxlength="60" placeholder="名称 / 器具 / 豆子">
+            </div>
+          </div>
+
+          <div class="manage-list-head">
+            <h3>方案列表</h3>
+            <div>
+              <button class="btn btn-small" id="resetManageFiltersBtn" type="button">重置筛选</button>
+              <span id="manageCountLabel">共 0 套</span>
+            </div>
+          </div>
+          <div class="manage-table-wrap">
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>冲煮法</th>
+                  <th>器具分类</th>
+                  <th>萃取方式</th>
+                  <th>适用烘焙度</th>
+                  <th>适用处理法</th>
+                  <th>适用克重</th>
+                  <th>粉 / 水</th>
+                  <th>时长</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="manageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <section id="editorView" class="view" hidden>
         <form class="card editor-card" id="recipeForm" novalidate>
           <div class="editor-heading">
@@ -1173,6 +1342,26 @@
               <label for="waterInput">总水量（g）</label>
               <input id="waterInput" name="water" type="number" min="1" max="3000" step="1" inputmode="decimal">
             </div>
+            <div class="field">
+              <label for="groupInput">器具分类</label>
+              <input id="groupInput" name="group" type="text" maxlength="30" list="groupOptions" placeholder="浸泡·杯壶">
+            </div>
+            <div class="field">
+              <label for="methodInput">萃取方式</label>
+              <input id="methodInput" name="method" type="text" maxlength="20" list="methodOptions" placeholder="浸泡">
+            </div>
+            <div class="field">
+              <label for="roastInput">适用烘焙度</label>
+              <input id="roastInput" name="roast" type="text" maxlength="40" list="roastOptions" placeholder="浅～中焙">
+            </div>
+            <div class="field">
+              <label for="processInput">适用处理法</label>
+              <input id="processInput" name="process" type="text" maxlength="40" list="processOptions" placeholder="不限">
+            </div>
+            <div class="field">
+              <label for="doseClassInput">适用克重</label>
+              <input id="doseClassInput" name="doseClass" type="text" maxlength="20" list="doseClassOptions" placeholder="15g / 20g / 不限">
+            </div>
             <div class="field span-4">
               <label for="notesInput">配方备注</label>
               <textarea id="notesInput" name="notes" maxlength="500" placeholder="可填写来源、口感目标或调整记录"></textarea>
@@ -1213,6 +1402,44 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <datalist id="groupOptions">
+    <option value="浸泡·杯壶"></option>
+    <option value="聪明杯/Switch"></option>
+    <option value="V60"></option>
+    <option value="百合 LilyDrip"></option>
+    <option value="三木屿「幻」"></option>
+    <option value="通用手冲"></option>
+  </datalist>
+  <datalist id="methodOptions">
+    <option value="浸泡"></option>
+    <option value="滴滤"></option>
+    <option value="浸泡+滴滤"></option>
+  </datalist>
+  <datalist id="roastOptions">
+    <option value="浅焙"></option>
+    <option value="浅～中焙"></option>
+    <option value="中焙"></option>
+    <option value="中深～深焙"></option>
+    <option value="全焙度"></option>
+    <option value="不限"></option>
+  </datalist>
+  <datalist id="processOptions">
+    <option value="水洗"></option>
+    <option value="日晒"></option>
+    <option value="蜜处理"></option>
+    <option value="厌氧/特殊处理"></option>
+    <option value="不限"></option>
+  </datalist>
+  <datalist id="doseClassOptions">
+    <option value="10g"></option>
+    <option value="12g"></option>
+    <option value="15g"></option>
+    <option value="18g"></option>
+    <option value="20g"></option>
+    <option value="30g"></option>
+    <option value="不限"></option>
+  </datalist>
 
   <template id="stepEditorTemplate">
     <article class="step-editor">
@@ -1285,7 +1512,7 @@
       const CURRENT_KEY = "brewprompt.currentRecipe.v1";
       const SOUND_KEY = "brewprompt.sound.v1";
       const LOG_KEY = "brewprompt.brewLogs.v1";
-      const SEED_KEY = "brewprompt.seeded.v3";
+      const SEED_KEY = "brewprompt.seeded.v4";
 
       const SAMPLE_RECIPE = {
         id: "sample-clever-dripper",
@@ -2013,7 +2240,174 @@
         ]
       };
 
+      /* ===== 浸泡萃取 · 杯 / 茶壶系列（A/B/D/E/F） ===== */
+      const MUG_SETTLE_RECIPE = {
+        id: "immersion-mug-settle",
+        name: "马克杯 · 4 分钟浸泡沉降法",
+        bean: "中焙～中深焙单品豆（偏好醇厚油脂感、无滤纸场景）",
+        brewer: "马克杯 / 耐热杯 + 汤匙（可选细筛）",
+        grinder: "任意磨豆机",
+        grind: "粗研磨（粗砂糖 / 海盐颗粒）",
+        temperature: 94,
+        dose: 15,
+        water: 240,
+        notes: "来源：drinkrecipes.co.uk / pourxlab.com / myespressolab.com 综合的零器具杯泡法。15g/240g（1:16）、93–96°C（水烧开静置 30–60 秒）、粗研磨；一次注水轻搅一次，浸 4 分钟后破壳撇沫，再静置 4 分钟让细粉沉底，缓慢倒出上层、留最后 1 cm 不喝。有细筛可过筛。全程约 9 分钟，动手不到 2 分钟；适合中焙～深焙，接近法压壶的醇厚口感。",
+        steps: [
+          { id: "mug-set-1", title: "一次注水并轻搅", duration: 20, targetWater: 240, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "约 93–96°C 热水一次注完 240g，汤匙轻搅一次让所有粉湿透，加盖或盖碟保温并开始计时。" },
+          { id: "mug-set-2", title: "静置浸泡 4 分钟", duration: 240, targetWater: 240, pourStyle: "无需注水", flow: "无", height: "无", note: "不打扰，表面会形成一层粉壳；杯口窄高更保温。" },
+          { id: "mug-set-3", title: "破壳撇沫", duration: 20, targetWater: 240, pourStyle: "无需注水", flow: "无", height: "无", note: "用勺轻搅表面粉壳，撇去泡沫与漂浮粉粒，不要搅起杯底。" },
+          { id: "mug-set-4", title: "静置沉降 4 分钟", duration: 240, targetWater: 240, pourStyle: "无需注水", flow: "无", height: "无", note: "耐心等细粉自然沉到底部，期间不要再搅拌。" },
+          { id: "mug-set-5", title: "缓慢倒出上层", duration: 20, targetWater: 240, pourStyle: "移杯倒出", flow: "无", height: "无", note: "缓慢倒入另一杯或直接啜饮上层，留杯底最后约 1 cm 不喝；有细筛可过筛，立即饮用。" }
+        ]
+      };
+
+      const FRONTSTREET_PAPERLESS_RECIPE = {
+        id: "immersion-frontstreet-paperless",
+        name: "无滤纸 · 前街双容器沉降法",
+        bean: "干净高海拔单品豆（原文：埃塞俄比亚卡法森林原生种）",
+        brewer: "两个耐热杯 / 容器 + 汤匙（无需滤纸）",
+        grinder: "EK43（参考）",
+        grind: "细砂糖研磨（EK43 9.5 格 / 20 号筛 80% 过筛，比常规热冲细一格）",
+        temperature: 100,
+        dose: 20,
+        water: 300,
+        notes: "来源：前街咖啡《没有滤纸要怎么做咖啡？》https://www.qianjiecoffee.com/a4737。20g/300g（1:15）、100°C 沸水、细砂糖研磨；粉水一次倒入，3 分钟后轻搅/下压表面浮粉，再静置 2–3 分钟沉降，缓慢倾倒见细粉将出即停。原文成品有柠檬香、白色花香、油桃甜橙果汁感，几乎无渣；靠充分沉降而非粗研磨解决粉感，切勿搅动杯底沉淀。",
+        steps: [
+          { id: "fs-np-1", title: "粉水一次倒入", duration: 20, targetWater: 300, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "100°C 沸水一次冲入 20g 咖啡粉，确保所有粉湿透，开始计时。" },
+          { id: "fs-np-2", title: "静置浸泡 3 分钟", duration: 180, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "不搅拌，让咖啡粉在水中充分萃取。" },
+          { id: "fs-np-3", title: "轻搅并下压表面粉层", duration: 20, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "用勺轻轻搅拌或下压表面浮粉，至表面基本没有干粉即可，勿搅起底部沉淀。" },
+          { id: "fs-np-4", title: "静置沉降 3 分钟", duration: 180, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "保持容器静止，等上层粉沉底、咖啡液转清。" },
+          { id: "fs-np-5", title: "缓慢倾倒分离", duration: 20, targetWater: 300, pourStyle: "移杯倒出", flow: "无", height: "无", note: "动作放轻，缓慢倒入另一个容器；看到细粉即将流出就停，底部残液舍弃。" }
+        ]
+      };
+
+      const TEAPOT_STRAIN_RECIPE = {
+        id: "immersion-teapot-strain",
+        name: "茶壶 · 浸泡过筛（2 人份）",
+        bean: "中浅～中深焙单品豆（带滤茶篮效果更干净）",
+        brewer: "耐热玻璃 / 陶瓷茶壶 + 细筛或滤茶篮",
+        grinder: "任意磨豆机",
+        grind: "粗研磨（粗砂糖 / 粗海盐）",
+        temperature: 93,
+        dose: 22,
+        water: 360,
+        notes: "来源：myespressolab《Can I Make Coffee in a Teapot?》与 Folgers 无器具指南。1L 茶壶按约 55g/L（1:16–1:18），本表按 2 杯 22g/360g；水烧开晾 30–45 秒约 93°C，先预热壶，注完轻搅、盖盖浸 4 分钟（若只有预磨中细粉则缩到 3 分钟），静置 30 秒并轻敲壶身，经细筛或滤茶篮慢慢倒出，立即倒完避免继续萃取变苦。",
+        steps: [
+          { id: "tp-st-1", title: "预热茶壶", duration: 15, targetWater: 0, pourStyle: "无需注水", flow: "无", height: "无", note: "热水晃壶后倒掉，避免冷壶拉低浸泡温度；再把 22g 粗粉放入壶中。" },
+          { id: "tp-st-2", title: "注水并轻搅", duration: 25, targetWater: 360, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "一次注入 360g、约 93°C 热水，用木勺或塑料勺轻搅一次让所有粉湿润，盖盖。" },
+          { id: "tp-st-3", title: "盖盖浸泡 4 分钟", duration: 240, targetWater: 360, pourStyle: "无需注水", flow: "无", height: "无", note: "静置计时，不要反复开盖；宽壶身+重盖保温更稳定。" },
+          { id: "tp-st-4", title: "静置并轻敲壶身", duration: 30, targetWater: 360, pourStyle: "无需注水", flow: "无", height: "无", note: "轻敲壶侧让咖啡渣下沉集中，便于倒出时留渣。" },
+          { id: "tp-st-5", title: "过筛缓慢倒出", duration: 30, targetWater: 360, pourStyle: "移杯倒出", flow: "无", height: "无", note: "经细筛或滤茶篮缓慢倒出，把壶底最后一层沉淀留住；立即分杯饮用，勿留在粉上。" }
+        ]
+      };
+
+      const TEABAG_INFUSER_RECIPE = {
+        id: "immersion-teabag",
+        name: "茶包式 · 滤茶球 / 纱布浸泡",
+        bean: "中焙～深焙单品或拼配（办公室 / 差旅最省清洗）",
+        brewer: "细密滤茶球 / 咖啡滤纸包 / 双层纱布 + 马克杯",
+        grinder: "任意磨豆机",
+        grind: "中粗研磨（比手冲略粗，避免细粉穿网）",
+        temperature: 93,
+        dose: 15,
+        water: 240,
+        notes: "来源：drinkrecipes.co.uk / brewingcoffees.com。15g 粉装入滤茶球或扎紧的滤纸/纱布包，浸入 240ml 约 93°C 热水，泡 4 分钟后提起即可，杯中无渣。纱布或布袋务必用完立即洗净晾干防霉；若用纸巾/滤纸包先以热水润湿去纸味。提醒：粉不可磨太细，否则穿网且易苦涩。",
+        steps: [
+          { id: "tb-ag-1", title: "装粉扎包", duration: 30, targetWater: 0, pourStyle: "无需注水", flow: "无", height: "无", note: "15g 中粗粉装入滤茶球 / 滤纸包 / 双层纱布并扎紧，留出咖啡膨胀的空间。" },
+          { id: "tb-ag-2", title: "注水浸没茶包", duration: 20, targetWater: 240, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "注入 240g 约 93°C 热水，把茶包完全压入水中，开始计时。" },
+          { id: "tb-ag-3", title: "静置浸泡 4 分钟", duration: 240, targetWater: 240, pourStyle: "无需注水", flow: "无", height: "无", note: "盖盖保温，不搅动；时间到即提起，泡太久会偏苦。" },
+          { id: "tb-ag-4", title: "提起茶包轻压", duration: 25, targetWater: 240, pourStyle: "提起茶包", flow: "无", height: "无", note: "提起茶包轻轻压一下释放残液（勿用力挤细粉），即可饮用；清洗滤具。" }
+        ]
+      };
+
+      const HOFFMANN_CUPPING_RECIPE = {
+        id: "immersion-hoffmann-cupping",
+        name: "Hoffmann · 家庭杯测（宽口杯）",
+        bean: "中浅～中焙单品豆（适合对比两支豆，品鉴向）",
+        brewer: "宽口杯 / 杯测碗 + 汤匙",
+        grinder: "任意磨豆机",
+        grind: "中细研磨（偏细，接近杯测标准）",
+        temperature: 95,
+        dose: 12,
+        water: 200,
+        notes: "来源：James Hoffmann 家庭杯测配方（xuekafei.com/coffee/recipe/timer1101.html 整理；SCA-102-2024 参考）。12g/200g（1:16.7，约 60g/L）、中细研磨、95°C，一次注水无需手法；4 分钟破壳搅 3 次并闻香、撇沫，再冷却至少 10 分钟边降温边啜吸品鉴。全程约 16 分钟，属于豆子品鉴/对比方法，不是快速出杯方案。",
+        steps: [
+          { id: "hcp-1", title: "清磨并称粉入杯", duration: 15, targetWater: 0, pourStyle: "无需注水", flow: "无", height: "无", note: "先磨一小把清理磨豆机，再称 12g 中细粉直接倒入宽口杯或碗中。" },
+          { id: "hcp-2", title: "一次注水 200g", duration: 15, targetWater: 200, pourStyle: "中心注水", flow: "大水流", height: "中位", note: "95°C 热水一次倒完，不需要轻柔或精准注水。" },
+          { id: "hcp-3", title: "静置浸泡 4 分钟", duration: 240, targetWater: 200, pourStyle: "无需注水", flow: "无", height: "无", note: "表面会形成咖啡粉壳，期间不要打扰。" },
+          { id: "hcp-4", title: "破壳闻香（搅 3 次）", duration: 15, targetWater: 200, pourStyle: "无需注水", flow: "无", height: "无", note: "用勺轻轻搅破粉壳三次，同时闻散发的香气；大部分咖啡粉会沉到底部。" },
+          { id: "hcp-5", title: "撇去浮沫", duration: 15, targetWater: 200, pourStyle: "无需注水", flow: "无", height: "无", note: "换一把干净汤匙，撇去泡沫和仍浮在表面的细粉。" },
+          { id: "hcp-6", title: "冷却至少 10 分钟", duration: 600, targetWater: 200, pourStyle: "无需注水", flow: "无", height: "无", note: "刚冲好太烫几乎尝不出风味，等降温至温热再开始品鉴（计时仅为等待参考）。" },
+          { id: "hcp-7", title: "啜吸品鉴", duration: 60, targetWater: 200, pourStyle: "无需注水", flow: "无", height: "无", note: "舀一勺啜吸让咖啡雾化布满口腔，随着继续降温反复品尝香气、酸质、甜感与口感变化。" }
+        ]
+      };
+
+      const GROUPS = ["浸泡·杯壶", "聪明杯/Switch", "V60", "百合 LilyDrip", "三木屿「幻」", "通用手冲"];
+      const METHODS = ["浸泡", "滴滤", "浸泡+滴滤"];
+      const ROASTS = ["浅焙", "浅～中焙", "中焙", "中深～深焙", "全焙度", "不限"];
+      const PROCESSES = ["水洗", "日晒", "蜜处理", "厌氧/特殊处理", "不限"];
+
+      const RECIPE_TAXONOMY = {
+        "sample-clever-dripper": { group: "聪明杯/Switch", method: "浸泡+滴滤", roast: "浅～中焙", process: "不限" },
+        "kasuya-new-hybrid-original-2025": { group: "聪明杯/Switch", method: "浸泡+滴滤", roast: "浅～中焙", process: "不限" },
+        "kasuya-new-hybrid-clever": { group: "聪明杯/Switch", method: "浸泡+滴滤", roast: "浅～中焙", process: "不限" },
+        "kasuya-devil-switch": { group: "聪明杯/Switch", method: "浸泡+滴滤", roast: "浅～中焙", process: "不限" },
+        "charles-jinlongyu-hot": { group: "通用手冲", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "charles-jinlongyu-ice": { group: "通用手冲", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "lily-dripper-official-easy": { group: "百合 LilyDrip", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "lily-dripper-frontstreet-bloom": { group: "百合 LilyDrip", method: "滴滤", roast: "浅～中焙", process: "水洗" },
+        "lily-dripper-4x60-center": { group: "百合 LilyDrip", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "huan-official-basic": { group: "三木屿「幻」", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "huan-u80-ju-washed": { group: "三木屿「幻」", method: "滴滤", roast: "浅焙", process: "水洗" },
+        "huan-u60-kuo-anaerobic": { group: "三木屿「幻」", method: "滴滤", roast: "浅焙", process: "厌氧/特殊处理" },
+        "huan-cbrc-taizhou-u80": { group: "三木屿「幻」", method: "滴滤", roast: "浅焙", process: "不限" },
+        "huan-high-aroma-variable-temp": { group: "三木屿「幻」", method: "滴滤", roast: "浅焙", process: "水洗" },
+        "v60-hario-official": { group: "V60", method: "滴滤", roast: "中深～深焙", process: "不限" },
+        "v60-hoffmann-ultimate": { group: "V60", method: "滴滤", roast: "浅焙", process: "不限" },
+        "v60-hoffmann-1cup": { group: "V60", method: "滴滤", roast: "浅焙", process: "不限" },
+        "v60-kasuya-46": { group: "V60", method: "滴滤", roast: "全焙度", process: "不限" },
+        "v60-scott-rao": { group: "V60", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "v60-hedrick-one-and-done": { group: "V60", method: "滴滤", roast: "浅焙", process: "水洗" },
+        "v60-hedrick-easy-effective": { group: "V60", method: "滴滤", roast: "浅～中焙", process: "不限" },
+        "v60-chad-wang-2017": { group: "V60", method: "滴滤", roast: "浅焙", process: "日晒" },
+        "v60-matt-winton-2021": { group: "V60", method: "滴滤", roast: "浅焙", process: "不限" },
+        "v60-matt-perger-2012": { group: "V60", method: "滴滤", roast: "浅焙", process: "不限" },
+        "immersion-mug-settle": { group: "浸泡·杯壶", method: "浸泡", roast: "中焙", process: "不限" },
+        "immersion-frontstreet-paperless": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
+        "immersion-teapot-strain": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
+        "immersion-teabag": { group: "浸泡·杯壶", method: "浸泡", roast: "中焙", process: "不限" },
+        "immersion-hoffmann-cupping": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" }
+      };
+
+      function inferTaxonomy(recipe) {
+        const brewer = String(recipe.brewer || "") + String(recipe.name || "");
+        let group = "通用手冲";
+        if (/浸泡|马克杯|茶壶|纱布|茶包|杯测/.test(brewer)) group = "浸泡·杯壶";
+        else if (/聪明杯|Switch/i.test(brewer)) group = "聪明杯/Switch";
+        else if (/V60/i.test(brewer)) group = "V60";
+        else if (/百合|LilyDrip/i.test(brewer)) group = "百合 LilyDrip";
+        else if (/幻|U80|U60/.test(brewer)) group = "三木屿「幻」";
+        const method = group === "浸泡·杯壶" ? "浸泡" : group === "聪明杯/Switch" ? "浸泡+滴滤" : "滴滤";
+        const bean = String(recipe.bean || "");
+        let roast = "不限";
+        if (/深焙|深烘/.test(bean)) roast = "中深～深焙";
+        else if (/全焙度/.test(bean)) roast = "全焙度";
+        else if (/浅|中浅/.test(bean)) roast = "浅～中焙";
+        else if (/中焙|中烘/.test(bean)) roast = "中焙";
+        let process = "不限";
+        if (/厌氧/.test(bean)) process = "厌氧/特殊处理";
+        else if (/日晒/.test(bean)) process = "日晒";
+        else if (/水洗/.test(bean)) process = "水洗";
+        else if (/蜜处理/.test(bean)) process = "蜜处理";
+        return { group, method, roast, process };
+      }
+
       const SEED_RECIPES = [
+        MUG_SETTLE_RECIPE,
+        FRONTSTREET_PAPERLESS_RECIPE,
+        TEAPOT_STRAIN_RECIPE,
+        TEABAG_INFUSER_RECIPE,
+        HOFFMANN_CUPPING_RECIPE,
         KASUYA_ORIGINAL_RECIPE,
         V60_HARIO_OFFICIAL_RECIPE,
         V60_HOFFMANN_ULTIMATE_RECIPE,
@@ -2046,10 +2440,24 @@
 
       const els = {
         recipeSelect: $("recipeSelect"),
+        categoryFilterSelect: $("categoryFilterSelect"),
+        manageBtn: $("manageBtn"),
         newRecipeBtn: $("newRecipeBtn"),
         editRecipeBtn: $("editRecipeBtn"),
         timerView: $("timerView"),
         editorView: $("editorView"),
+        manageView: $("manageView"),
+        closeManageBtn: $("closeManageBtn"),
+        groupChips: $("groupChips"),
+        filterGroup: $("filterGroup"),
+        filterMethod: $("filterMethod"),
+        filterRoast: $("filterRoast"),
+        filterProcess: $("filterProcess"),
+        filterDoseClass: $("filterDoseClass"),
+        filterKeyword: $("filterKeyword"),
+        resetManageFiltersBtn: $("resetManageFiltersBtn"),
+        manageCountLabel: $("manageCountLabel"),
+        manageTableBody: $("manageTableBody"),
         recipeName: $("recipeName"),
         recipeSubtitle: $("recipeSubtitle"),
         heroMeta: $("heroMeta"),
@@ -2081,6 +2489,11 @@
         tempInput: $("tempInput"),
         doseInput: $("doseInput"),
         waterInput: $("waterInput"),
+        groupInput: $("groupInput"),
+        methodInput: $("methodInput"),
+        roastInput: $("roastInput"),
+        processInput: $("processInput"),
+        doseClassInput: $("doseClassInput"),
         notesInput: $("notesInput"),
         stepEditorList: $("stepEditorList"),
         addStepBtn: $("addStepBtn"),
@@ -2113,6 +2526,10 @@
       let recipes = loadRecipes();
       let currentRecipeId = loadCurrentId();
       let soundEnabled = loadSoundPreference();
+      let activeView = "timer";
+      let editorReturnView = "timer";
+      let quickGroup = "全部器具";
+      const manageFilters = { group: "全部", method: "全部", roast: "全部", process: "全部", doseClass: "全部", keyword: "" };
       let audioContext = null;
       let toastTimer = null;
       let wakeLock = null;
@@ -2146,7 +2563,7 @@
           }
         });
         const existingIds = new Set(stored.map((recipe) => recipe.id));
-        const missingSeeds = SEED_RECIPES.filter((recipe) => !existingIds.has(recipe.id)).map(clone);
+        const missingSeeds = SEED_RECIPES.filter((recipe) => !existingIds.has(recipe.id)).map((recipe) => normalizeRecipe(clone(recipe)));
         try {
           if (!localStorage.getItem(SEED_KEY)) {
             localStorage.setItem(SEED_KEY, "1");
@@ -2180,6 +2597,7 @@
       }
 
       function normalizeRecipe(recipe) {
+        const tax = RECIPE_TAXONOMY[recipe.id] || inferTaxonomy(recipe);
         return {
           id: recipe.id,
           name: String(recipe.name || "未命名配方").slice(0, 60),
@@ -2190,6 +2608,11 @@
           temperature: Number(recipe.temperature) || 0,
           dose: Number(recipe.dose) || 0,
           water: Number(recipe.water) || 0,
+          group: String(recipe.group || tax.group).slice(0, 30),
+          method: String(recipe.method || tax.method).slice(0, 20),
+          roast: String(recipe.roast || tax.roast).slice(0, 40),
+          process: String(recipe.process || tax.process).slice(0, 40),
+          doseClass: String(recipe.doseClass || (Number(recipe.dose) > 0 ? `${Number(recipe.dose)}g` : "不限")).slice(0, 20),
           notes: String(recipe.notes || "").slice(0, 500),
           steps: recipe.steps.map((step, index) => ({
             id: String(step.id || uid("step")),
@@ -2265,15 +2688,46 @@
         return Math.max(0, (Number(step.targetWater) || 0) - previous);
       }
 
+      function uniqueTaxonomyValues(key, presets = []) {
+        return [...new Set([...presets, ...recipes.map((recipe) => recipe[key]).filter(Boolean)])];
+      }
+
       function renderRecipeSelect() {
-        els.recipeSelect.replaceChildren();
-        recipes.forEach((recipe) => {
+        els.categoryFilterSelect.replaceChildren();
+        ["全部器具", ...uniqueTaxonomyValues("group", GROUPS)].forEach((value) => {
           const option = document.createElement("option");
-          option.value = recipe.id;
-          option.textContent = recipe.name;
-          els.recipeSelect.appendChild(option);
+          option.value = value;
+          option.textContent = value === "全部器具" ? "全部器具" : value;
+          els.categoryFilterSelect.appendChild(option);
         });
-        els.recipeSelect.value = currentRecipeId;
+        if (![...els.categoryFilterSelect.options].some((option) => option.value === quickGroup)) quickGroup = "全部器具";
+        els.categoryFilterSelect.value = quickGroup;
+
+        const filtered = quickGroup === "全部器具" ? recipes : recipes.filter((recipe) => recipe.group === quickGroup);
+        els.recipeSelect.replaceChildren();
+        if (!filtered.length) {
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "该分类暂无方案";
+          els.recipeSelect.appendChild(placeholder);
+          els.recipeSelect.value = "";
+          return;
+        }
+        const groupOrder = uniqueTaxonomyValues("group", GROUPS);
+        groupOrder.forEach((group) => {
+          const items = filtered.filter((recipe) => recipe.group === group);
+          if (!items.length) return;
+          const optgroup = document.createElement("optgroup");
+          optgroup.label = group;
+          items.forEach((recipe) => {
+            const option = document.createElement("option");
+            option.value = recipe.id;
+            option.textContent = recipe.name;
+            optgroup.appendChild(option);
+          });
+          els.recipeSelect.appendChild(optgroup);
+        });
+        els.recipeSelect.value = filtered.some((recipe) => recipe.id === currentRecipeId) ? currentRecipeId : filtered[0].id;
       }
 
       function renderSummary() {
@@ -2285,6 +2739,8 @@
 
         const meta = [
           ["器具", recipe.brewer || "未填写"],
+          ["分类", [recipe.group, recipe.method].filter(Boolean).join(" · ") || "未分类"],
+          ["适用", [recipe.roast, recipe.process, recipe.doseClass].filter((v) => v && v !== "不限").join(" / ") || "不限"],
           ["研磨", recipe.grind || "未填写"],
           ["总时长", formatClock(totalDuration(recipe))]
         ];
@@ -2448,6 +2904,7 @@
         resetTimer(false);
         renderTimeline();
         renderLogs();
+        renderManage();
       }
 
       function resetTimer(announce = true) {
@@ -2647,8 +3104,18 @@
         toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2800);
       }
 
-      function openEditor() {
+      function showView(name) {
+        activeView = name;
+        els.timerView.hidden = name !== "timer";
+        els.editorView.hidden = name !== "editor";
+        els.manageView.hidden = name !== "manage";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openEditor(fromManage = false) {
         if (timer.status === "running") pauseTimer();
+        editorReturnView = fromManage ? "manage" : "timer";
+        els.cancelEditBtn.textContent = fromManage ? "返回冲煮法管理" : "返回计时器";
         const recipe = currentRecipe();
         els.nameInput.value = recipe.name;
         els.beanInput.value = recipe.bean;
@@ -2658,17 +3125,249 @@
         els.tempInput.value = recipe.temperature || "";
         els.doseInput.value = recipe.dose || "";
         els.waterInput.value = recipe.water || "";
+        els.groupInput.value = recipe.group || "";
+        els.methodInput.value = recipe.method || "";
+        els.roastInput.value = recipe.roast || "";
+        els.processInput.value = recipe.process || "";
+        els.doseClassInput.value = recipe.doseClass || "";
         els.notesInput.value = recipe.notes;
         renderStepEditors(recipe.steps);
-        els.timerView.hidden = true;
-        els.editorView.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showView("editor");
       }
 
       function closeEditor() {
-        els.editorView.hidden = true;
-        els.timerView.hidden = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showView(editorReturnView);
+      }
+
+      /* ===== 冲煮法管理（表格 / 表单式分类管理） ===== */
+      function buildFilterOptions(select, presets, allLabel) {
+        const values = uniqueTaxonomyValues(select.dataset.key || "", presets);
+        select.replaceChildren();
+        [allLabel, ...values].forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+        if (!values.includes(manageFilters[select.dataset.key]) && manageFilters[select.dataset.key] !== allLabel) {
+          manageFilters[select.dataset.key] = allLabel;
+        }
+        select.value = manageFilters[select.dataset.key];
+      }
+
+      function getFilteredManageRecipes() {
+        const keyword = manageFilters.keyword.trim().toLowerCase();
+        return recipes.filter((recipe) => {
+          if (manageFilters.group !== "全部" && recipe.group !== manageFilters.group) return false;
+          if (manageFilters.method !== "全部" && recipe.method !== manageFilters.method) return false;
+          if (manageFilters.roast !== "全部" && recipe.roast !== manageFilters.roast) return false;
+          if (manageFilters.process !== "全部" && recipe.process !== manageFilters.process) return false;
+          if (manageFilters.doseClass !== "全部" && recipe.doseClass !== manageFilters.doseClass) return false;
+          if (keyword) {
+            const haystack = [recipe.name, recipe.brewer, recipe.bean, recipe.grind, recipe.notes,
+              recipe.group, recipe.method, recipe.roast, recipe.process, recipe.doseClass].join(" ").toLowerCase();
+            if (!haystack.includes(keyword)) return false;
+          }
+          return true;
+        });
+      }
+
+      function buildTaxonomySelect(recipe, key, presets) {
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", `${recipe.name} 的${key}`);
+        const options = uniqueTaxonomyValues(key, presets);
+        options.forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+        select.value = recipe[key] || presets[presets.length - 1];
+        select.addEventListener("change", () => {
+          recipe[key] = select.value;
+          persist();
+          renderRecipeSelect();
+          renderSummary();
+          renderManage();
+          showToast("分类已更新并保存到本机。");
+        });
+        return select;
+      }
+
+      function renderManage() {
+        els.filterGroup.dataset.key = "group";
+        els.filterMethod.dataset.key = "method";
+        els.filterRoast.dataset.key = "roast";
+        els.filterProcess.dataset.key = "process";
+        els.filterDoseClass.dataset.key = "doseClass";
+        buildFilterOptions(els.filterGroup, GROUPS, "全部");
+        buildFilterOptions(els.filterMethod, METHODS, "全部");
+        buildFilterOptions(els.filterRoast, ROASTS, "全部");
+        buildFilterOptions(els.filterProcess, PROCESSES, "全部");
+        buildFilterOptions(els.filterDoseClass, ["10g", "12g", "15g", "18g", "20g", "30g", "不限"], "全部");
+
+        els.groupChips.replaceChildren();
+        const groupCounts = new Map();
+        recipes.forEach((recipe) => groupCounts.set(recipe.group, (groupCounts.get(recipe.group) || 0) + 1));
+        ["全部", ...uniqueTaxonomyValues("group", GROUPS)].forEach((group) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = `group-chip${manageFilters.group === group ? " active" : ""}`;
+          chip.textContent = group === "全部" ? `全部 ${recipes.length}` : `${group} ${groupCounts.get(group) || 0}`;
+          chip.addEventListener("click", () => {
+            manageFilters.group = group;
+            renderManage();
+          });
+          els.groupChips.appendChild(chip);
+        });
+
+        const visible = getFilteredManageRecipes();
+        els.manageCountLabel.textContent = `显示 ${visible.length} / ${recipes.length} 套`;
+        els.manageTableBody.replaceChildren();
+
+        const doseOptions = uniqueTaxonomyValues("doseClass", ["10g", "12g", "15g", "18g", "20g", "30g", "不限"]);
+        if (!visible.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 9;
+          cell.className = "manage-empty";
+          cell.textContent = "没有符合筛选条件的冲煮法，试试重置筛选。";
+          row.appendChild(cell);
+          els.manageTableBody.appendChild(row);
+          return;
+        }
+
+        visible.forEach((recipe) => {
+          const row = document.createElement("tr");
+          if (recipe.id === currentRecipeId) row.className = "is-current";
+
+          const nameCell = document.createElement("td");
+          const nameWrap = document.createElement("div");
+          nameWrap.className = "manage-name";
+          const strong = document.createElement("strong");
+          strong.textContent = recipe.name;
+          const small = document.createElement("small");
+          small.textContent = recipe.brewer || "未填写器具";
+          nameWrap.append(strong, small);
+          nameCell.appendChild(nameWrap);
+          row.appendChild(nameCell);
+
+          row.appendChild(buildTaxonomySelect(recipe, "group", GROUPS));
+          row.appendChild(buildTaxonomySelect(recipe, "method", METHODS));
+          row.appendChild(buildTaxonomySelect(recipe, "roast", ROASTS));
+          row.appendChild(buildTaxonomySelect(recipe, "process", PROCESSES));
+          row.appendChild(buildTaxonomySelect(recipe, "doseClass", doseOptions));
+
+          const doseCell = document.createElement("td");
+          const ratio = recipe.dose > 0 ? `1:${(recipe.water / recipe.dose).toFixed(1).replace(/\.0$/, "")}` : "—";
+          doseCell.textContent = `${recipe.dose || "—"}g / ${recipe.water || "—"}g`;
+          const sub = document.createElement("span");
+          sub.className = "manage-sub";
+          sub.textContent = ratio;
+          doseCell.appendChild(sub);
+          row.appendChild(doseCell);
+
+          const timeCell = document.createElement("td");
+          timeCell.textContent = formatClock(totalDuration(recipe));
+          row.appendChild(timeCell);
+
+          const actions = document.createElement("td");
+          const actionWrap = document.createElement("div");
+          actionWrap.className = "manage-actions";
+          const useBtn = document.createElement("button");
+          useBtn.type = "button";
+          useBtn.className = "btn btn-small btn-primary";
+          useBtn.textContent = "选用";
+          useBtn.addEventListener("click", () => selectRecipeFromManage(recipe.id));
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-small";
+          editBtn.textContent = "编辑";
+          editBtn.addEventListener("click", () => editRecipeFromManage(recipe.id));
+          const dupBtn = document.createElement("button");
+          dupBtn.type = "button";
+          dupBtn.className = "btn btn-small";
+          dupBtn.textContent = "复制";
+          dupBtn.addEventListener("click", () => duplicateRecipeFromManage(recipe.id));
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-small btn-danger";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", () => deleteRecipeFromManage(recipe.id));
+          actionWrap.append(useBtn, editBtn, dupBtn, delBtn);
+          actions.appendChild(actionWrap);
+          row.appendChild(actions);
+
+          els.manageTableBody.appendChild(row);
+        });
+      }
+
+      function selectRecipeFromManage(id) {
+        currentRecipeId = id;
+        quickGroup = "全部器具";
+        persist();
+        renderAll();
+        renderManage();
+        showView("timer");
+        showToast(`已选用「${currentRecipe().name}」。`);
+      }
+
+      function editRecipeFromManage(id) {
+        currentRecipeId = id;
+        persist();
+        renderAll();
+        openEditor(true);
+      }
+
+      function duplicateRecipeFromManage(id) {
+        const base = recipes.find((recipe) => recipe.id === id);
+        if (!base) return;
+        const copy = normalizeRecipe({
+          ...clone(base),
+          id: uid("recipe"),
+          name: `${base.name} 副本`.slice(0, 60),
+          steps: clone(base.steps).map((step) => ({ ...step, id: uid("step") }))
+        });
+        recipes.push(copy);
+        currentRecipeId = copy.id;
+        persist();
+        renderAll();
+        renderManage();
+        openEditor(true);
+        showToast("已复制冲煮法，可直接修改。");
+      }
+
+      function deleteRecipeFromManage(id) {
+        if (recipes.length <= 1) {
+          showToast("至少保留一份冲煮法。");
+          return;
+        }
+        const target = recipes.find((recipe) => recipe.id === id);
+        if (!target) return;
+        if (!window.confirm(`确定删除“${target.name}”吗？此操作无法撤销。`)) return;
+        recipes = recipes.filter((recipe) => recipe.id !== id);
+        if (currentRecipeId === id) currentRecipeId = recipes[0].id;
+        persist();
+        renderAll();
+        renderManage();
+        showToast("冲煮法已删除。");
+      }
+
+      function openManage() {
+        if (timer.status === "running") pauseTimer();
+        renderManage();
+        showView("manage");
+      }
+
+      function resetManageFilters() {
+        manageFilters.group = "全部";
+        manageFilters.method = "全部";
+        manageFilters.roast = "全部";
+        manageFilters.process = "全部";
+        manageFilters.doseClass = "全部";
+        manageFilters.keyword = "";
+        els.filterKeyword.value = "";
+        renderManage();
       }
 
       function renderStepEditors(steps) {
@@ -2773,6 +3472,11 @@
           temperature: Number(els.tempInput.value),
           dose: Number(els.doseInput.value),
           water: Number(els.waterInput.value),
+          group: els.groupInput.value,
+          method: els.methodInput.value,
+          roast: els.roastInput.value,
+          process: els.processInput.value,
+          doseClass: els.doseClassInput.value,
           notes: els.notesInput.value,
           steps
         };
@@ -2828,7 +3532,7 @@
         currentRecipeId = recipe.id;
         persist();
         renderAll();
-        openEditor();
+        openEditor(activeView === "manage");
         showToast("已创建配方副本，可以直接修改。");
       }
 
@@ -3185,12 +3889,38 @@
       }
 
       els.recipeSelect.addEventListener("change", () => {
+        if (!els.recipeSelect.value) return;
         currentRecipeId = els.recipeSelect.value;
         persist();
         renderAll();
       });
+      els.categoryFilterSelect.addEventListener("change", () => {
+        quickGroup = els.categoryFilterSelect.value;
+        renderRecipeSelect();
+      });
+      els.manageBtn.addEventListener("click", openManage);
+      els.closeManageBtn.addEventListener("click", () => showView("timer"));
+      [
+        [els.filterGroup, "group"],
+        [els.filterMethod, "method"],
+        [els.filterRoast, "roast"],
+        [els.filterProcess, "process"],
+        [els.filterDoseClass, "doseClass"]
+      ].forEach(([select, key]) => {
+        select.addEventListener("change", () => {
+          manageFilters[key] = select.value;
+          if (key === "group") quickGroup = select.value === "全部" ? "全部器具" : select.value;
+          renderRecipeSelect();
+          renderManage();
+        });
+      });
+      els.filterKeyword.addEventListener("input", () => {
+        manageFilters.keyword = els.filterKeyword.value;
+        renderManage();
+      });
+      els.resetManageFiltersBtn.addEventListener("click", resetManageFilters);
       els.newRecipeBtn.addEventListener("click", createNewRecipe);
-      els.editRecipeBtn.addEventListener("click", openEditor);
+      els.editRecipeBtn.addEventListener("click", () => openEditor(activeView === "manage"));
       els.startPauseBtn.addEventListener("click", startPause);
       els.resetBtn.addEventListener("click", () => resetTimer());
       els.nextBtn.addEventListener("click", nextStep);
