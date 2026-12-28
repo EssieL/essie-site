@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#315f57">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板与 Spencerian 练字纸。">
+  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板、法文格书写背景与 Spencerian 练字纸。">
   <title>工具本子下载 · Essie</title>
   <style>
     :root {
@@ -158,6 +158,21 @@
     .script-lines { position: relative; height: 142px; margin-top: 18px; overflow: hidden; background: repeating-linear-gradient(to bottom, transparent 0, transparent 12px, #c6d2cf 12px, #c6d2cf 13px); }
     .script-lines::after { content: ""; position: absolute; inset: -20px; background: repeating-linear-gradient(108deg, transparent 0, transparent 20px, rgba(164,177,170,.65) 20px, rgba(164,177,170,.65) 21px); }
     .script-sample { position: absolute; z-index: 1; left: 22px; top: 44px; color: #6f6252; font-family: "Snell Roundhand", "Apple Chancery", cursive; font-size: 25px; transform: rotate(-5deg); }
+    .preview.french { background: #ecefe9; }
+    .french-paper {
+      position: relative; width: 137px; height: 194px; overflow: hidden;
+      border: 1px solid rgba(73,85,75,.14); border-radius: 3px; background: #fffefb;
+      box-shadow: 0 15px 30px rgba(48,61,51,.15); transform: rotate(-2deg);
+    }
+    .french-paper.margined { width: 156px; height: 200px; padding: 10px; transform: rotate(2deg); }
+    .french-grid-fill {
+      width: 100%; height: 100%;
+      background-image:
+        repeating-linear-gradient(124.3deg, transparent 0, transparent 42px, rgba(196,203,194,.7) 42px, rgba(196,203,194,.7) 43px),
+        repeating-linear-gradient(to right, transparent 0, transparent 8px, #d8ddd6 8px, #d8ddd6 9px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 18px, #d8ddd6 18px, #d8ddd6 19px);
+    }
+    .french-paper.margined .french-grid-fill { border: 1px solid #c6ccc3; }
     .quarter-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 20px; }
     .quarter-dl {
       display: flex; flex-direction: column; gap: 3px; padding: 13px 14px;
@@ -273,8 +288,8 @@
       <div>
         <p class="kicker">PRINTABLE PAPER COLLECTION</p>
         <h1>工具本子下载</h1>
-        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
-        <div class="hero-badges"><span>10 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本、法文格书写背景，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>12 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
       </div>
       <div class="hero-stack" aria-hidden="true">
         <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
@@ -425,6 +440,42 @@
         </div>
       </article>
 
+      <article class="download-card">
+        <div class="preview french" aria-hidden="true">
+          <div class="french-paper"><div class="french-grid-fill"></div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 · 双面满印</span><span class="file-meta">2 页 · 约 4 KB</span></div>
+          <h3>法文格书写背景 · A5 活页满印</h3>
+          <p>2.5 mm 宽 × 5.5 mm 高的细高格铺满整页，不设装订边、四周留白与外框；预印每跨 3 格宽 × 2 格高的 55.7° 斜线，与英文花体右倾主干同向。正反两面同版，双面长边翻转打印后打孔两面格区重合。</p>
+          <ul class="features"><li>2.5 × 5.5 mm 细高格</li><li>55.7° 预印斜线</li><li>满印无外框</li><li>A5 六孔活页</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/french-grid-background-a5-fullbleed.pdf" download="法文格背景_A5活页双面满印.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/french-grid-background-a5-fullbleed.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card">
+        <div class="preview french" aria-hidden="true">
+          <div class="french-paper margined"><div class="french-grid-fill"></div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A4 · 单面打印</span><span class="file-meta">1 页 · 约 3 KB</span></div>
+          <h3>法文格书写背景 · A4 留白版</h3>
+          <p>同为 2.5 mm × 5.5 mm 细高格与 55.7° 斜线，四周保留 10 mm 留白与浅灰细外框，适合英文／双语摘抄、练字或垫写，单面打印即可使用。</p>
+          <ul class="features"><li>2.5 × 5.5 mm 细高格</li><li>55.7° 预印斜线</li><li>四周 10 mm 留白</li><li>含浅灰外框</li></ul>
+          <div class="card-actions">
+            <a class="button primary" href="files/french-grid-background-a4.pdf" download="法文格背景_A4单面.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
+            </a>
+            <a class="button secondary" href="files/french-grid-background-a4.pdf" target="_blank" rel="noopener">在线预览</a>
+          </div>
+        </div>
+      </article>
+
       <article class="download-card featured">
         <div class="preview" aria-hidden="true">
           <div class="paper">
@@ -451,7 +502,7 @@
     <section class="print-guide" aria-label="打印提示">
       <div class="guide-item">
         <h3><span>A5</span>日程本与扩展页</h3>
-        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面。</p>
+        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面；A5 法文格满印背景同样长边翻转，打孔后两面格区对齐。</p>
       </div>
       <div class="guide-item">
         <h3><span>A4</span>一日一页模板、季度本与练字纸</h3>
