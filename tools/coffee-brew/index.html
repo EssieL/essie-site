@@ -683,7 +683,7 @@
       line-height: 1.4;
       min-height: 15px;
     }
-    .log-freshness-hint.has-value { color: #8a5a3b; font-weight: 700; }
+    .log-freshness-hint.has-value { color: #8a5a3b; font-weight: 700; font-size: 12.5px; }
     .freshness-value { color: #8a5a3b; font-weight: 700; }
     .log-form-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
     .log-list-head {
@@ -1197,19 +1197,6 @@
           </div>
 
           <form class="log-form" id="logForm" novalidate>
-            <datalist id="logProcessOptions">
-              <option value="水洗"></option>
-              <option value="日晒"></option>
-              <option value="蜜处理"></option>
-              <option value="厌氧/特殊处理"></option>
-            </datalist>
-            <datalist id="logRoastOptions">
-              <option value="浅"></option>
-              <option value="中浅"></option>
-              <option value="中"></option>
-              <option value="中深"></option>
-              <option value="深"></option>
-            </datalist>
             <div class="form-grid">
               <div class="field">
                 <label for="logDateTime">日期时间 *</label>
@@ -1221,11 +1208,24 @@
               </div>
               <div class="field">
                 <label for="logProcessType">处理法</label>
-                <input id="logProcessType" type="text" list="logProcessOptions" maxlength="40" placeholder="水洗 / 日晒">
+                <select id="logProcessType">
+                  <option value="">请选择</option>
+                  <option value="水洗">水洗</option>
+                  <option value="日晒">日晒</option>
+                  <option value="蜜处理">蜜处理</option>
+                  <option value="厌氧/特殊处理">厌氧/特殊处理</option>
+                </select>
               </div>
               <div class="field">
                 <label for="logRoastLevel">烘焙度</label>
-                <input id="logRoastLevel" type="text" list="logRoastOptions" maxlength="40" placeholder="浅焙 / 中焙">
+                <select id="logRoastLevel">
+                  <option value="">请选择</option>
+                  <option value="浅">浅</option>
+                  <option value="中浅">中浅</option>
+                  <option value="中">中</option>
+                  <option value="中深">中深</option>
+                  <option value="深">深</option>
+                </select>
               </div>
               <div class="field span-2">
                 <label for="logGrind">研磨度（含磨）</label>
@@ -3754,21 +3754,21 @@
         return date;
       }
 
-      function formatFreshness(roastDate) {
+      function formatFreshness(roastDate, dateTime) {
         const baked = parseLocalDate(roastDate);
         if (!baked) return "";
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const days = Math.round((today.getTime() - baked.getTime()) / 86400000);
-        if (days < 0) return "烘焙日期晚于今天";
+        const brewInput = parseLocalDate(String(dateTime || "").slice(0, 10)) || new Date();
+        const brew = new Date(brewInput.getFullYear(), brewInput.getMonth(), brewInput.getDate());
+        const days = Math.round((brew.getTime() - baked.getTime()) / 86400000);
+        if (days < 0) return "烘焙日期晚于冲煮日期";
         if (days === 0) return "新鲜度 0 天（当天烘焙）";
         return `新鲜度 ${days} 天`;
       }
 
       function updateFreshnessHint() {
-        const text = formatFreshness(els.logRoastDate.value);
+        const text = formatFreshness(els.logRoastDate.value, els.logDateTime.value);
         els.logFreshnessHint.textContent = text
-          ? `${text}（今天 − 烘焙日期）`
+          ? `${text}（冲煮日期 − 烘焙日期）`
           : "填写烘焙日期后自动计算新鲜度";
         els.logFreshnessHint.classList.toggle("has-value", Boolean(text));
       }
@@ -3882,7 +3882,7 @@
             ["研磨度（含磨）", entry.grind, false],
             ["烘焙日期", entry.roastDate, false]
           ];
-          const freshness = formatFreshness(entry.roastDate);
+          const freshness = formatFreshness(entry.roastDate, entry.dateTime);
           if (freshness) fields.push(["新鲜度", freshness, false, true]);
           fields.push(
             ["冲煮器具", entry.brewer, false],
@@ -4059,6 +4059,8 @@
       els.clearLogBtn.addEventListener("click", () => resetLogForm(false));
       els.logRoastDate.addEventListener("input", updateFreshnessHint);
       els.logRoastDate.addEventListener("change", updateFreshnessHint);
+      els.logDateTime.addEventListener("input", updateFreshnessHint);
+      els.logDateTime.addEventListener("change", updateFreshnessHint);
       document.addEventListener("keydown", handleKeyboard);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && timer.status === "running") requestWakeLock();
