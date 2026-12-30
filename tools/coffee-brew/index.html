@@ -2379,6 +2379,27 @@
         ]
       };
 
+      /* ===== 聪明杯 · 全程浸泡放流（纯浸泡向） ===== */
+      const CLEVER_FULL_IMMERSION_RECIPE = {
+        id: "clever-full-immersion-20-300",
+        name: "聪明杯 · 全程浸泡放流（20g/300g）",
+        bean: "浅～中焙单品豆（中浅焙 92–94°C；中深焙 88–90°C）",
+        brewer: "聪明杯 Clever Dripper + 杯垫/电子秤 + 滤纸 + 分享壶",
+        grinder: "任意磨豆机（目标放流 30–45 秒流完）",
+        grind: "中粗偏中（20 号筛 70% 过筛，EK43 约 10.5 格）",
+        temperature: 93,
+        dose: 20,
+        water: 300,
+        notes: "全程关阀、萃取几乎全交给浸泡，放流只做粉液分离（与粕谷哲混合式不同）。准备：润纸＋预热，排掉润纸水再移回秤上归零，确认阀门关闭；绝不能架在杯子上（会顶开阀门）。三处压低滴滤贡献：研磨略粗、30–45 秒流完、流完立刻移杯，不让尾段滴干。可调：想更圆润容错高，就不初始搅拌＋泡 4 分钟；想酸质更亮果味更突出，注水后十字轻搅约 10 下、研磨调细到 75% 过筛、浸泡缩到 2:30 就放流。排查：尖酸薄→磨细半格或浸泡 +30 秒；苦涩发干→降水温 2–3°C 或减少搅动，仍涩则调粗半格；放流超 1:30→调粗并检查滤纸贴合与阀门是否卡粉；淡但干净→收水量到 1:14（20g/280g）。",
+        steps: [
+          { id: "clever-fi-1", title: "一次注水 300g", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "大水流", height: "中位", note: "确认阀门关闭、杯垫或秤上放稳；20g 粉倒入后一口气注满 300g，不分段、不闷蒸，绕圈确保所有干粉浸没。" },
+          { id: "clever-fi-2", title: "轻搅润湿并加盖", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻搅 1–2 圈只为消掉干粉结块（不是为提萃取），盖上盖子开始静置。" },
+          { id: "clever-fi-3", title: "关阀静置浸泡 4 分钟", duration: 240, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "完全不动，萃取的绝大部分在关阀状态下安静完成；中浅焙 92–94°C，中深焙 88–90°C。" },
+          { id: "clever-fi-4", title: "破粉壳＋匀浓度", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻晃或轻搅一圈，把浮在上面的粉壳压下、上下浓度搅匀，避免开阀后前淡后浓。" },
+          { id: "clever-fi-5", title: "开阀放流并立刻移杯", duration: 40, targetWater: 300, pourStyle: "移杯开阀", flow: "无", height: "无", note: "移到分享壶顶开阀门，约 30–45 秒流完即立刻移开滤杯，不让尾段慢慢滴干；摇匀后饮用。" }
+        ]
+      };
+
       const GROUPS = ["浸泡·杯壶", "聪明杯/Switch", "V60", "百合 LilyDrip", "三木屿「幻」", "通用手冲"];
       const METHODS = ["浸泡", "滴滤", "浸泡+滴滤"];
       const ROASTS = ["浅焙", "浅～中焙", "中焙", "中深～深焙", "全焙度", "不限"];
@@ -2413,7 +2434,8 @@
         "immersion-frontstreet-paperless": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
         "immersion-teapot-strain": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
         "immersion-teabag": { group: "浸泡·杯壶", method: "浸泡", roast: "中焙", process: "不限" },
-        "immersion-hoffmann-cupping": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" }
+        "immersion-hoffmann-cupping": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
+        "clever-full-immersion-20-300": { group: "聪明杯/Switch", method: "浸泡", roast: "浅～中焙", process: "不限" }
       };
 
       function inferTaxonomy(recipe) {
@@ -2445,6 +2467,7 @@
         TEAPOT_STRAIN_RECIPE,
         TEABAG_INFUSER_RECIPE,
         HOFFMANN_CUPPING_RECIPE,
+        CLEVER_FULL_IMMERSION_RECIPE,
         KASUYA_ORIGINAL_RECIPE,
         V60_HARIO_OFFICIAL_RECIPE,
         V60_HOFFMANN_ULTIMATE_RECIPE,
