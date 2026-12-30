@@ -2379,24 +2379,24 @@
         ]
       };
 
-      /* ===== 聪明杯 · 全程浸泡放流（纯浸泡向） ===== */
-      const CLEVER_FULL_IMMERSION_RECIPE = {
-        id: "clever-full-immersion-20-300",
-        name: "聪明杯 · 全程浸泡放流（20g/300g）",
-        bean: "浅～中焙单品豆（中浅焙 92–94°C；中深焙 88–90°C）",
-        brewer: "聪明杯 Clever Dripper + 杯垫/电子秤 + 滤纸 + 分享壶",
+      /* ===== Hario Switch · 全程浸泡放流（纯浸泡向，无盖拨杆阀） ===== */
+      const SWITCH_FULL_IMMERSION_RECIPE = {
+        id: "switch-full-immersion-20-300",
+        name: "Hario Switch · 全程浸泡放流（20g/300g）",
+        bean: "浅～中焙单品豆（中浅焙 93–95°C；中深焙 89–91°C）",
+        brewer: "Hario Switch 02（无盖，拨杆阀）+ V60 02 滤纸 + 分享壶",
         grinder: "任意磨豆机（目标放流 30–45 秒流完）",
         grind: "中粗偏中（20 号筛 70% 过筛，EK43 约 10.5 格）",
-        temperature: 93,
+        temperature: 94,
         dose: 20,
         water: 300,
-        notes: "全程关阀、萃取几乎全交给浸泡，放流只做粉液分离（与粕谷哲混合式不同）。准备：润纸＋预热，排掉润纸水再移回秤上归零，确认阀门关闭；绝不能架在杯子上（会顶开阀门）。三处压低滴滤贡献：研磨略粗、30–45 秒流完、流完立刻移杯，不让尾段滴干。可调：想更圆润容错高，就不初始搅拌＋泡 4 分钟；想酸质更亮果味更突出，注水后十字轻搅约 10 下、研磨调细到 75% 过筛、浸泡缩到 2:30 就放流。排查：尖酸薄→磨细半格或浸泡 +30 秒；苦涩发干→降水温 2–3°C 或减少搅动，仍涩则调粗半格；放流超 1:30→调粗并检查滤纸贴合与阀门是否卡粉；淡但干净→收水量到 1:14（20g/280g）。",
+        notes: "拨杆全程关闭、萃取几乎全交给浸泡，放流只做粉液分离（与粕谷哲混合式不同）。Switch 无盖，不加也是常规做法：Hario 官方与 WBrC 选手的 Switch 浸泡法都不加盖。敞口 4 分钟会散热，用热水充分预热滤杯、并把水温比有盖聪明杯提高 1–2°C 补偿；冬天或室温低时可松松覆一张锡纸或倒扣耐热盘，别密封、别压塌滤纸、别让凝结水滴落扰动粉床。阀门靠拨杆手动控制，浸泡时可直接放在分享壶上，只要不拨下拨杆就不会漏；放流 30–45 秒流完立刻移杯，不让尾段滴干。想更贴近 Switch 常见节奏：浸泡缩到 2:30–3:00（总时长约 4:15–4:45），可不作任何保温。可调：想酸质更亮果味更突出，注水后十字轻搅约 10 下、研磨略细到 75% 过筛、浸泡 2:30 放流。排查：尖酸薄→磨细半格或浸泡 +30 秒；苦涩发干→降水温 2–3°C 或减少搅动，仍涩则调粗半格；放流超 1:30→调粗并检查滤纸贴合与阀门是否卡粉；淡但干净→收水量到 1:14（20g/280g）。",
         steps: [
-          { id: "clever-fi-1", title: "一次注水 300g", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "大水流", height: "中位", note: "确认阀门关闭、杯垫或秤上放稳；20g 粉倒入后一口气注满 300g，不分段、不闷蒸，绕圈确保所有干粉浸没。" },
-          { id: "clever-fi-2", title: "轻搅润湿并加盖", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻搅 1–2 圈只为消掉干粉结块（不是为提萃取），盖上盖子开始静置。" },
-          { id: "clever-fi-3", title: "关阀静置浸泡 4 分钟", duration: 240, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "完全不动，萃取的绝大部分在关阀状态下安静完成；中浅焙 92–94°C，中深焙 88–90°C。" },
-          { id: "clever-fi-4", title: "破粉壳＋匀浓度", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻晃或轻搅一圈，把浮在上面的粉壳压下、上下浓度搅匀，避免开阀后前淡后浓。" },
-          { id: "clever-fi-5", title: "开阀放流并立刻移杯", duration: 40, targetWater: 300, pourStyle: "移杯开阀", flow: "无", height: "无", note: "移到分享壶顶开阀门，约 30–45 秒流完即立刻移开滤杯，不让尾段慢慢滴干；摇匀后饮用。" }
+          { id: "switch-fi-1", title: "一次注水 300g", duration: 30, targetWater: 300, pourStyle: "绕圈注水", flow: "大水流", height: "中位", note: "润纸并充分预热滤纸与滤杯，倒掉润纸水；上拨关闭阀门，20g 粉倒入后一口气注满 300g，不分段、不闷蒸，绕圈确保所有干粉浸没。可放在分享壶上，只要不拨下拨杆就不会漏。" },
+          { id: "switch-fi-2", title: "轻搅润湿，静置开始", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻搅 1–2 圈只为消掉干粉结块（不是为提萃取）；Switch 无盖，不加盖直接静置。" },
+          { id: "switch-fi-3", title: "关阀静置浸泡 4 分钟", duration: 240, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "完全不动，萃取的绝大部分在关阀状态下安静完成；敞口会散热，已靠预热滤杯＋提高 1–2°C 水温补偿。想缩短可改 2:30–3:00，无需保温。" },
+          { id: "switch-fi-4", title: "破粉壳＋匀浓度", duration: 15, targetWater: 300, pourStyle: "无需注水", flow: "无", height: "无", note: "轻晃或轻搅一圈，把浮在上面的粉壳压下、上下浓度搅匀，避免开阀后前淡后浓。" },
+          { id: "switch-fi-5", title: "拨杆开阀放流并立刻移杯", duration: 40, targetWater: 300, pourStyle: "移杯开阀", flow: "无", height: "无", note: "拨下拨杆开阀，约 30–45 秒流完即立刻移开滤杯，不让尾段慢慢滴干；摇匀后饮用。" }
         ]
       };
 
@@ -2435,7 +2435,7 @@
         "immersion-teapot-strain": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
         "immersion-teabag": { group: "浸泡·杯壶", method: "浸泡", roast: "中焙", process: "不限" },
         "immersion-hoffmann-cupping": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
-        "clever-full-immersion-20-300": { group: "聪明杯/Switch", method: "浸泡", roast: "浅～中焙", process: "不限" }
+        "switch-full-immersion-20-300": { group: "聪明杯/Switch", method: "浸泡", roast: "浅～中焙", process: "不限" }
       };
 
       function inferTaxonomy(recipe) {
@@ -2467,7 +2467,7 @@
         TEAPOT_STRAIN_RECIPE,
         TEABAG_INFUSER_RECIPE,
         HOFFMANN_CUPPING_RECIPE,
-        CLEVER_FULL_IMMERSION_RECIPE,
+        SWITCH_FULL_IMMERSION_RECIPE,
         KASUYA_ORIGINAL_RECIPE,
         V60_HARIO_OFFICIAL_RECIPE,
         V60_HOFFMANN_ULTIMATE_RECIPE,
@@ -2621,11 +2621,22 @@
         } catch (error) {
           stored = [];
         }
-        stored.forEach((recipe) => {
+        stored.forEach((recipe, index) => {
           if (recipe.id === KASUYA_FRONTSTREET_RECIPE.id && recipe.name === "粕谷哲 · 新混合冲煮法（聪明杯）") {
             recipe.name = KASUYA_FRONTSTREET_RECIPE.name;
           }
+          // 2026-12-30：原「聪明杯全程浸泡」实为 Switch 无盖拨杆阀方案，按新 id 替换已存副本
+          if (recipe.id === "clever-full-immersion-20-300") {
+            stored[index] = normalizeRecipe(clone(SWITCH_FULL_IMMERSION_RECIPE));
+          }
         });
+        try {
+          if (localStorage.getItem(CURRENT_KEY) === "clever-full-immersion-20-300") {
+            localStorage.setItem(CURRENT_KEY, SWITCH_FULL_IMMERSION_RECIPE.id);
+          }
+        } catch (error) {
+          /* localStorage unavailable */
+        }
         const existingIds = new Set(stored.map((recipe) => recipe.id));
         const missingSeeds = SEED_RECIPES.filter((recipe) => !existingIds.has(recipe.id)).map((recipe) => normalizeRecipe(clone(recipe)));
         try {
