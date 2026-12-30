@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#315f57">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板、法文格书写背景与 Spencerian 练字纸。">
+  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板、5.5mm 与 4mm 两种行距的法文格书写背景，以及斯宾塞体、圆体硬笔英文练字字帖。">
   <title>工具本子下载 · Essie</title>
   <style>
     :root {
@@ -186,6 +186,19 @@
     .quarter-acts a { color: var(--accent); font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .quarter-acts a:hover { text-decoration: underline; }
     .quarter-acts a.q-view { color: var(--muted); font-weight: 600; }
+    /* 同一版块下按行距区分的下载链接 */
+    .variant-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+    .variant-box { padding: 13px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--soft); }
+    .variant-box > b { display: block; margin-bottom: 6px; color: var(--accent-dark); font-size: 13.5px; }
+    .variant-box > small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+    .variant-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+    .variant-row + .variant-row { border-top: 1px solid var(--line); }
+    .variant-tag { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    .variant-tag em { color: var(--accent); font-style: normal; font-weight: 750; }
+    .variant-acts { display: flex; gap: 9px; align-items: center; }
+    .variant-acts a { color: var(--accent); font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .variant-acts a.v-view { color: var(--muted); font-weight: 600; }
+    .variant-acts a:hover { text-decoration: underline; }
     .preview.digital { background: #e8eeea; }
     .screen-paper {
       position: relative; width: 224px; height: 158px; padding: 10px 15px 10px 10px;
@@ -250,6 +263,7 @@
       .download-grid { grid-template-columns: 1fr; }
       .download-card.featured { grid-column: auto; }
       .quarter-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .variant-grid { grid-template-columns: 1fr; }
       .section-head { align-items: start; flex-direction: column; gap: 2px; }
       .card-body { padding: 22px 21px; }
       .print-guide { grid-template-columns: 1fr; }
@@ -288,8 +302,8 @@
       <div>
         <p class="kicker">PRINTABLE PAPER COLLECTION</p>
         <h1>工具本子下载</h1>
-        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本、法文格书写背景，以及一张英文书法练习纸。下载 PDF，按原始尺寸打印即可。</p>
-        <div class="hero-badges"><span>12 份 PDF</span><span>A5 / A4 横版 / A4</span><span>无需登录</span></div>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本；以及 5.5 mm 与 4 mm 两种行距的法文格背景、斯宾塞体与圆体两套硬笔英文练字字帖。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>22 份 PDF</span><span>A5 / A4 横版 / A4</span><span>两种行距</span><span>无需登录</span></div>
       </div>
       <div class="hero-stack" aria-hidden="true">
         <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
@@ -440,38 +454,80 @@
         </div>
       </article>
 
-      <article class="download-card">
+      <article class="download-card featured">
         <div class="preview french" aria-hidden="true">
           <div class="french-paper"><div class="french-grid-fill"></div></div>
         </div>
         <div class="card-body">
-          <div class="card-topline"><span class="format">A5 · 双面满印</span><span class="file-meta">2 页 · 约 4 KB</span></div>
-          <h3>法文格书写背景 · A5 活页满印</h3>
-          <p>2.5 mm 宽 × 5.5 mm 高的细高格铺满整页，不设装订边、四周留白与外框；预印每跨 3 格宽 × 2 格高的 55.7° 斜线，与英文花体右倾主干同向。正反两面同版，双面长边翻转打印后打孔两面格区重合。</p>
-          <ul class="features"><li>2.5 × 5.5 mm 细高格</li><li>55.7° 预印斜线</li><li>满印无外框</li><li>A5 六孔活页</li></ul>
-          <div class="card-actions">
-            <a class="button primary" href="files/french-grid-background-a5-fullbleed.pdf" download="法文格背景_A5活页双面满印.pdf">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
-            </a>
-            <a class="button secondary" href="files/french-grid-background-a5-fullbleed.pdf" target="_blank" rel="noopener">在线预览</a>
+          <div class="card-topline"><span class="format">A5 / A4 · 两种行距</span><span class="file-meta">4 个文件 · 纯矢量</span></div>
+          <h3>法文格书写背景</h3>
+          <p>同一套 55.7° 预印斜线（跨 3 格宽 × 2 格高，与英文花体右倾主干同向），仅行距不同：<b>5.5 mm 标准行距</b>（格宽 2.5 mm）与 <b>4 mm 小法文格</b>（格宽 ≈1.818 mm）。A5 满印无装订边、正反同版长边翻转；A4 四周留 10 mm 空白并带浅灰外框。</p>
+          <ul class="features"><li>55.7° 预印斜线</li><li>5.5 mm / 4 mm 行距</li><li>A5 满印无外框</li><li>A4 留白＋外框</li></ul>
+          <div class="variant-grid">
+            <div class="variant-box">
+              <b>A5 活页双面满印</b><small>2 页 · 标准 60×39 格／小法文格 82×53 格</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/french-grid-background-a5-fullbleed.pdf" download="法文格背景_A5活页双面满印_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/french-grid-background-a5-fullbleed.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/french-grid-background-a5-fullbleed-4mm.pdf" download="法文格背景_A5活页双面满印_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/french-grid-background-a5-fullbleed-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+            <div class="variant-box">
+              <b>A4 单面留白版</b><small>1 页 · 标准 76×50 格／小法文格 104×69 格</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/french-grid-background-a4.pdf" download="法文格背景_A4单面_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/french-grid-background-a4.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/french-grid-background-a4-4mm.pdf" download="法文格背景_A4单面_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/french-grid-background-a4-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
           </div>
         </div>
       </article>
 
-      <article class="download-card">
-        <div class="preview french" aria-hidden="true">
-          <div class="french-paper margined"><div class="french-grid-fill"></div></div>
+      <article class="download-card featured">
+        <div class="preview script" aria-hidden="true">
+          <div class="paper script-paper">
+            <div class="script-title">SPENCERIAN SCRIPT</div>
+            <div class="script-lines"><span class="script-sample">Spencerian</span></div>
+          </div>
         </div>
         <div class="card-body">
-          <div class="card-topline"><span class="format">A4 · 单面打印</span><span class="file-meta">1 页 · 约 3 KB</span></div>
-          <h3>法文格书写背景 · A4 留白版</h3>
-          <p>同为 2.5 mm × 5.5 mm 细高格与 55.7° 斜线，四周保留 10 mm 留白与浅灰细外框，适合英文／双语摘抄、练字或垫写，单面打印即可使用。</p>
-          <ul class="features"><li>2.5 × 5.5 mm 细高格</li><li>55.7° 预印斜线</li><li>四周 10 mm 留白</li><li>含浅灰外框</li></ul>
-          <div class="card-actions">
-            <a class="button primary" href="files/french-grid-background-a4.pdf" download="法文格背景_A4单面.pdf">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 PDF
-            </a>
-            <a class="button secondary" href="files/french-grid-background-a4.pdf" target="_blank" rel="noopener">在线预览</a>
+          <div class="card-topline"><span class="format">A5 / A4 · 两种行距</span><span class="file-meta">4 个文件 · 纯矢量</span></div>
+          <h3>斯宾塞体硬笔英文练字字帖</h3>
+          <p>面向钢笔／铅笔日常书写的斯宾塞体逐笔矢量字帖，按已定稿法文格精确对齐：字母底压横线、小写 x-height 恰占 1 格带、行距 5 格。含大小写样字、单字母分组（每字独占 3 行）、词汇连笔、常用词与 19 段整段范文。A5 双面已预留六孔打孔位（奇页左／偶页右各 16 mm）。</p>
+          <ul class="features"><li>55.7° 主干同倾</li><li>逐笔手写矢量</li><li>5.5 mm / 4 mm 行距</li><li>六板块 · 19 段范文</li></ul>
+          <div class="variant-grid">
+            <div class="variant-box">
+              <b>A5 活页双面</b><small>标准 58 页／小法文格 40 页 · 含打孔留白</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/spencerian-copybook-a5.pdf" download="斯宾塞体硬笔英文练字字帖_A5活页双面_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/spencerian-copybook-a5.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/spencerian-copybook-a5-4mm.pdf" download="斯宾塞体硬笔英文练字字帖_A5活页双面_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/spencerian-copybook-a5-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+            <div class="variant-box">
+              <b>A4 单面</b><small>标准 37 页／小法文格 26 页</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/spencerian-copybook-a4.pdf" download="斯宾塞体硬笔英文练字字帖_A4单面_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/spencerian-copybook-a4.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/spencerian-copybook-a4-4mm.pdf" download="斯宾塞体硬笔英文练字字帖_A4单面_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/spencerian-copybook-a4-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card featured">
+        <div class="preview script" aria-hidden="true">
+          <div class="paper script-paper">
+            <div class="script-title">ROUNDHAND SCRIPT</div>
+            <div class="script-lines"><span class="script-sample">Roundhand</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 / A4 · 两种行距</span><span class="file-meta">4 个文件 · 纯矢量</span></div>
+          <h3>圆体硬笔英文练字字帖</h3>
+          <p>与斯宾塞体同版式的圆体（Copperplate／Roundhand）硬笔字帖，改用圆体逐笔字形，仍按法文格精确对齐：底部压横线、x-height 为 1 格带、行距 5 格；同样含六板块与 19 段范文，A5 双面预留六孔打孔位。</p>
+          <ul class="features"><li>55.7° 主干同倾</li><li>逐笔手写矢量</li><li>5.5 mm / 4 mm 行距</li><li>六板块 · 19 段范文</li></ul>
+          <div class="variant-grid">
+            <div class="variant-box">
+              <b>A5 活页双面</b><small>标准 58 页／小法文格 40 页 · 含打孔留白</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/copperplate-copybook-a5.pdf" download="圆体硬笔英文练字字帖_A5活页双面_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/copperplate-copybook-a5.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/copperplate-copybook-a5-4mm.pdf" download="圆体硬笔英文练字字帖_A5活页双面_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/copperplate-copybook-a5-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+            <div class="variant-box">
+              <b>A4 单面</b><small>标准 37 页／小法文格 26 页</small>
+              <div class="variant-row"><span class="variant-tag"><em>5.5 mm</em> 行距</span><span class="variant-acts"><a href="files/copperplate-copybook-a4.pdf" download="圆体硬笔英文练字字帖_A4单面_5.5mm行距.pdf">下载 PDF</a><a class="v-view" href="files/copperplate-copybook-a4.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag"><em>4 mm</em> 行距 · 小法文格</span><span class="variant-acts"><a href="files/copperplate-copybook-a4-4mm.pdf" download="圆体硬笔英文练字字帖_A4单面_4mm行距.pdf">下载 PDF</a><a class="v-view" href="files/copperplate-copybook-a4-4mm.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
           </div>
         </div>
       </article>
@@ -502,11 +558,11 @@
     <section class="print-guide" aria-label="打印提示">
       <div class="guide-item">
         <h3><span>A5</span>日程本与扩展页</h3>
-        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面；A5 法文格满印背景同样长边翻转，打孔后两面格区对齐。</p>
+        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面；A5 法文格满印背景与两套字帖同样长边翻转，打孔后两面格区对齐，字帖内容已避开奇页左／偶页右各 16 mm 打孔区。</p>
       </div>
       <div class="guide-item">
         <h3><span>A4</span>一日一页模板、季度本与练字纸</h3>
-        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。一日一页通用模板与 2027 季度本均为<b>横向</b>页面，练字纸为竖向；建议搭配平滑纸张。A4 横版平板电子日程本可直接导入平板手写，无需打印。</p>
+        <p>选择 <b>A4、实际大小／100%、单面打印</b>，不要使用 Fit-to-Page。一日一页通用模板与 2027 季度本均为<b>横向</b>页面，法文格背景与练字字帖为竖向；建议搭配平滑纸张。A4 横版平板电子日程本可直接导入平板手写，无需打印。</p>
       </div>
     </section>
 
