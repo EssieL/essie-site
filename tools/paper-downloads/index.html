@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#315f57">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板、5.5mm 与 4mm 两种行距的法文格书写背景，以及斯宾塞体、圆体硬笔英文练字字帖。">
+  <meta name="description" content="下载 Essie 制作的 A5 日程本、多彩扩展书写页、A4 横版一日一页模板、Midori 余白版 A5 一日一页（小法文格／小方格／纯白，单页与双面打印）、5.5mm 与 4mm 两种行距的法文格书写背景，以及斯宾塞体、圆体硬笔英文练字字帖。">
   <title>工具本子下载 · Essie</title>
   <style>
     :root {
@@ -153,6 +153,21 @@
     .daily-paper .d-plan i { display: block; height: 9px; border-bottom: 1px solid #e5ded3; }
     .daily-paper .d-record { flex: 1; }
     .daily-paper .d-memo { width: 30px; border-left: 1px solid #cfc5b6; }
+    .preview.midori { background: #ece9e2; }
+    .midori-paper {
+      position: relative; width: 112px; height: 158px; padding: 11px 0 0 10px;
+      border: 1px solid rgba(73,85,75,.16); border-radius: 3px; background: #fffefb;
+      box-shadow: 0 15px 30px rgba(48,61,51,.15); transform: rotate(-2deg);
+    }
+    .midori-paper .m-head { height: 5px; margin-right: 9px; border-bottom: 1px solid #e3ddd4; }
+    .midori-paper .m-left { position: absolute; left: 10px; top: 22px; width: 25px; }
+    .midori-paper .m-left i { display: block; height: 7px; border-bottom: 1px solid #d9d2c7; }
+    .midori-paper .m-right {
+      position: absolute; left: 38px; top: 20px; right: 8px; bottom: 8px;
+      border: 1px solid #cfcac2;
+      background-image: linear-gradient(#e0e5dc 1px, transparent 1px), linear-gradient(90deg, #e0e5dc 1px, transparent 1px);
+      background-size: 7px 7px;
+    }
     .script-paper { width: 175px; height: 225px; padding: 20px 15px; transform: rotate(2deg); }
     .script-title { color: #5c5144; font-family: Georgia, serif; font-size: 10px; letter-spacing: .12em; text-align: center; }
     .script-lines { position: relative; height: 142px; margin-top: 18px; overflow: hidden; background: repeating-linear-gradient(to bottom, transparent 0, transparent 12px, #c6d2cf 12px, #c6d2cf 13px); }
@@ -188,6 +203,7 @@
     .quarter-acts a.q-view { color: var(--muted); font-weight: 600; }
     /* 同一版块下按行距区分的下载链接 */
     .variant-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+    .variant-grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .variant-box { padding: 13px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--soft); }
     .variant-box > b { display: block; margin-bottom: 6px; color: var(--accent-dark); font-size: 13.5px; }
     .variant-box > small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
@@ -254,6 +270,7 @@
       .hero-stack { display: none; }
       .download-card.featured { grid-template-columns: 1fr; }
       .featured .preview { min-height: 250px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .variant-grid.cols-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 580px) {
       .shell { width: min(100% - 22px, 1040px); padding-top: 12px; }
@@ -303,8 +320,8 @@
       <div>
         <p class="kicker">PRINTABLE PAPER COLLECTION</p>
         <h1>工具本子下载</h1>
-        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、平板电子日程本；以及 5.5 mm 与 4 mm 两种行距的法文格背景、斯宾塞体与圆体两套硬笔英文练字字帖。下载 PDF，按原始尺寸打印即可。</p>
-        <div class="hero-badges"><span>22 份 PDF</span><span>A5 / A4 横版 / A4</span><span>两种行距</span><span>无需登录</span></div>
+        <p>把做过的纸张模板收在一起：年度计划、随时补进活页夹的书写页、一日一页通用模板与 2027 全年四季度一日一页、仿 Midori 余白内页的 A5 一日一页、平板电子日程本；以及 5.5 mm 与 4 mm 两种行距的法文格背景、斯宾塞体与圆体两套硬笔英文练字字帖。下载 PDF，按原始尺寸打印即可。</p>
+        <div class="hero-badges"><span>28 份 PDF</span><span>A5 / A4 横版 / A4</span><span>两种行距</span><span>无需登录</span></div>
       </div>
       <div class="hero-stack" aria-hidden="true">
         <div class="hero-sheet"></div><div class="hero-sheet"></div><div class="hero-sheet"></div>
@@ -409,6 +426,39 @@
             <div class="quarter-dl"><b>第二季度</b><span>4—6 月 · 78 页 · 约 2.0 MB</span><div class="quarter-acts"><a href="files/2027-daily-onepage-q2.pdf" download="2027一日一页_第二季度_A4横版.pdf">下载 PDF</a><a class="q-view" href="files/2027-daily-onepage-q2.pdf" target="_blank" rel="noopener">在线预览</a></div></div>
             <div class="quarter-dl"><b>第三季度</b><span>7—9 月 · 79 页 · 约 2.0 MB</span><div class="quarter-acts"><a href="files/2027-daily-onepage-q3.pdf" download="2027一日一页_第三季度_A4横版.pdf">下载 PDF</a><a class="q-view" href="files/2027-daily-onepage-q3.pdf" target="_blank" rel="noopener">在线预览</a></div></div>
             <div class="quarter-dl"><b>第四季度</b><span>10—12 月 · 79 页 · 约 2.0 MB</span><div class="quarter-acts"><a href="files/2027-daily-onepage-q4.pdf" download="2027一日一页_第四季度_A4横版.pdf">下载 PDF</a><a class="q-view" href="files/2027-daily-onepage-q4.pdf" target="_blank" rel="noopener">在线预览</a></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="download-card featured">
+        <div class="preview midori" aria-hidden="true">
+          <div class="midori-paper">
+            <div class="m-head"></div>
+            <div class="m-left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="m-right"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-topline"><span class="format">A5 · 单页 / 双面打印</span><span class="file-meta">6 个文件 · 纯矢量</span></div>
+          <h3>Midori 余白版 A5 一日一页（三种右侧背景）</h3>
+          <p>仿 Midori 余白实拍内页重排：左栏为空白日期框与天气／睡眠／醒来、5 个待办点、8–24 点时间轴及三餐＋3 行零食表格，右侧约 2/3 为可书写区。三版共用左栏与 5.5 mm 对齐网格，仅右侧背景不同；双面打印版按长边翻转预留 13 mm 装订留白（奇页左／偶页右）。</p>
+          <ul class="features"><li>右侧约 2/3 书写区</li><li>小法文格 4 mm 行距</li><li>3 mm 小方格 / 纯白</li><li>单页＋A5 双面两版</li><li>13 mm 装订留白 · 纯矢量</li></ul>
+          <div class="variant-grid cols-3">
+            <div class="variant-box">
+              <b>小法文格背景</b><small>4 mm 行距 · 55.7° 斜线 · 51×44 格</small>
+              <div class="variant-row"><span class="variant-tag">单页版</span><span class="variant-acts"><a href="files/midori-daily-a5-french.pdf" download="一日一页_A5_Midori余白版_小法文格.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-french.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag">双面打印版</span><span class="variant-acts"><a href="files/midori-daily-a5-french-duplex.pdf" download="一日一页_A5_Midori余白版_小法文格_A5双面打印.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-french-duplex.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+            <div class="variant-box">
+              <b>小方格背景</b><small>3×3 mm 细格 · 31×58 格</small>
+              <div class="variant-row"><span class="variant-tag">单页版</span><span class="variant-acts"><a href="files/midori-daily-a5-square.pdf" download="一日一页_A5_Midori余白版_小方格.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-square.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag">双面打印版</span><span class="variant-acts"><a href="files/midori-daily-a5-square-duplex.pdf" download="一日一页_A5_Midori余白版_小方格_A5双面打印.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-square-duplex.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
+            <div class="variant-box">
+              <b>纯白背景</b><small>右侧完全留白 · 无框无格</small>
+              <div class="variant-row"><span class="variant-tag">单页版</span><span class="variant-acts"><a href="files/midori-daily-a5-blank.pdf" download="一日一页_A5_Midori余白版_纯白.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-blank.pdf" target="_blank" rel="noopener">预览</a></span></div>
+              <div class="variant-row"><span class="variant-tag">双面打印版</span><span class="variant-acts"><a href="files/midori-daily-a5-blank-duplex.pdf" download="一日一页_A5_Midori余白版_纯白_A5双面打印.pdf">下载 PDF</a><a class="v-view" href="files/midori-daily-a5-blank-duplex.pdf" target="_blank" rel="noopener">预览</a></span></div>
+            </div>
           </div>
         </div>
       </article>
@@ -559,7 +609,7 @@
     <section class="print-guide" aria-label="打印提示">
       <div class="guide-item">
         <h3><span>A5</span>日程本与扩展页</h3>
-        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面；A5 法文格满印背景与两套字帖同样长边翻转，打孔后两面格区对齐，字帖内容已避开奇页左／偶页右各 16 mm 打孔区。</p>
+        <p>选择 <b>实际大小／100%</b>、<b>双面长边翻转</b>，不要缩放或使用“适合页面”。扩展页按 PDF 顺序打印，即可让同色页面落在同一张纸的正反面；A5 法文格满印背景与两套字帖同样长边翻转，打孔后两面格区对齐，字帖内容已避开奇页左／偶页右各 16 mm 打孔区。Midori 余白版一日一页的双面打印稿预留 13 mm 装订留白（奇页左／偶页右），单页版则无装订边。</p>
       </div>
       <div class="guide-item">
         <h3><span>A4</span>一日一页模板、季度本与练字纸</h3>
