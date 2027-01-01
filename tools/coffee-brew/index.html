@@ -338,6 +338,12 @@
       white-space: nowrap;
     }
     .meta-pill strong { color: var(--ink); font-weight: 750; }
+    .meta-pill.live-grind {
+      border-color: #d9b08c;
+      background: #fff4e8;
+      color: #8a5a3b;
+    }
+    .meta-pill.live-grind strong { color: #6d3f22; }
 
     .timer-grid {
       display: grid;
@@ -1231,6 +1237,7 @@
               <div class="field span-2">
                 <label for="logGrind">研磨度（含磨）</label>
                 <input id="logGrind" type="text" maxlength="120" placeholder="例如：Comandante C40 28 格">
+                <small id="logGrindHint">保存记录后，研磨度自动更新为所有方案的默认值</small>
               </div>
               <div class="field span-2">
                 <label for="logRoastDate">烘焙日期</label>
@@ -1550,6 +1557,7 @@
       const CURRENT_KEY = "brewprompt.currentRecipe.v1";
       const SOUND_KEY = "brewprompt.sound.v1";
       const LOG_KEY = "brewprompt.brewLogs.v1";
+      const GRIND_KEY = "brewprompt.latestGrind.v1";
       const SEED_KEY = "brewprompt.seeded.v5";
 
       const SAMPLE_RECIPE = {
@@ -2598,6 +2606,7 @@
         logProcessType: $("logProcessType"),
         logRoastLevel: $("logRoastLevel"),
         logGrind: $("logGrind"),
+        logGrindHint: $("logGrindHint"),
         logRoastDate: $("logRoastDate"),
         logFreshnessHint: $("logFreshnessHint"),
         logBrewer: $("logBrewer"),
@@ -2836,16 +2845,22 @@
         els.recipeSubtitle.textContent = `${recipe.dose || "—"}g 咖啡粉 · ${recipe.water || "—"}g 水 · ${recipe.temperature || "—"}°C · ${ratio}`;
         els.heroMeta.replaceChildren();
 
+        const grindMeta = latestGrind
+          ? [
+              ["研磨（最近记录）", latestGrind, "live-grind"],
+              ...(recipe.grind && recipe.grind !== latestGrind ? [["方案建议研磨", recipe.grind]] : [])
+            ]
+          : [["研磨", recipe.grind || "未填写"]];
         const meta = [
           ["器具", recipe.brewer || "未填写"],
           ["分类", [recipe.group, recipe.method].filter(Boolean).join(" · ") || "未分类"],
           ["适用", [recipe.roast, recipe.process, recipe.doseClass].filter((v) => v && v !== "不限").join(" / ") || "不限"],
-          ["研磨", recipe.grind || "未填写"],
+          ...grindMeta,
           ["总时长", formatClock(totalDuration(recipe))]
         ];
-        meta.forEach(([label, value]) => {
+        meta.forEach(([label, value, extraClass]) => {
           const pill = document.createElement("span");
-          pill.className = "meta-pill";
+          pill.className = extraClass ? `meta-pill ${extraClass}` : "meta-pill";
           const labelNode = document.createElement("span");
           labelNode.textContent = label;
           const strong = document.createElement("strong");
@@ -3747,6 +3762,57 @@
       /* ===== 冲煮记录（本机保存） ===== */
       let brewLogs = loadBrewLogs();
       let editingLogId = null;
+      let latestGrind = loadLatestGrind();
+
+      function newestGrindLog() {
+        return brewLogs
+          .filter((item) => item.grind && item.grind.trim())
+          .sort((a, b) =>
+            String(b.dateTime || "").localeCompare(String(a.dateTime || "")) ||
+            (b.updatedAt || 0) - (a.updatedAt || 0)
+          )[0] || null;
+      }
+
+      function persistLatestGrind(value) {
+        try {
+          localStorage.setItem(GRIND_KEY, value);
+        } catch (error) {
+          /* localStorage unavailable */
+        }
+      }
+
+      function loadLatestGrind() {
+        let saved = "";
+        try {
+          saved = String(localStorage.getItem(GRIND_KEY) || "").slice(0, 120);
+        } catch (error) {
+          /* localStorage unavailable */
+        }
+        if (saved) return saved;
+        const newest = newestGrindLog();
+        if (newest) {
+          persistLatestGrind(newest.grind);
+          return newest.grind;
+        }
+        return "";
+      }
+
+      function syncLatestGrindFromLog(draft) {
+        if (!draft.grind) return false;
+        // 仅当这条记录是冲煮日期最新的一条时才更新全局默认研磨度，避免编辑旧记录把默认值回退
+        const newest = newestGrindLog();
+        if (!newest || newest.id !== draft.id) return false;
+        if (draft.grind === latestGrind) return false;
+        latestGrind = draft.grind;
+        persistLatestGrind(latestGrind);
+        return true;
+      }
+
+      function updateGrindHint() {
+        els.logGrindHint.textContent = latestGrind
+          ? `当前全局默认研磨度：${latestGrind}（保存记录后自动更新）`
+          : "保存记录后，研磨度自动更新为所有方案的默认值";
+      }
 
       function loadBrewLogs() {
         try {
@@ -3845,8 +3911,7 @@
         els.logBean.value = beanParts.join("｜");
         els.logProcessType.value = recipe.process && recipe.process !== "不限" ? recipe.process : "";
         els.logRoastLevel.value = LOG_ROAST_MAP[recipe.roast] || "";
-        const grindParts = [recipe.grinder, recipe.grind].filter(Boolean);
-        els.logGrind.value = grindParts.join(" · ");
+        els.logGrind.value = latestGrind || [recipe.grinder, recipe.grind].filter(Boolean).join(" · ");
         const brewerParts = [recipe.brewer, recipe.temperature ? `${recipe.temperature}°C` : ""].filter(Boolean);
         els.logBrewer.value = brewerParts.join(" · ");
       }
@@ -3877,6 +3942,7 @@
         els.logProcess.value = "";
         els.logResult.value = "";
         updateFreshnessHint();
+        updateGrindHint();
         renderLogs();
       }
 
@@ -3989,8 +4055,13 @@
         if (index >= 0) brewLogs[index] = draft;
         else brewLogs.push(draft);
         persistBrewLogs();
+        const grindUpdated = syncLatestGrindFromLog(draft);
+        renderSummary();
         resetLogForm(true);
-        showToast(index >= 0 ? "冲煮记录已更新。" : "冲煮记录已保存。");
+        showToast(
+          (index >= 0 ? "冲煮记录已更新。" : "冲煮记录已保存。") +
+          (grindUpdated ? ` 默认研磨度已更新为「${latestGrind}」。` : "")
+        );
       }
 
       function startEditLog(id) {
