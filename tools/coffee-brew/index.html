@@ -1550,7 +1550,7 @@
       const CURRENT_KEY = "brewprompt.currentRecipe.v1";
       const SOUND_KEY = "brewprompt.sound.v1";
       const LOG_KEY = "brewprompt.brewLogs.v1";
-      const SEED_KEY = "brewprompt.seeded.v4";
+      const SEED_KEY = "brewprompt.seeded.v5";
 
       const SAMPLE_RECIPE = {
         id: "sample-clever-dripper",
@@ -2401,6 +2401,27 @@
         ]
       };
 
+      /* ===== V60 · 老豆低萃三段式（前街实测 50 天豆，救偏苦） ===== */
+      const V60_STALE_BEAN_RECIPE = {
+        id: "v60-stale-bean-low-extraction",
+        name: "V60 · 老豆低萃三段式（救偏苦 / 20 天以上）",
+        bean: "烘焙 20 天以上、排气减弱、常规冲法偏苦杂涩的豆子（浅～深焙均可，92°C 通用；仍苦可降 88–90°C）",
+        brewer: "Hario V60 01 / 02（滤纸润洗并倒掉洗壶水）",
+        grinder: "任意磨豆机（比平时粗半格～1 格）",
+        grind: "比平时粗半格～1 格（原文 EK43 从 10 调到 10.5 格，20 号筛约 75–80%）",
+        temperature: 92,
+        dose: 20,
+        water: 260,
+        notes: "适用场景：烘焙 20 天以上、排气减弱、按常规冲法偏苦杂涩的豆子（浅～深焙均可）。原理：CO₂ 流失使萃取阻力下降，同参数更易过萃出苦涩；用短闷＋粗研磨＋高浓低萃 1:13＋尾段大水流快速稀释＋2:00 内截流，降萃取效率又保住浓度。来源：前街咖啡实测 50 天水洗瑰夏 20g/260g/1:13、92°C、EK43 10.5 格、三段总 2:00（hk.frontstreetcoffee.com/a3447；另见 gafei.com/kafeibiji-150702 15g/210g 总 1:52）。调试：仍苦涩→粗磨半格→降温 2–4°C→压到 1:50；变淡→收粉水比到 1:13 或加粉量，勿调细。纸板/油哈味属氧化陈味，冲煮仅能缓解。替代器具：百合 88–90°C 中心大水流不绕圈；Switch 85–88°C 浸泡 1:30–2:00 放流即移杯。",
+        steps: [
+          { id: "svb-1", title: "短闷蒸 30g（20 秒）", duration: 20, targetWater: 30, pourStyle: "中心绕小圈", flow: "小水流", height: "低位", note: "提前润纸并倒掉洗壶水。只注 30g（1.5 倍粉量，非 2 倍），约 20 秒即结束；老豆 CO₂ 少，闷太久反而过萃。" },
+          { id: "svb-2", title: "绕大圈小水流注至 160g", duration: 55, targetWater: 160, pourStyle: "绕大圈", flow: "小水流", height: "低位", note: "0:20 起绕大圈、小水流、低位慢注至 160g（约一半水量），让酸甜尽量在这段溶出；水流不冲滤纸。" },
+          { id: "svb-3", title: "等液面下降", duration: 10, targetWater: 160, pourStyle: "无需注水", flow: "无", height: "无", note: "等粉床液面渗得差不多再注下一段，避免叠加水位拉长萃取。" },
+          { id: "svb-4", title: "中心大水流注至 260g", duration: 20, targetWater: 260, pourStyle: "中心绕小圈", flow: "大水流", height: "中位", note: "中心绕小圈、大水流快速注入剩余 100g 至 260g，目的是稀释并缩短萃取时间，避免尾段苦涩。" },
+          { id: "svb-5", title: "渗完立刻移杯（总 2:00）", duration: 15, targetWater: 260, pourStyle: "移杯截流", flow: "无", height: "无", note: "液体渗完即移开滤杯，不让尾段滴干；总时长控制在 2:00 内，摇匀后品尝。" }
+        ]
+      };
+
       const GROUPS = ["浸泡·杯壶", "聪明杯/Switch", "V60", "百合 LilyDrip", "三木屿「幻」", "通用手冲"];
       const METHODS = ["浸泡", "滴滤", "浸泡+滴滤"];
       const ROASTS = ["浅焙", "浅～中焙", "中焙", "中深～深焙", "全焙度", "不限"];
@@ -2436,7 +2457,8 @@
         "immersion-teapot-strain": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
         "immersion-teabag": { group: "浸泡·杯壶", method: "浸泡", roast: "中焙", process: "不限" },
         "immersion-hoffmann-cupping": { group: "浸泡·杯壶", method: "浸泡", roast: "浅～中焙", process: "不限" },
-        "switch-full-immersion-20-300": { group: "聪明杯/Switch", method: "浸泡", roast: "浅～中焙", process: "不限" }
+        "switch-full-immersion-20-300": { group: "聪明杯/Switch", method: "浸泡", roast: "浅～中焙", process: "不限" },
+        "v60-stale-bean-low-extraction": { group: "V60", method: "滴滤", roast: "全焙度", process: "不限" }
       };
 
       function inferTaxonomy(recipe) {
@@ -2492,6 +2514,7 @@
         KASUYA_DEVIL_RECIPE,
         JINLONGYU_RECIPE,
         JINLONGYU_ICE_RECIPE,
+        V60_STALE_BEAN_RECIPE,
         SAMPLE_RECIPE
       ];
 
