@@ -3798,11 +3798,8 @@
       }
 
       function syncLatestGrindFromLog(draft) {
-        if (!draft.grind) return false;
-        // 仅当这条记录是冲煮日期最新的一条时才更新全局默认研磨度，避免编辑旧记录把默认值回退
-        const newest = newestGrindLog();
-        if (!newest || newest.id !== draft.id) return false;
-        if (draft.grind === latestGrind) return false;
+        // 每次保存冲煮记录（新增或编辑），只要填写了研磨度就立即提取并更新全局默认
+        if (!draft.grind || draft.grind === latestGrind) return false;
         latestGrind = draft.grind;
         persistLatestGrind(latestGrind);
         return true;
